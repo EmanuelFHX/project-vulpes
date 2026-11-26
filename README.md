@@ -45,9 +45,11 @@ Rotas de consulta: `GET /observatory/sessions`, `/observatory/cycles?limit=50&of
 
 ### Execução supervisionada (RAP-007B.2A)
 
-As rotas genéricas de execução bloqueiam o provider real por padrão e respondem 403 antes de criar um ciclo. Uma futura execução real usa `SupervisedExecutionService` e exige autorização explícita vinculada a operação, sessão, limites, modelo e endpoint; a presença de `NVIDIA_API_KEY` não desbloqueia chamadas. O orçamento persistente reutiliza `experiment_budgets` e `experiment_call_attempts`, agora na migração v6. O limite permanece entre uma e três chamadas por operação.
+As rotas genéricas de execução bloqueiam o provider real por padrão e respondem 403 antes de criar um ciclo. Uma futura execução real usa `SupervisedExecutionService` e exige autorização explícita vinculada a operação, sessão, limites, modelo e endpoint; a presença de `NVIDIA_API_KEY` não desbloqueia chamadas. O orçamento persistente reutiliza `experiment_budgets` e `experiment_call_attempts`; a migração v7 também consolida o campo `execution_owner` em bancos v6 com variantes estruturais. O limite permanece entre uma e três chamadas por operação.
 
-Mocks podem executar o serviço sem autorização real somente quando injetados explicitamente com `is_mock = True`; omitir o provider, usar um provider não marcado ou usar `NvidiaNimProvider` é rejeitado. Ciclos, orçamento, condições de parada, idempotência e eventos WebSocket continuam protegidos. Consulte [`docs/rap-007b2a-supervised-execution.md`](docs/rap-007b2a-supervised-execution.md) para o contrato e um exemplo exclusivamente mock. A demonstração Godot existente continua usando somente o provider mock.
+O modo mock supervisionado aceita somente a classe exata `ScriptedMockProvider`, baseada em dados offline; marcadores, wrappers, subclasses e providers arbitrários não são aceitos. A demonstração ao vivo usa um provider scripted separado e também permanece offline. Ciclos, orçamento, condições de parada, idempotência e eventos WebSocket continuam protegidos. Consulte [`docs/rap-007b2a-supervised-execution.md`](docs/rap-007b2a-supervised-execution.md) para o contrato e um exemplo exclusivamente mock. O Godot continua apenas como visualizador.
+
+A RAP-007B.2B integra a demo a `SupervisedExecutionService` e ao mesmo `SimulationWorld` durante três ciclos mock. O entrypoint standalone usa SQLite temporário, fornece consulta de ciclos/orçamento e preserva snapshots compatíveis com o Godot. Consulte [`docs/rap-007b2b-supervised-cognitive-execution.md`](docs/rap-007b2b-supervised-cognitive-execution.md) para execução local e evidências.
 
 ### Visualização Godot (RAP-007)
 

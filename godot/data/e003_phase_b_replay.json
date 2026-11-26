@@ -1,0 +1,500 @@
+{
+  "schema_version": 1,
+  "experiment_id": "E-003-phase-B",
+  "session_id": "08989dbd363944dca7ea5619a5301ed5",
+  "source": {
+    "timeline": "SQLite cognitive_cycles, action_events and discoveries",
+    "scene_layout": "RAP-003 default clearing layout; presentation geometry only"
+  },
+  "coordinate_mapping": {
+    "python_x": "godot_x",
+    "python_y": "godot_z",
+    "godot_y": "terrain_height"
+  },
+  "scene_objects": [
+    {
+      "object_id": "stone-01",
+      "kind": "stone",
+      "position": {
+        "python_2d": {
+          "x": 3.0,
+          "y": 0.0
+        },
+        "godot_3d": {
+          "x": 3.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "appearance": "Objeto cinza, irregular e baixo.",
+      "visual_only_layout": true
+    },
+    {
+      "object_id": "tree-01",
+      "kind": "tree",
+      "position": {
+        "python_2d": {
+          "x": 5.0,
+          "y": 2.5
+        },
+        "godot_3d": {
+          "x": 5.0,
+          "y": 0.0,
+          "z": 2.5
+        }
+      },
+      "appearance": "Forma alta com tronco marrom e copa verde.",
+      "visual_only_layout": true
+    },
+    {
+      "object_id": "bush-01",
+      "kind": "bush",
+      "position": {
+        "python_2d": {
+          "x": 2.0,
+          "y": -3.0
+        },
+        "godot_3d": {
+          "x": 2.0,
+          "y": 0.0,
+          "z": -3.0
+        }
+      },
+      "appearance": "Volume verde e denso próximo ao solo.",
+      "visual_only_layout": true
+    },
+    {
+      "object_id": "structure-01",
+      "kind": "structure",
+      "position": {
+        "python_2d": {
+          "x": -4.0,
+          "y": 0.0
+        },
+        "godot_3d": {
+          "x": -4.0,
+          "y": 0.0,
+          "z": 0.0
+        }
+      },
+      "appearance": "Volume retangular marrom com uma abertura escura.",
+      "visual_only_layout": true
+    }
+  ],
+  "cycles": [
+    {
+      "ordinal": 1,
+      "cycle_id": "deb45bed-ae9d-4498-9b3f-fefc5063441b",
+      "timestamp": "2026-11-23T15:31:34.933895+00:00",
+      "objective": "Aproximar-se da pedra para depois inspecioná-la",
+      "perception": {
+        "tick": 0,
+        "fox_position": {
+          "python_2d": {
+            "x": 0.0,
+            "y": 0.0
+          },
+          "godot_3d": {
+            "x": 0.0,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "fox_heading_degrees": 0.0,
+        "visible_objects": [
+          {
+            "object_id": "stone-01",
+            "distance_m": 3.0,
+            "bearing_degrees": 0.0,
+            "appearance": "Objeto cinza, irregular e baixo.",
+            "apparent_properties": {
+              "altura": "baixa",
+              "cor": "cinza",
+              "forma": "irregular"
+            },
+            "apparent_state": {
+              "motion": "parado"
+            },
+            "discovered_properties": []
+          },
+          {
+            "object_id": "bush-01",
+            "distance_m": 3.605551275463989,
+            "bearing_degrees": -56.309932474020215,
+            "appearance": "Volume verde e denso próximo ao solo.",
+            "apparent_properties": {
+              "altura": "baixa",
+              "cor": "verde",
+              "densidade": "densa"
+            },
+            "apparent_state": {
+              "motion": "parada"
+            },
+            "discovered_properties": []
+          },
+          {
+            "object_id": "tree-01",
+            "distance_m": 5.5901699437494745,
+            "bearing_degrees": 26.565051177077976,
+            "appearance": "Forma alta com tronco marrom e copa verde.",
+            "apparent_properties": {
+              "copa": "verde",
+              "forma": "vertical",
+              "tronco": "marrom"
+            },
+            "apparent_state": {
+              "motion": "parada"
+            },
+            "discovered_properties": []
+          }
+        ]
+      },
+      "action": {
+        "kind": "approach",
+        "target_id": "stone-01",
+        "position": null
+      },
+      "result": {
+        "status": "succeeded",
+        "error_code": null,
+        "error": null,
+        "perception": {
+          "tick": 1,
+          "fox_position": {
+            "python_2d": {
+              "x": 2.05,
+              "y": 0.0
+            },
+            "godot_3d": {
+              "x": 2.05,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          "fox_heading_degrees": 0.0,
+          "visible_objects": [
+            {
+              "object_id": "stone-01",
+              "distance_m": 0.9500000000000002,
+              "bearing_degrees": 0.0,
+              "appearance": "Objeto cinza, irregular e baixo.",
+              "apparent_properties": {
+                "altura": "baixa",
+                "cor": "cinza",
+                "forma": "irregular"
+              },
+              "apparent_state": {
+                "motion": "parado"
+              },
+              "discovered_properties": []
+            },
+            {
+              "object_id": "tree-01",
+              "distance_m": 3.8668462601970615,
+              "bearing_degrees": 40.279863068956445,
+              "appearance": "Forma alta com tronco marrom e copa verde.",
+              "apparent_properties": {
+                "copa": "verde",
+                "forma": "vertical",
+                "tronco": "marrom"
+              },
+              "apparent_state": {
+                "motion": "parada"
+              },
+              "discovered_properties": []
+            }
+          ]
+        },
+        "discoveries": []
+      },
+      "events": [
+        {
+          "event_id": "event-805f9f3521794b53a7f92eb785a0f81d-0001",
+          "kind": "approach",
+          "tick": 1,
+          "object_id": "stone-01",
+          "payload": {
+            "from": {
+              "x": 0.0,
+              "y": 0.0
+            },
+            "to": {
+              "x": 2.05,
+              "y": 0.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ordinal": 2,
+      "cycle_id": "f61b524a-7954-4ac7-a88d-ad83c3977be4",
+      "timestamp": "2026-11-23T15:31:39.207331+00:00",
+      "objective": "Inspecionar a pedra agora que estou próximo",
+      "perception": {
+        "tick": 1,
+        "fox_position": {
+          "python_2d": {
+            "x": 2.05,
+            "y": 0.0
+          },
+          "godot_3d": {
+            "x": 2.05,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "fox_heading_degrees": 0.0,
+        "visible_objects": [
+          {
+            "object_id": "stone-01",
+            "distance_m": 0.9500000000000002,
+            "bearing_degrees": 0.0,
+            "appearance": "Objeto cinza, irregular e baixo.",
+            "apparent_properties": {
+              "altura": "baixa",
+              "cor": "cinza",
+              "forma": "irregular"
+            },
+            "apparent_state": {
+              "motion": "parado"
+            },
+            "discovered_properties": []
+          },
+          {
+            "object_id": "tree-01",
+            "distance_m": 3.8668462601970615,
+            "bearing_degrees": 40.279863068956445,
+            "appearance": "Forma alta com tronco marrom e copa verde.",
+            "apparent_properties": {
+              "copa": "verde",
+              "forma": "vertical",
+              "tronco": "marrom"
+            },
+            "apparent_state": {
+              "motion": "parada"
+            },
+            "discovered_properties": []
+          }
+        ]
+      },
+      "action": {
+        "kind": "inspect",
+        "target_id": "stone-01",
+        "position": null
+      },
+      "result": {
+        "status": "succeeded",
+        "error_code": null,
+        "error": null,
+        "perception": {
+          "tick": 2,
+          "fox_position": {
+            "python_2d": {
+              "x": 2.05,
+              "y": 0.0
+            },
+            "godot_3d": {
+              "x": 2.05,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          "fox_heading_degrees": 0.0,
+          "visible_objects": [
+            {
+              "object_id": "stone-01",
+              "distance_m": 0.9500000000000002,
+              "bearing_degrees": 0.0,
+              "appearance": "Objeto cinza, irregular e baixo.",
+              "apparent_properties": {
+                "altura": "baixa",
+                "cor": "cinza",
+                "forma": "irregular"
+              },
+              "apparent_state": {
+                "motion": "parado"
+              },
+              "discovered_properties": [
+                {
+                  "description": "A pedra é composta de basalto.",
+                  "property_key": "composition",
+                  "value": "basalto"
+                }
+              ]
+            },
+            {
+              "object_id": "tree-01",
+              "distance_m": 3.8668462601970615,
+              "bearing_degrees": 40.279863068956445,
+              "appearance": "Forma alta com tronco marrom e copa verde.",
+              "apparent_properties": {
+                "copa": "verde",
+                "forma": "vertical",
+                "tronco": "marrom"
+              },
+              "apparent_state": {
+                "motion": "parada"
+              },
+              "discovered_properties": []
+            }
+          ]
+        },
+        "discoveries": [
+          {
+            "discovery_id": "discovery-805f9f3521794b53a7f92eb785a0f81d-0001",
+            "source_event_id": "event-805f9f3521794b53a7f92eb785a0f81d-0002",
+            "object_id": "stone-01",
+            "property": {
+              "property_key": "composition",
+              "value": "basalto",
+              "description": "A pedra é composta de basalto."
+            },
+            "tick": 2
+          }
+        ]
+      },
+      "events": [
+        {
+          "event_id": "event-805f9f3521794b53a7f92eb785a0f81d-0002",
+          "kind": "inspection",
+          "tick": 2,
+          "object_id": "stone-01",
+          "payload": {}
+        }
+      ]
+    },
+    {
+      "ordinal": 3,
+      "cycle_id": "7ca1512c-debb-4ced-92d7-2af5cf31f11e",
+      "timestamp": "2026-11-23T15:31:45.577724+00:00",
+      "objective": "Observar a pedra para monitorar mudanças após a inspeção",
+      "perception": {
+        "tick": 2,
+        "fox_position": {
+          "python_2d": {
+            "x": 2.05,
+            "y": 0.0
+          },
+          "godot_3d": {
+            "x": 2.05,
+            "y": 0.0,
+            "z": 0.0
+          }
+        },
+        "fox_heading_degrees": 0.0,
+        "visible_objects": [
+          {
+            "object_id": "stone-01",
+            "distance_m": 0.9500000000000002,
+            "bearing_degrees": 0.0,
+            "appearance": "Objeto cinza, irregular e baixo.",
+            "apparent_properties": {
+              "altura": "baixa",
+              "cor": "cinza",
+              "forma": "irregular"
+            },
+            "apparent_state": {
+              "motion": "parado"
+            },
+            "discovered_properties": [
+              {
+                "description": "A pedra é composta de basalto.",
+                "property_key": "composition",
+                "value": "basalto"
+              }
+            ]
+          },
+          {
+            "object_id": "tree-01",
+            "distance_m": 3.8668462601970615,
+            "bearing_degrees": 40.279863068956445,
+            "appearance": "Forma alta com tronco marrom e copa verde.",
+            "apparent_properties": {
+              "copa": "verde",
+              "forma": "vertical",
+              "tronco": "marrom"
+            },
+            "apparent_state": {
+              "motion": "parada"
+            },
+            "discovered_properties": []
+          }
+        ]
+      },
+      "action": {
+        "kind": "observe",
+        "target_id": "stone-01",
+        "position": null
+      },
+      "result": {
+        "status": "succeeded",
+        "error_code": null,
+        "error": null,
+        "perception": {
+          "tick": 3,
+          "fox_position": {
+            "python_2d": {
+              "x": 2.05,
+              "y": 0.0
+            },
+            "godot_3d": {
+              "x": 2.05,
+              "y": 0.0,
+              "z": 0.0
+            }
+          },
+          "fox_heading_degrees": 0.0,
+          "visible_objects": [
+            {
+              "object_id": "stone-01",
+              "distance_m": 0.9500000000000002,
+              "bearing_degrees": 0.0,
+              "appearance": "Objeto cinza, irregular e baixo.",
+              "apparent_properties": {
+                "altura": "baixa",
+                "cor": "cinza",
+                "forma": "irregular"
+              },
+              "apparent_state": {
+                "motion": "parado"
+              },
+              "discovered_properties": [
+                {
+                  "description": "A pedra é composta de basalto.",
+                  "property_key": "composition",
+                  "value": "basalto"
+                }
+              ]
+            },
+            {
+              "object_id": "tree-01",
+              "distance_m": 3.8668462601970615,
+              "bearing_degrees": 40.279863068956445,
+              "appearance": "Forma alta com tronco marrom e copa verde.",
+              "apparent_properties": {
+                "copa": "verde",
+                "forma": "vertical",
+                "tronco": "marrom"
+              },
+              "apparent_state": {
+                "motion": "parada"
+              },
+              "discovered_properties": []
+            }
+          ]
+        },
+        "discoveries": []
+      },
+      "events": [
+        {
+          "event_id": "event-805f9f3521794b53a7f92eb785a0f81d-0003",
+          "kind": "observation",
+          "tick": 3,
+          "object_id": "stone-01",
+          "payload": {}
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"""Contratos do sistema cognitivo."""

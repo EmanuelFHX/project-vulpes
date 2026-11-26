@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cj6uo345n72vx"]
+
+[ext_resource type="Script" uid="uid://c5ius3i0e6elj" path="res://scripts/ReplayController.gd" id="1"]
+
+[node name="Replay" type="Node"]
+script = ExtResource("1")

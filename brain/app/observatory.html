@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Observatório Cognitivo — Raposa Artificial</title>
+  <style>
+    :root { color-scheme: light dark; font: 16px/1.5 system-ui, sans-serif; }
+    body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+    header, .controls, .metrics { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; }
+    button { padding: .55rem .8rem; cursor: pointer; }
+    #status { margin: 1rem 0; padding: .75rem; background: color-mix(in srgb, CanvasText 8%, Canvas); }
+    article { border: 1px solid color-mix(in srgb, CanvasText 25%, Canvas); border-radius: 8px; padding: 1rem; margin: 1rem 0; }
+    .learning-section { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid color-mix(in srgb, CanvasText 20%, Canvas); }
+    .learning-section h3 { margin: .25rem 0 .5rem; }
+    .learning-section ul { margin: .25rem 0 .75rem; padding-left: 1.25rem; }
+    .learning-section li { margin: .35rem 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <header><h1>Observatório Cognitivo</h1><span>Raposa Artificial · RAP-009</span></header>
+  <p>Acompanhe uma operação mock finita. A sessão biológica usa decisões roteirizadas apenas para validar a integração; ela não demonstra comportamento emergente.</p>
+  <section class="controls">
+    <label for="scenario">Cenário</label>
+    <select id="scenario"><option value="clearing">Clareira histórica</option><option value="biology">Necessidades biológicas</option></select>
+    <button id="refresh">Atualizar estado</button>
+    <button id="session">Nova sessão mock</button>
+    <button id="run">Iniciar 3 ciclos mock</button>
+    <button id="stop" disabled>Interromper entre ciclos</button>
+  </section>
+  <div id="status" role="status">Criando sessão mock…</div>
+  <section class="metrics" id="metrics"></section>
+  <p id="viewer-session"></p>
+  <main id="timeline" aria-live="polite"></main>
+  <script>
+    const statusBox = document.querySelector('#status');
+    const timeline = document.querySelector('#timeline');
+    const viewerSession = document.querySelector('#viewer-session');
+    let session = null;
+    let activeJob = null;
+    async function api(path, options) {
+      const response = await fetch(path, options);
+      if (!response.ok) throw new Error(`${response.status}: ${await response.text()}`);
+      return response.status === 204 ? null : response.json();
+    }
+    function showCycle(cycle) {
+      const card = document.createElement('article');
+      const title = document.createElement('h2');
+      title.textContent = `${cycle.started_at} · ${cycle.status}`;
+      const content = document.createElement('pre');
+      const visible = (cycle.perception?.visible_objects ?? []).map(o => ({
+        id: o.object_ref.object_id, appearance: o.appearance,
+        distance_m: o.distance_m, discovered_properties: o.discovered_properties
+      }));
+      content.textContent = JSON.stringify({
+        percepcao: visible, memorias: cycle.memories_used,
+        conteudo_de_memoria: cycle.memory_summaries, objetivo: cycle.objective,
+        fisiologia_percebida: cycle.perception?.biology,
+        recursos_percebidos: cycle.perception?.resources,
+        objetivo_estruturado: cycle.active_goal,
+        motivacoes: cycle.motivation_snapshot,
+        transicoes_de_objetivo: cycle.goal_transitions,
+        transicao_fisiologica: cycle.biological_transition,
+        estado_apos_acao: cycle.result_perception,
+        justificativa: cycle.operational_rationale,
+        acao: { kind: cycle.action_kind, parameters: cycle.action_parameters },
+        resultado: { status: cycle.result_status, error: cycle.result_error },
+        descobertas: cycle.discoveries
+      }, null, 2);
+      card.append(title, content);
+      const learning = cycle?.learning ?? (cycle?.learning_context ? {
+        recovered: cycle.learning_context,
+        knowledge: cycle.learning_updates ?? [],
+        recent_experiences: cycle.learning_classification
+          ? [{ summary: `${cycle.action_kind ?? 'ação'} · ${cycle.learning_classification}` }] : [],
+        context_metrics: cycle.context_metrics ?? {},
+      } : cycle?.payload?.learning ?? cycle?.snapshot?.learning);
+      if (learning && typeof learning === 'object') card.append(showLearning(learning));
+      const events = Array.isArray(cycle?.events) ? cycle.events : [];
+      const learningEvents = events.filter(event => typeof event?.event_type === 'string' && event.event_type.startsWith('learning.'));
+      for (const event of learningEvents) card.append(showLearningEvent(event));
+      return card;
+    }
+    function showLearning(learning) {
+      const section = document.createElement('section');
+      section.className = 'learning-section';
+      const heading = document.createElement('h3');
+      heading.textContent = 'Aprendizado registrado';
+      section.append(heading);
+      const experiences = Array.isArray(learning.recent_experiences) ? learning.recent_experiences : [];
+      if (experiences.length) {
+        const label = document.createElement('strong');
+        label.textContent = 'Experiências recentes';
+        const list = document.createElement('ul');
+        for (const experience of experiences) {
+          const item = document.createElement('li');
+          item.textContent = typeof experience === 'string'
+            ? experience
+            : String(experience?.summary ?? experience?.content ?? 'Resumo indisponível');
+          list.append(item);
+        }
+        section.append(label, list);
+      }
+      const knowledge = Array.isArray(learning.knowledge) ? learning.knowledge : [];
+      if (knowledge.length) {
+        const label = document.createElement('strong');
+        label.textContent = 'Conhecimentos e evidências';
+        const list = document.createElement('ul');
+        for (const entry of knowledge) {
+          const item = document.createElement('li');
+          const details = [
+            entry?.confidence_label ? `confiança: ${entry.confidence_label}` : null,
+            entry?.support_count != null ? `apoios: ${entry.support_count}` : null,
+            entry?.contradiction_count != null ? `contradições: ${entry.contradiction_count}` : null,
+            entry?.validity_state ? `validade: ${entry.validity_state}` : null,
+          ].filter(Boolean);
+          item.textContent = [entry?.statement ?? 'Conhecimento sem enunciado', ...details].join(' · ');
+          list.append(item);
+        }
+        section.append(label, list);
+      }
+      const recovered = Array.isArray(learning.recovered)
+        ? learning.recovered
+        : Object.values(learning.recovered ?? {}).flatMap(value => Array.isArray(value) ? value : []);
+      if (recovered.length) {
+        const label = document.createElement('strong');
+        label.textContent = 'Conhecimentos recuperados';
+        const list = document.createElement('ul');
+        for (const entry of recovered) {
+          const item = document.createElement('li');
+          const evidence = [
+            entry?.confidence_label ? `confiança: ${entry.confidence_label}` : null,
+            entry?.support_count != null ? `apoios: ${entry.support_count}` : null,
+            entry?.contradiction_count != null ? `contradições: ${entry.contradiction_count}` : null,
+            entry?.validity_state ? `validade: ${entry.validity_state}` : null,
+          ].filter(Boolean);
+          item.textContent = [String(entry?.statement ?? entry?.id ?? 'Conhecimento sem resumo'), ...evidence].join(' · ');
+          list.append(item);
+        }
+        section.append(label, list);
+      }
+      const metrics = learning.context_metrics;
+      if (metrics && typeof metrics === 'object') {
+        const summary = document.createElement('p');
+        const selected = metrics.learning_records_selected ?? metrics.experiences_selected;
+        const omitted = metrics.experiences_omitted ?? 0;
+        const limit = metrics.context_limit_chars;
+        summary.textContent = `Contexto: ${metrics.context_chars ?? '—'} caracteres · ${selected ?? '—'} registros recuperados · ${omitted} experiências omitidas · limite ${limit ?? '—'} caracteres`;
+        section.append(summary);
+      }
+      return section;
+    }
+    function showLearningEvent(event) {
+      const section = document.createElement('section');
+      section.className = 'learning-section';
+      const title = document.createElement('h3');
+      title.textContent = `Evento de aprendizado · ${event.event_type}`;
+      section.append(title);
+      const learning = event?.payload?.learning ?? event?.payload;
+      if (learning && typeof learning === 'object') section.append(showLearning(learning));
+      return section;
+    }
+    async function refresh() {
+      if (!session) return;
+      const [cycles, budget] = await Promise.all([
+        api(`/live-demo/sessions/${session.session_id}/cycles`),
+        api(`/live-demo/sessions/${session.session_id}/budget`).catch(() => null)
+      ]);
+      statusBox.textContent = `Sessao mock ${session.session_id} · tick ${session.tick} · objetivo: ${session.current_goal ?? 'ainda nao definido'}`;
+      if (budget) statusBox.textContent += ` · operacao: ${budget.execution_state}`;
+      document.querySelector('#metrics').textContent = budget
+        ? `Ciclos persistidos: ${cycles.length} · chamadas reservadas: ${budget.calls_reserved} · saldo: ${budget.remaining}`
+        : `Ciclos persistidos: ${cycles.length} · operacao ainda nao iniciada`;
+      timeline.replaceChildren(...cycles.slice().reverse().map(showCycle));
+      viewerSession.textContent = `ID para Observacao ao vivo no Godot: ${session.session_id}`;
+    }
+    async function newSession() {
+      const scenario = document.querySelector('#scenario').value;
+      session = await api(`/live-demo/sessions?scenario=${encodeURIComponent(scenario)}`, { method: 'POST' });
+      activeJob = null;
+      document.querySelector('#stop').disabled = true;
+      await refresh();
+    }
+    document.querySelector('#refresh').onclick = () => refresh().catch(e => statusBox.textContent = e.message);
+    document.querySelector('#session').onclick = () => newSession().catch(e => statusBox.textContent = e.message);
+    document.querySelector('#run').onclick = async () => {
+      if (!session || activeJob) return;
+      try {
+        const job = await api(`/live-demo/sessions/${session.session_id}/run`, {
+          method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({cycles: 3})
+        });
+        activeJob = job.job_id;
+        document.querySelector('#stop').disabled = false;
+        while (activeJob) {
+          const current = await api(`/live-demo/sessions/${session.session_id}/runs/${activeJob}`);
+          statusBox.textContent = `Execucao ${current.status}: ${current.completed_cycles}/${current.requested_cycles}`;
+          await refresh();
+          if (!['queued','running'].includes(current.status)) { activeJob = null; break; }
+          await new Promise(resolve => setTimeout(resolve, 500));
+        }
+        document.querySelector('#stop').disabled = true;
+        await refresh();
+      } catch (e) {
+        statusBox.textContent = e.message;
+        activeJob = null;
+        document.querySelector('#stop').disabled = true;
+      }
+    };
+    document.querySelector('#stop').onclick = async () => {
+      if (!activeJob) return;
+      try { await api(`/live-demo/sessions/${session.session_id}/runs/${activeJob}/stop`, {method:'POST'}); }
+      catch (e) { statusBox.textContent = e.message; }
+    };
+    newSession().catch(e => statusBox.textContent = e.message);
+  </script>
+</body>
+</html>
