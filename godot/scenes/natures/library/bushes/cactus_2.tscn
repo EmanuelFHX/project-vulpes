@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/VegetationAsset3D.gd" id="1_asset"]
+[ext_resource type="PackedScene" path="res://assets/nature/bushes/Cactus_2.fbx" id="2_model"]
+
+[node name="Cactus_2" type="Node3D"]
+script = ExtResource("1_asset")
+asset_id = "bushes_cactus_2"
+category = 1
+scale_min = 0.8
+scale_max = 1.25
+maximum_ground_slope_degrees = 30.0
+minimum_spacing_m = 1.5
+collision_radius_m = 0.35
+collision_height_m = 0.9
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

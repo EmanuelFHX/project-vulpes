@@ -31,6 +31,9 @@ from app.memory.learning import (
     LearningObservation, classify_cycle, confidence_state,
     derive_procedural_observation, derive_semantic_observation,
 )
+from app.behavior.profile import (
+    BehaviorEvidence, BehaviorProfile, apply_evidence, neutral_profile,
+)
 from app.providers.base import RealExecutionBlocked
 from app.providers.endpoints import canonicalize_nvidia_endpoint
 from app.simulation.biology import BiologicalTransition, BiologyState
@@ -49,7 +52,7 @@ from app.schemas.contracts import (
 
 logger = logging.getLogger(__name__)
 MAX_QUERY_LIMIT = 500
-CURRENT_SCHEMA_VERSION = 12
+CURRENT_SCHEMA_VERSION = 13
 
 
 class MemoryStoreError(RuntimeError):
@@ -443,6 +446,54 @@ _MIGRATIONS: dict[int, tuple[str, ...]] = {
             FOREIGN KEY(source_cycle_id) REFERENCES cognitive_cycles(cycle_id)
         )""",
         "CREATE INDEX idx_spatial_places_scoped_scope ON spatial_places_scoped(agent_id,environment_id,session_id)",
+    ),
+    13: (
+        """CREATE TABLE behavior_profiles (
+            profile_id TEXT PRIMARY KEY,
+            agent_id TEXT NOT NULL,
+            experiment_id TEXT NOT NULL,
+            scope_id TEXT NOT NULL,
+            session_id TEXT NOT NULL,
+            profile_json TEXT NOT NULL CHECK(json_valid(profile_json)),
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL,
+            UNIQUE(agent_id,experiment_id,scope_id),
+            FOREIGN KEY(session_id,agent_id) REFERENCES simulation_sessions(session_id,agent_id)
+        )""",
+        """CREATE TABLE behavior_processed_experiences (
+            profile_id TEXT NOT NULL,
+            experience_id TEXT NOT NULL,
+            trait TEXT NOT NULL CHECK(trait IN ('curiosity','caution','persistence','familiarity','flexibility')),
+            processed_at TEXT NOT NULL,
+            PRIMARY KEY(profile_id,experience_id,trait),
+            FOREIGN KEY(profile_id) REFERENCES behavior_profiles(profile_id)
+        )""",
+        """CREATE TABLE behavior_processed_cycles (
+            profile_id TEXT NOT NULL,
+            cycle_id TEXT NOT NULL,
+            processed_at TEXT NOT NULL,
+            PRIMARY KEY(profile_id,cycle_id),
+            FOREIGN KEY(profile_id) REFERENCES behavior_profiles(profile_id),
+            FOREIGN KEY(cycle_id) REFERENCES cognitive_cycles(cycle_id)
+        )""",
+        """CREATE TABLE behavior_adjustments (
+            adjustment_id TEXT PRIMARY KEY,
+            profile_id TEXT NOT NULL,
+            agent_id TEXT NOT NULL,
+            session_id TEXT NOT NULL,
+            experience_id TEXT NOT NULL,
+            trait TEXT NOT NULL CHECK(trait IN ('curiosity','caution','persistence','familiarity','flexibility')),
+            before_value REAL NOT NULL CHECK(before_value BETWEEN 0 AND 100),
+            after_value REAL NOT NULL CHECK(after_value BETWEEN 0 AND 100),
+            rationale TEXT NOT NULL,
+            evidence_json TEXT NOT NULL CHECK(json_valid(evidence_json)),
+            tick INTEGER NOT NULL CHECK(tick >= 0),
+            created_at TEXT NOT NULL,
+            UNIQUE(profile_id,experience_id,trait),
+            FOREIGN KEY(profile_id) REFERENCES behavior_profiles(profile_id),
+            FOREIGN KEY(session_id,agent_id) REFERENCES simulation_sessions(session_id,agent_id)
+        )""",
+        "CREATE INDEX idx_behavior_adjustments_profile ON behavior_adjustments(profile_id,created_at DESC)",
     ),
 }
 
@@ -1190,6 +1241,373 @@ class SQLiteMemoryStore:
             "total_tokens": int(row["tokens"] or 0),
         }
 
+    def _behavior_scope(self) -> str:
+        return self.learning_continuity_id or f"session:{self.session_id}"
+
+    async def behavior_profile(self, *, experiment_id: str | None = None) -> dict[str, Any]:
+        """Return or initialize the profile within explicit agent/experiment continuity."""
+        experiment_key = experiment_id or ""
+        scope_id = self._behavior_scope()
+        profile_id = uuid5(
+            NAMESPACE_URL,
+            f"raposa-behavior:{self.agent_id}:{experiment_key}:{scope_id}",
+        ).hex
+        now = _now()
+        initial = neutral_profile()
+        payload = {"values": initial.values, "evidence_counts": initial.evidence_counts}
+        async with self._transaction():
+            await self._db.execute(
+                """INSERT OR IGNORE INTO behavior_profiles
+                (profile_id,agent_id,experiment_id,scope_id,session_id,profile_json,created_at,updated_at)
+                VALUES (?,?,?,?,?,?,?,?)""",
+                (profile_id, self.agent_id, experiment_key, scope_id, self.session_id,
+                 _json(payload), now, now),
+            )
+            row = await self._fetchone_unlocked(
+                """SELECT profile_json FROM behavior_profiles
+                WHERE profile_id=? AND agent_id=? AND experiment_id=? AND scope_id=?""",
+                (profile_id, self.agent_id, experiment_key, scope_id),
+            )
+            if row is None:
+                raise InvalidMemoryRecord("Behavior profile could not be resolved in its scope.")
+            profile = json.loads(row["profile_json"])
+            history = await self._fetchall_unlocked(
+                """SELECT trait,before_value,after_value,experience_id,rationale,tick,agent_id,session_id
+                FROM behavior_adjustments WHERE profile_id=?
+                ORDER BY created_at DESC,adjustment_id DESC LIMIT 5""",
+                (profile_id,),
+            )
+        return {**self._serialize_behavior_profile(profile),
+                "recent_changes": [dict(item) for item in history]}
+
+    async def adapt_behavior_from_cycle(
+        self, cycle_id: str, *, experiment_id: str | None = None,
+        source_session_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Adapt only from a committed successful cycle; replay is idempotent."""
+        from app.cognition.models import CycleRecord
+
+        experiment_key = experiment_id or ""
+        source_session_id = source_session_id or self.session_id
+        if source_session_id != self.session_id and self.learning_continuity_id is None:
+            raise InvalidMemoryRecord("Behavior continuity is not enabled for this session.")
+        scope_id = self._behavior_scope()
+        profile_id = uuid5(
+            NAMESPACE_URL,
+            f"raposa-behavior:{self.agent_id}:{experiment_key}:{scope_id}",
+        ).hex
+        now = _now()
+        initial = neutral_profile()
+        async with self._transaction():
+            await self._db.execute(
+                """INSERT OR IGNORE INTO behavior_profiles
+                (profile_id,agent_id,experiment_id,scope_id,session_id,profile_json,created_at,updated_at)
+                VALUES (?,?,?,?,?,?,?,?)""",
+                (profile_id, self.agent_id, experiment_key, scope_id, self.session_id,
+                 _json({"values": initial.values, "evidence_counts": initial.evidence_counts}), now, now),
+            )
+            row = await self._fetchone_unlocked(
+                """SELECT c.payload_json,c.status,c.experiment_id,c.session_id
+                FROM cognitive_cycles c JOIN simulation_sessions s ON s.session_id=c.session_id
+                WHERE c.cycle_id=? AND c.agent_id=? AND c.session_id=?
+                AND COALESCE(c.experiment_id,'')=? AND (c.session_id=? OR
+                    (? IS NOT NULL AND json_extract(s.metadata_json,'$.learning_continuity_id')=?))""",
+                (cycle_id, self.agent_id, source_session_id, experiment_key,
+                 self.session_id, self.learning_continuity_id, self.learning_continuity_id),
+            )
+            if row is None:
+                raise InvalidMemoryRecord("Behavior source cycle is outside this session or experiment.")
+            source_session_id = row["session_id"]
+            cycle = CycleRecord.model_validate_json(row["payload_json"])
+            if cycle.cycle_id.hex != cycle_id.replace("-", "") or row["status"] != cycle.status:
+                raise InvalidMemoryRecord("Behavior source differs from its durable cycle record.")
+            profile_row = await self._fetchone_unlocked(
+                "SELECT profile_json FROM behavior_profiles WHERE profile_id=? AND agent_id=?",
+                (profile_id, self.agent_id),
+            )
+            profile_payload = json.loads(profile_row["profile_json"])
+            profile = BehaviorProfile(
+                values=profile_payload.get("values", {}),
+                evidence_counts=profile_payload.get("evidence_counts", {}),
+            )
+            profile.validate()
+            already_processed = await self._fetchone_unlocked(
+                "SELECT 1 FROM behavior_processed_cycles WHERE profile_id=? AND cycle_id=?",
+                (profile_id, cycle_id),
+            )
+            if already_processed is not None:
+                return {
+                    "profile": self._serialize_behavior_profile(profile_payload),
+                    "updates": [], "recent_changes": [], "signals_processed": 0,
+                    "already_processed": True,
+                }
+            prior_rows = await self._fetchall_unlocked(
+                """SELECT c.payload_json,c.session_id FROM cognitive_cycles c
+                JOIN simulation_sessions s ON s.session_id=c.session_id
+                WHERE c.agent_id=? AND COALESCE(c.experiment_id,'')=? AND c.cycle_id<>?
+                AND (c.session_id=? OR (? IS NOT NULL AND
+                    json_extract(s.metadata_json,'$.learning_continuity_id')=?))
+                ORDER BY COALESCE(c.completed_at,c.started_at) DESC LIMIT 30""",
+                (self.agent_id, experiment_key, cycle_id, self.session_id,
+                 self.learning_continuity_id, self.learning_continuity_id),
+            )
+            prior_cycles = [(CycleRecord.model_validate_json(item["payload_json"]), item["session_id"])
+                            for item in prior_rows]
+            action_event = await self._fetchone_unlocked(
+                """SELECT event_id,kind,object_id FROM action_events WHERE cycle_id=? AND agent_id=?
+                AND session_id=? AND action_id=? AND status='succeeded' LIMIT 1""",
+                (cycle_id, self.agent_id, source_session_id, str(cycle.action_id)),
+            ) if cycle.action_id is not None else None
+            expected_event_kind = {
+                "approach": "approach", "inspect": "inspection",
+                "observe": "observation", "wait": "wait",
+            }.get(cycle.action_kind)
+            action_event_valid = bool(
+                action_event is not None and action_event["kind"] == expected_event_kind
+                and (not (cycle.action_parameters.get("target") or {}).get("object_id")
+                     or action_event["object_id"] == (cycle.action_parameters.get("target") or {}).get("object_id"))
+            )
+            discovery_event = None
+            adverse_event = None
+            biological_action_valid = False
+            prior_success_ids: set[str] = set()
+            if cycle.action_id is not None:
+                biology_rows = await self._fetchall_unlocked(
+                    "SELECT action_id,payload_json FROM biological_events WHERE cycle_id=? AND agent_id=? AND session_id=?",
+                    (cycle_id, self.agent_id, source_session_id),
+                )
+                for biology_row in biology_rows:
+                    event_payload = json.loads(biology_row["payload_json"])
+                    if (biology_row["action_id"] == str(cycle.action_id)
+                            and event_payload.get("event", {}).get("kind") == "biology.changed"
+                            and event_payload.get("event", {}).get("data", {}).get("action") == cycle.action_kind
+                            and event_payload.get("transition") == cycle.biological_transition):
+                        biological_action_valid = True
+                        adverse_event = True
+                        break
+            if action_event is not None:
+                discovery_rows = await self._fetchall_unlocked(
+                    """SELECT d.discovery_id,d.object_id,d.property_key,d.property_value,d.description
+                    FROM discoveries d JOIN action_events e
+                    ON e.session_id=d.session_id AND e.event_id=d.source_event_id
+                    WHERE d.agent_id=? AND d.session_id=? AND e.cycle_id=? AND e.kind='inspection'""",
+                    (self.agent_id, source_session_id, cycle_id),
+                )
+                durable_discoveries = {(
+                    item["discovery_id"], item["object_id"], item["property_key"],
+                    item["property_value"], item["description"],
+                ) for item in discovery_rows}
+                cycle_discoveries = {
+                    (item.get("discovery_id"), item.get("object_ref", {}).get("object_id"),
+                     item.get("property", {}).get("property_key"),
+                     item.get("property", {}).get("value"),
+                     item.get("property", {}).get("description"))
+                    for item in cycle.discoveries
+                }
+                discovery_event = bool(durable_discoveries & cycle_discoveries)
+            for prior, prior_session_id in prior_cycles:
+                if prior.status != "completed" or prior.result_status != "succeeded" or not prior.action_id:
+                    continue
+                prior_kind = {"approach": "approach", "inspect": "inspection",
+                              "observe": "observation", "wait": "wait"}.get(prior.action_kind)
+                verified_event = False
+                if prior_kind is not None:
+                    verified_event = await self._fetchone_unlocked(
+                        """SELECT 1 FROM action_events WHERE cycle_id=? AND agent_id=? AND session_id=?
+                        AND action_id=? AND status='succeeded' AND kind=? LIMIT 1""",
+                        (str(prior.cycle_id), self.agent_id, prior_session_id,
+                         str(prior.action_id), prior_kind),
+                    ) is not None
+                biology_rows = await self._fetchall_unlocked(
+                    """SELECT action_id,payload_json FROM biological_events WHERE cycle_id=? AND agent_id=?
+                    AND session_id=? AND kind='biology.changed'""",
+                    (str(prior.cycle_id), self.agent_id, prior_session_id),
+                )
+                biology_valid = any(
+                    item["action_id"] == str(prior.action_id)
+                    and (payload := json.loads(item["payload_json"])).get("event", {}).get("data", {}).get("action")
+                        == prior.action_kind
+                    and payload.get("transition") == prior.biological_transition
+                    for item in biology_rows
+                )
+                if verified_event or biology_valid:
+                    prior_success_ids.add(str(prior.cycle_id))
+            signals = self._behavior_signals(
+                cycle, [item for item, _ in prior_cycles],
+                action_event_valid=(action_event_valid or biological_action_valid),
+                discovery_valid=bool(discovery_event), adverse_valid=bool(adverse_event),
+                prior_success_ids=prior_success_ids,
+            )
+            updates: list[dict[str, Any]] = []
+            for evidence in signals:
+                inserted = await self._db.execute(
+                    """INSERT OR IGNORE INTO behavior_processed_experiences
+                    (profile_id,experience_id,trait,processed_at) VALUES (?,?,?,?)""",
+                    (profile_id, evidence.experience_id, evidence.trait, now),
+                )
+                if inserted.rowcount != 1:
+                    continue
+                change = apply_evidence(profile, evidence)
+                if change is not None:
+                    adjustment_id = uuid5(
+                        NAMESPACE_URL,
+                        f"raposa-behavior-adjustment:{profile_id}:{evidence.experience_id}:{evidence.trait}",
+                    ).hex
+                    await self._db.execute(
+                        """INSERT INTO behavior_adjustments
+                        (adjustment_id,profile_id,agent_id,session_id,experience_id,trait,before_value,after_value,
+                         rationale,evidence_json,tick,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                        (adjustment_id, profile_id, self.agent_id, source_session_id,
+                         evidence.experience_id, evidence.trait,
+                         change["before"], change["after"], evidence.rationale,
+                         _json({"direction": evidence.direction, "evidence_count": change["evidence_count"]}),
+                         evidence.tick, now),
+                    )
+                    updates.append(change)
+            await self._db.execute(
+                "UPDATE behavior_profiles SET profile_json=?,updated_at=? WHERE profile_id=? AND agent_id=?",
+                (_json({"values": profile.values, "evidence_counts": profile.evidence_counts}),
+                 now, profile_id, self.agent_id),
+            )
+            history_rows = await self._fetchall_unlocked(
+                """SELECT trait,before_value,after_value,experience_id,rationale,tick,agent_id,session_id
+                FROM behavior_adjustments WHERE profile_id=? ORDER BY created_at DESC,adjustment_id DESC LIMIT 5""",
+                (profile_id,),
+            )
+            cycle.behavior_profile = profile.compact()
+            cycle.behavior_updates = updates
+            await self._db.execute(
+                "UPDATE cognitive_cycles SET payload_json=? WHERE cycle_id=? AND agent_id=? AND session_id=?",
+                (_json(cycle.model_dump(mode="json")), cycle_id, self.agent_id, source_session_id),
+            )
+            await self._db.execute(
+                "INSERT INTO behavior_processed_cycles(profile_id,cycle_id,processed_at) VALUES (?,?,?)",
+                (profile_id, cycle_id, now),
+            )
+        return {
+            "profile": self._serialize_behavior_profile(
+                {"values": profile.values, "evidence_counts": profile.evidence_counts}
+            ),
+            "updates": updates,
+            "recent_changes": [dict(item) for item in history_rows],
+            "signals_processed": len(signals),
+            "already_processed": False,
+        }
+
+    async def reconcile_behavior_profile(
+        self, *, experiment_id: str | None = None, limit: int = MAX_QUERY_LIMIT,
+    ) -> list[dict[str, Any]]:
+        """Recover behavior consolidation from committed cycles without rerunning actions."""
+        limit = _validate_limit(limit)
+        experiment_key = experiment_id or ""
+        profile = await self.behavior_profile(experiment_id=experiment_id)
+        scope_id = self._behavior_scope()
+        profile_id = uuid5(
+            NAMESPACE_URL,
+            f"raposa-behavior:{self.agent_id}:{experiment_key}:{scope_id}",
+        ).hex
+        profile_row = await self._fetchone(
+            "SELECT created_at FROM behavior_profiles WHERE profile_id=? AND agent_id=?",
+            (profile_id, self.agent_id),
+        )
+        profile_created_at = profile_row["created_at"]
+        session_scope = "c.session_id=?"
+        params: list[Any] = [self.agent_id, experiment_key, profile_created_at,
+                             self.session_id, profile_id]
+        if self.learning_continuity_id is not None:
+            session_scope = (
+                "(c.session_id=? OR c.session_id IN (SELECT session_id FROM simulation_sessions "
+                "WHERE agent_id=? AND json_extract(metadata_json,'$.learning_continuity_id')=?))"
+            )
+            params = [self.agent_id, experiment_key, profile_created_at, self.session_id,
+                      self.agent_id, self.learning_continuity_id, profile_id]
+        params.append(limit)
+        rows = await self._fetchall(
+            f"""SELECT c.cycle_id,c.session_id FROM cognitive_cycles c WHERE c.agent_id=?
+            AND COALESCE(c.experiment_id,'')=? AND c.started_at>=? AND {session_scope}
+            AND c.status NOT IN ('started','execution_started')
+            AND NOT EXISTS (SELECT 1 FROM behavior_processed_cycles p
+                WHERE p.profile_id=? AND p.cycle_id=c.cycle_id)
+            ORDER BY c.started_at,c.cycle_id LIMIT ?""",
+            tuple(params),
+        )
+        outcomes = []
+        for row in rows:
+            outcome = await self.adapt_behavior_from_cycle(
+                row["cycle_id"], experiment_id=experiment_id,
+                source_session_id=row["session_id"],
+            )
+            if outcome["updates"]:
+                outcomes.append({"cycle_id": row["cycle_id"],
+                                 "source_session_id": row["session_id"], **outcome})
+        return outcomes
+
+    @staticmethod
+    def _serialize_behavior_profile(payload: dict[str, Any]) -> dict[str, Any]:
+        profile = BehaviorProfile(
+            values={key: float(value) for key, value in payload.get("values", {}).items()},
+            evidence_counts={key: int(value) for key, value in payload.get("evidence_counts", {}).items()},
+        )
+        profile.validate()
+        return {"values": dict(profile.values), "compact": profile.compact(),
+                "evidence_counts": dict(profile.evidence_counts)}
+
+    @staticmethod
+    def _behavior_signals(
+        cycle: Any, prior_cycles: list[Any], *, action_event_valid: bool,
+        discovery_valid: bool, adverse_valid: bool, prior_success_ids: set[str],
+    ) -> list[BehaviorEvidence]:
+        """Classify only validated environment outcomes, never model rationales."""
+        if (cycle.status != "completed" or cycle.result_status != "succeeded"
+                or cycle.action_id is None or not cycle.action_kind or not action_event_valid):
+            return []
+        experience_id = str(cycle.cycle_id)
+        tick = cycle.result_perception.tick if cycle.result_perception else cycle.perception_tick
+        signals: list[BehaviorEvidence] = []
+
+        def add(trait: str, rationale: str) -> None:
+            signals.append(BehaviorEvidence(
+                experience_id=experience_id, trait=trait, direction=1,
+                rationale=rationale, tick=tick,
+            ))
+
+        if cycle.discoveries and discovery_valid:
+            add("curiosity", "a successful cycle produced a backend-validated discovery")
+
+        goal = cycle.active_goal or {}
+        goal_id = goal.get("goal_id")
+        target = (cycle.action_parameters.get("target") or {}).get("object_id")
+        prior_success = [item for item in prior_cycles
+                         if item.status == "completed" and item.result_status == "succeeded"
+                         and item.action_id is not None and str(item.cycle_id) in prior_success_ids]
+        if target and any(
+            ((item.action_parameters.get("target") or {}).get("object_id") == target)
+            for item in prior_success
+        ):
+            add("familiarity", "a previously interacted-with target was used successfully again")
+
+        if goal_id and any(
+            (item.active_goal or {}).get("goal_id") == goal_id
+            and item.action_kind == cycle.action_kind
+            for item in prior_success
+        ):
+            add("persistence", "the same successful strategy advanced the same active goal across experiences")
+
+        if goal_id and any(
+            (item.active_goal or {}).get("goal_id") == goal_id
+            and item.status == "rejected"
+            and item.result_error_code in {"out_of_reach", "not_visible", "resource_unavailable"}
+            and item.action_kind != cycle.action_kind
+            for item in prior_cycles
+        ):
+            add("flexibility", "a different valid strategy succeeded after an environmental precondition failure")
+
+        transition = cycle.biological_transition or {}
+        action_delta = transition.get("action_delta") or {}
+        if adverse_valid and float(action_delta.get("health", 0.0)) < 0:
+            add("caution", "an authoritative action consequence reduced simulated health")
+        return signals
+
     async def current_goal(self) -> str | None:
         row = await self._fetchone(
             "SELECT objective FROM cognitive_goals WHERE agent_id=? AND session_id=? AND lifecycle='active'",
@@ -1558,12 +1976,17 @@ class SQLiteMemoryStore:
 
     async def recent_experiences(
         self, limit: int = 20, *, session_id: str | None = None,
-        experiment_id: str | None = None,
+        experiment_id: str | None = None, include_continuity: bool = False,
     ) -> list[MemoryRecord]:
         limit = _validate_limit(limit)
         sql = "SELECT m.* FROM memories m WHERE m.agent_id=? AND m.memory_type='episodic'"
         params: list[Any] = [self.agent_id]
-        if session_id is not None:
+        if (include_continuity and session_id is not None
+                and self.learning_continuity_id is not None):
+            sql += " AND (m.session_id=? OR m.session_id IN (SELECT session_id FROM simulation_sessions " \
+                   "WHERE agent_id=? AND json_extract(metadata_json,'$.learning_continuity_id')=?))"
+            params.extend([session_id, self.agent_id, self.learning_continuity_id])
+        elif session_id is not None:
             sql += " AND m.session_id=?"
             params.append(session_id)
         if experiment_id is not None:
@@ -1576,10 +1999,16 @@ class SQLiteMemoryStore:
 
     async def count_recent_experiences(
         self, *, session_id: str | None = None, experiment_id: str | None = None,
+        include_continuity: bool = False,
     ) -> int:
         sql = "SELECT COUNT(*) FROM memories WHERE agent_id=? AND memory_type='episodic'"
         params: list[Any] = [self.agent_id]
-        if session_id is not None:
+        if (include_continuity and session_id is not None
+                and self.learning_continuity_id is not None):
+            sql += " AND (session_id=? OR session_id IN (SELECT session_id FROM simulation_sessions " \
+                   "WHERE agent_id=? AND json_extract(metadata_json,'$.learning_continuity_id')=?))"
+            params.extend([session_id, self.agent_id, self.learning_continuity_id])
+        elif session_id is not None:
             sql += " AND session_id=?"
             params.append(session_id)
         if experiment_id is not None:
@@ -1814,14 +2243,22 @@ class SQLiteMemoryStore:
 
     async def learning_summary(self, *, experiment_id: str | None = None,
                                limit: int = 10) -> dict[str, Any]:
-        """Build a bounded read-only snapshot of recent episodes and scoped knowledge."""
+        """Build a bounded read-only snapshot of episodes in this explicit continuity."""
         limit = _validate_limit(limit)
         exp = experiment_id
+        session_scope = "session_id=?"
+        session_params: list[Any] = [self.session_id]
+        if self.learning_continuity_id is not None:
+            session_scope = (
+                "(session_id=? OR session_id IN (SELECT session_id FROM simulation_sessions "
+                "WHERE agent_id=? AND json_extract(metadata_json,'$.learning_continuity_id')=?))"
+            )
+            session_params.extend([self.agent_id, self.learning_continuity_id])
         cycles = await self._fetchall(
-            """SELECT payload_json FROM cognitive_cycles WHERE agent_id=? AND session_id=?
+            f"""SELECT payload_json FROM cognitive_cycles WHERE agent_id=? AND {session_scope}
             AND COALESCE(experiment_id,'')=? AND status IN ('completed','rejected')
             ORDER BY completed_at DESC,started_at DESC LIMIT ?""",
-            (self.agent_id,self.session_id,exp,limit),
+            (self.agent_id, *session_params, exp, limit),
         )
         experiences = []
         for row in cycles:

@@ -292,6 +292,9 @@ func _on_live_event(event: Dictionary) -> void:
 			var snapshot_learning: Variant = payload.get("learning", {})
 			if snapshot_learning is Dictionary:
 				_show_learning(snapshot_learning)
+			var snapshot_behavior: Variant = payload.get("behavior", {})
+			if snapshot_behavior is Dictionary:
+				_show_behavior(snapshot_behavior)
 		"cycle.started":
 			_apply_perception(payload.get("perception", {}))
 			var perceived: Array = payload.get("perception", {}).get("visible_objects", [])
@@ -352,6 +355,19 @@ func _on_live_event(event: Dictionary) -> void:
 						_show_learning({"knowledge": [learned]})
 					else:
 						_show_learning(event_learning)
+		"behavior.trait.changed":
+			var change: Dictionary = payload.get("change", {})
+			var updated_profile: Variant = payload.get("profile", {})
+			if updated_profile is Dictionary and not updated_profile.is_empty():
+				_show_behavior({"compact": updated_profile})
+			_add_live_line("Tendência atualizada: %s %s → %s · %s" % [
+				str(change.get("trait", "")), str(change.get("before", "")),
+				str(change.get("after", "")), str(change.get("rationale", "")),
+			])
+			_add_learning_line("Experiência %s alterou %s: %s → %s" % [
+				str(change.get("experience_id", "")), str(change.get("trait", "")),
+				str(change.get("before", "")), str(change.get("after", "")),
+			])
 		_:
 			if "physiolog" in kind.to_lower() or "resource" in kind.to_lower():
 				_add_live_line("Evento fisiológico: %s · %s" % [kind, _describe_state_payload(payload)])
@@ -399,6 +415,23 @@ func _show_learning(learning: Dictionary) -> void:
 			str(metrics.get("experiences_selected", "—")),
 			str(metrics.get("experiences_omitted", "—")),
 		])
+
+func _show_behavior(behavior: Dictionary) -> void:
+	var compact: Variant = behavior.get("compact", behavior.get("values", {}))
+	if compact is Dictionary and not compact.is_empty():
+		var labels := []
+		for behavior_key in ["curiosity", "caution", "persistence", "familiarity", "flexibility"]:
+			labels.append("%s %s" % [behavior_key, str(compact.get(behavior_key, "—"))])
+		_add_learning_line("Perfil comportamental · " + " · ".join(labels))
+	var changes: Variant = behavior.get("recent_changes", [])
+	if changes is Array:
+		for change in changes:
+			if change is Dictionary:
+				_add_learning_line("Alteração recente: %s %s → %s · experiência %s · %s" % [
+					str(change.get("trait", "")), str(change.get("before_value", "")),
+					str(change.get("after_value", "")), str(change.get("experience_id", "")),
+					str(change.get("rationale", "")),
+				])
 
 func _apply_perception(perception: Dictionary) -> void:
 	if perception.is_empty():

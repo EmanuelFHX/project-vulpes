@@ -145,13 +145,31 @@ class CognitiveOrchestrator:
         started = datetime.now(UTC)
         cycle_id = cycle_id or uuid4()
         state = self.world.perceive()
+        # Recover a committed cycle whose learning transaction was interrupted;
+        # this only consolidates durable records and never repeats an action.
+        recovered_behavior = await self.memory.reconcile_behavior_profile(
+            experiment_id=self.experiment_id,
+        )
+        for recovered in recovered_behavior:
+            for update in recovered["updates"]:
+                self._publish_session_event("behavior.trait.changed", {
+                    "cycle_id": recovered["cycle_id"],
+                    "source_session_id": recovered["source_session_id"],
+                    "recovered": True,
+                    "change": update,
+                    "profile": recovered["profile"]["compact"],
+                })
+        behavior_state = await self.memory.behavior_profile(experiment_id=self.experiment_id)
+        behavior_compact = behavior_state["compact"]
         episode_limit = min(self.settings.cognition_recent_memory_limit,
                             self.settings.cognition_learning_experience_limit)
         episodes = (await self.memory.recent_experiences(
-            episode_limit, session_id=self.memory.session_id, experiment_id=self.experiment_id
+            episode_limit, session_id=self.memory.session_id, experiment_id=self.experiment_id,
+            include_continuity=self.memory.learning_continuity_id is not None,
         )) if episode_limit else []
         episode_count = await self.memory.count_recent_experiences(
-            session_id=self.memory.session_id, experiment_id=self.experiment_id
+            session_id=self.memory.session_id, experiment_id=self.experiment_id,
+            include_continuity=self.memory.learning_continuity_id is not None,
         )
         biological_events = (
             await self.memory.recent_biological_events(
@@ -310,8 +328,26 @@ class CognitiveOrchestrator:
             for item in recent_cycles
             if item.status not in {"started", "execution_started"}
         ]
+        remembered_places = []
+        for place in spatial_context["known_places"]:
+            if place["object_id"] in currently_visible:
+                continue
+            remembered = {**place, "source": "spatial_memory",
+                          "availability_currently_known": not place["stale"]}
+            if place["stale"]:
+                # A prior resource snapshot is not evidence of present stock or
+                # availability. Retain its location/provenance, but remove dynamic
+                # values from the cognitive context until the fox observes it again.
+                remembered["availability"] = None
+                known_state = dict(remembered.get("known_state") or {})
+                known_state.pop("apparent_state", None)
+                known_state.pop("resource", None)
+                remembered["known_state"] = known_state
+            remembered_places.append(remembered)
         context = {
             "perception": state.model_dump(mode="json"),
+            "behavior_profile": behavior_compact,
+            "behavior_profile_note": "persistent computational tendencies; they inform strategy but do not prescribe actions",
             "goal": goal,
             "active_goal": active_goal,
             "motivations": motivation_snapshot,
@@ -327,12 +363,7 @@ class CognitiveOrchestrator:
             "learning": learning_context,
             "spatial_memory": {
                 "environment_id": self.world.environment_id,
-                "remembered_places_outside_current_perception": [
-                    {**place, "source": "spatial_memory",
-                     "availability_currently_known": not place["stale"]}
-                    for place in spatial_context["known_places"]
-                    if place["object_id"] not in currently_visible
-                ],
+                "remembered_places_outside_current_perception": remembered_places,
             },
         }
         if self.context_guidance:
@@ -362,6 +393,12 @@ class CognitiveOrchestrator:
             "própria uma estratégia disponível e segura.\nCONTEXTO:\n"
         )
         prompt = self._fit_context_prompt(context, instruction)
+        without_behavior = dict(context)
+        without_behavior.pop("behavior_profile", None)
+        without_behavior.pop("behavior_profile_note", None)
+        context_chars_without_behavior = len(
+            instruction + json.dumps(without_behavior, ensure_ascii=False, separators=(",", ":"))
+        )
         learning_context = context["learning"]
         learning_char_count = len(json.dumps(learning_context, ensure_ascii=False, separators=(",", ":")))
         learning_metrics["semantic_selected"] = len(learning_context.get("semantic", []))
@@ -391,9 +428,16 @@ class CognitiveOrchestrator:
             "spatial_context_chars": len(json.dumps(context["spatial_memory"], ensure_ascii=False,
                                                        separators=(",", ":"))),
             "learning_records_selected": sum(len(items) for items in learning_context.values()),
+            "behavior_profile_chars": len(json.dumps(behavior_compact, separators=(",", ":"))),
             "context_chars": len(prompt),
+            "context_chars_without_behavior_profile": context_chars_without_behavior,
+            "behavior_context_delta_chars": len(prompt) - context_chars_without_behavior,
             "context_limit_chars": self.settings.cognition_context_max_chars,
         }
+        context_metrics.update({
+            f"context_{key}_chars": len(json.dumps(value, ensure_ascii=False, separators=(",", ":")))
+            for key, value in context.items()
+        })
         provider_context = (
             prompt.partition("CONTEXTO:\n")[2] if self.persist_provider_context else None
         )
@@ -411,6 +455,7 @@ class CognitiveOrchestrator:
             motivation_snapshot=motivation_snapshot,
             goal_transitions=goal_transitions,
             learning_context=learning_context,
+            behavior_profile=behavior_compact,
             spatial_context=context["spatial_memory"],
             context_metrics=context_metrics,
         )
@@ -422,6 +467,7 @@ class CognitiveOrchestrator:
             "objective": goal,
             "active_goal": active_goal,
             "motivations": motivation_snapshot,
+            "behavior_profile": behavior_compact,
         })
         await self.memory.record_spatial_perception(state, cycle_id=str(cycle_id))
         initial_spatial, _ = await self.memory.spatial_context(
@@ -764,6 +810,22 @@ class CognitiveOrchestrator:
         })
         for update in cycle.learning_updates:
             self._publish(f"learning.knowledge.{update['transition']}", cycle, update)
+        try:
+            behavior = await self.memory.adapt_behavior_from_cycle(
+                str(cycle.cycle_id), experiment_id=self.experiment_id,
+            )
+            cycle.behavior_profile = behavior["profile"]["compact"]
+            cycle.behavior_updates = behavior["updates"]
+            for update in cycle.behavior_updates:
+                self._publish("behavior.trait.changed", cycle, {
+                    "cycle_id": str(cycle.cycle_id), "change": update,
+                    "profile": cycle.behavior_profile,
+                })
+        except asyncio.CancelledError:
+            raise
+        except Exception as exc:
+            logger.error("Behavior profile update failed after committed cycle (type=%s); no replay.",
+                         type(exc).__name__)
 
     async def _evaluate_motivation(
         self, state, *, evidence: Evidence,

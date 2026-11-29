@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/cave_candidates/originals/oga-minesandcaves-modular-mine-set.glb" id="1_pack"]
+
+[node name="OgaMineCaveKit" type="Node3D"]
+metadata/source_author = "loafbrr_1"
+metadata/license = "CC0 1.0"
+
+[node name="ModularMineSet" parent="." instance=ExtResource("1_pack")]

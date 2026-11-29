@@ -1,0 +1,364 @@
+[gd_scene load_steps=37 format=3 uid="uid://b3sof760hl5y3"]
+
+[ext_resource type="Script" uid="uid://44qg2i350ohl" path="res://scripts/World3DAuthoring.gd" id="1_world"]
+[ext_resource type="Script" uid="uid://b8lpuu2k8cv2v" path="res://scripts/DayNightPreview3D.gd" id="2_day"]
+[ext_resource type="Script" uid="uid://u1fhb74phwr6" path="res://scripts/FlyCamera3D.gd" id="3_camera"]
+[ext_resource type="PackedScene" path="res://scenes/Fox.tscn" id="4_fox"]
+[ext_resource type="Script" uid="uid://d38ve2k3vsxih" path="res://scripts/SimulationObject3D.gd" id="5_object"]
+[ext_resource type="Script" uid="uid://bawv2e4uyf8pw" path="res://scripts/WalkableRegion3D.gd" id="6_walkable"]
+[ext_resource type="Shader" uid="uid://bf654wowvraru" path="res://shaders/stylized_atmosphere.gdshader" id="7_1ivfb"]
+[ext_resource type="Script" uid="uid://bescq8sp773k1" path="res://scripts/SimulationObstacle3D.gd" id="7_obstacle"]
+[ext_resource type="Script" uid="uid://8m3sr8mo2ouj" path="res://scripts/World3DLiveViewer.gd" id="8_viewer"]
+
+[sub_resource type="Gradient" id="Gradient_cnjbp"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1ivfb"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_pd8au"]
+seamless = true
+color_ramp = SubResource("Gradient_cnjbp")
+noise = SubResource("FastNoiseLite_1ivfb")
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_tnirg"]
+_shader_parameters = {
+&"bias_distance": null,
+&"blend_sharpness": null,
+&"depth_blur": null,
+&"enable_macro_variation": null,
+&"enable_projection": null,
+&"flat_terrain_normals": null,
+&"macro_variation1": null,
+&"macro_variation2": null,
+&"macro_variation_slope": null,
+&"mipmap_bias": null,
+&"noise1_angle": null,
+&"noise1_offset": null,
+&"noise1_scale": null,
+&"noise2_scale": null,
+&"noise_texture": SubResource("NoiseTexture2D_pd8au"),
+&"projection_threshold": null
+}
+show_checkered = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oylyk"]
+transparency = 4
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+distance_fade_mode = 1
+distance_fade_min_distance = 128.0
+distance_fade_max_distance = 96.0
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_dn71d"]
+generated_type = 1
+height_offset = 0.5
+material_override = SubResource("StandardMaterial3D_oylyk")
+last_lod = 0
+last_shadow_lod = 0
+lod0_range = 128.0
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_inoru"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_dn71d")])
+
+[sub_resource type="StandardMaterial3D" id="TerrainPreviewMaterial"]
+albedo_color = Color(0.22, 0.34, 0.2, 1)
+
+[sub_resource type="PlaneMesh" id="TerrainPreviewMesh"]
+size = Vector2(40, 40)
+
+[sub_resource type="BoxShape3D" id="TerrainPreviewCollision"]
+size = Vector3(40, 0.1, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1738a"]
+albedo_color = Color(0.313726, 0.454902, 0.262745, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nyg4p"]
+top_radius = 0.12
+bottom_radius = 0.2
+height = 2.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c4nti"]
+albedo_color = Color(0.294118, 0.615686, 0.760784, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ibkrj"]
+top_radius = 0.65
+bottom_radius = 0.72
+height = 0.24
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3nh4p"]
+albedo_color = Color(0.466667, 0.462745, 0.435294, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_vobh6"]
+radius = 0.55
+height = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1gy4x"]
+albedo_color = Color(0.705882, 0.301961, 0.223529, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_mbcrp"]
+radius = 0.38
+height = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ms4pe"]
+albedo_color = Color(0.458824, 0.337255, 0.219608, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_58h6b"]
+size = Vector3(2.4, 1.7, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3hk7j"]
+albedo_color = Color(0.8, 0.76, 0.4, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_xt64o"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="SphereShape3D" id="ObstacleCollision"]
+radius = 0.7
+
+[sub_resource type="BoxMesh" id="ObstaclePreviewMesh"]
+size = Vector3(1.4, 1.2, 1.4)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ivfb"]
+shader = ExtResource("7_1ivfb")
+shader_parameter/sky_top_color = Vector3(0.095, 0.27, 0.56)
+shader_parameter/horizon_color = Vector3(0.68, 0.76, 0.78)
+shader_parameter/ground_color = Vector3(0.34, 0.37, 0.33)
+shader_parameter/sun_direction = Vector3(0.385256, 0.425779, 0.818712)
+shader_parameter/moon_direction = Vector3(-0.385256, -0.425779, -0.818712)
+shader_parameter/sun_visibility = 1.0
+shader_parameter/moon_visibility = 0.0
+shader_parameter/star_visibility = 0.172381
+shader_parameter/clouds_enabled = false
+
+[sub_resource type="Sky" id="Sky_pd8au"]
+sky_material = SubResource("ShaderMaterial_1ivfb")
+radiance_size = 1
+
+[sub_resource type="Environment" id="Environment_tnirg"]
+background_mode = 2
+background_color = Color(0.38, 0.62, 0.8, 1)
+sky = SubResource("Sky_pd8au")
+ambient_light_source = 2
+ambient_light_color = Color(0.696417, 0.639705, 0.599932, 1)
+ambient_light_energy = 0.751791
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.505962, 0.440809, 0.382546, 1)
+fog_sun_scatter = 0.04
+fog_density = 0.000145669
+fog_aerial_perspective = 0.05
+fog_sky_affect = 0.0
+fog_depth_begin = 80.0
+fog_depth_end = 500.0
+
+[node name="WorldAuthoring3D" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="Terrain" type="Node3D" parent="."]
+
+[node name="Terrain3D" type="Terrain3D" parent="Terrain"]
+data_directory = "res://worlds/rap013_demo/terrain_data"
+material = SubResource("Terrain3DMaterial_tnirg")
+assets = SubResource("Terrain3DAssets_inoru")
+show_checkered = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="TerrainPreview" type="StaticBody3D" parent="Terrain" groups=["terrain_collision"]]
+collision_layer = 4
+collision_mask = 0
+
+[node name="Surface" type="MeshInstance3D" parent="Terrain/TerrainPreview"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.109558, -0.0656374, 0.0939661)
+material_override = SubResource("TerrainPreviewMaterial")
+mesh = SubResource("TerrainPreviewMesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Terrain/TerrainPreview"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+shape = SubResource("TerrainPreviewCollision")
+
+[node name="Vegetation" type="Node3D" parent="."]
+
+[node name="CanopyTree" type="Node3D" parent="Vegetation"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 4)
+script = ExtResource("5_object")
+object_id = "tree-demo-01"
+semantic_kind = "tree"
+appearance = "Uma árvore de tronco marrom e copa verde."
+usable_actions = PackedStringArray()
+collision_radius_m = 0.65
+blocks_movement = true
+blocks_vision = true
+display_shape = 3
+visual_color = Color(0.31, 0.45, 0.26, 1)
+
+[node name="@MeshInstance3D@22866" type="MeshInstance3D" parent="Vegetation/CanopyTree"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0)
+material_override = SubResource("StandardMaterial3D_1738a")
+mesh = SubResource("CylinderMesh_nyg4p")
+
+[node name="Water" type="Node3D" parent="."]
+
+[node name="Pond" type="Node3D" parent="Water"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+script = ExtResource("5_object")
+object_id = "water-demo-01"
+semantic_kind = "water"
+appearance = "Uma pequena lagoa de água limpa."
+usable_actions = PackedStringArray("observe", "inspect", "approach", "drink")
+collision_radius_m = 0.2
+resource_type = "water"
+resource_quantity = 8.0
+display_shape = 1
+
+[node name="@MeshInstance3D@22867" type="MeshInstance3D" parent="Water/Pond"]
+material_override = SubResource("StandardMaterial3D_c4nti")
+mesh = SubResource("CylinderMesh_ibkrj")
+
+[node name="Objects" type="Node3D" parent="."]
+
+[node name="BasaltStone" type="Node3D" parent="Objects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0, 2)
+script = ExtResource("5_object")
+object_id = "stone-demo-01"
+semantic_kind = "stone"
+appearance = "Uma pedra escura, irregular e baixa."
+usable_actions = PackedStringArray("observe", "inspect", "approach")
+collision_radius_m = 0.55
+blocks_movement = true
+display_shape = 4
+visual_color = Color(0.38, 0.38, 0.37, 1)
+
+[node name="@MeshInstance3D@22868" type="MeshInstance3D" parent="Objects/BasaltStone"]
+material_override = SubResource("StandardMaterial3D_3nh4p")
+mesh = SubResource("SphereMesh_vobh6")
+
+[node name="Resources" type="Node3D" parent="."]
+
+[node name="BerryPatch" type="Node3D" parent="Resources"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0, -5)
+script = ExtResource("5_object")
+object_id = "food-demo-01"
+semantic_kind = "food"
+appearance = "Um pequeno agrupamento de frutos silvestres."
+usable_actions = PackedStringArray("observe", "inspect", "approach", "eat")
+collision_radius_m = 0.25
+resource_type = "food"
+resource_quantity = 6.0
+display_shape = 2
+
+[node name="@MeshInstance3D@22869" type="MeshInstance3D" parent="Resources/BerryPatch"]
+material_override = SubResource("StandardMaterial3D_1gy4x")
+mesh = SubResource("SphereMesh_mbcrp")
+
+[node name="Shelters" type="Node3D" parent="."]
+
+[node name="WoodShelter" type="Node3D" parent="Shelters"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0, 5)
+script = ExtResource("5_object")
+object_id = "shelter-demo-01"
+semantic_kind = "shelter"
+appearance = "Um abrigo simples de madeira."
+usable_actions = PackedStringArray("observe", "inspect", "approach", "rest")
+collision_radius_m = 1.0
+blocks_movement = true
+display_shape = 5
+
+[node name="@MeshInstance3D@22870" type="MeshInstance3D" parent="Shelters/WoodShelter"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+material_override = SubResource("StandardMaterial3D_ms4pe")
+mesh = SubResource("BoxMesh_58h6b")
+
+[node name="Decorative" type="Node3D" parent="."]
+
+[node name="DecorativeMarker" type="Node3D" parent="Decorative"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8)
+script = ExtResource("5_object")
+object_id = "decorative-marker"
+semantic_kind = "decoration"
+simulation_enabled = false
+appearance = "Marcador visual sem função simulada."
+usable_actions = PackedStringArray()
+visual_color = Color(0.8, 0.76, 0.4, 1)
+
+[node name="@MeshInstance3D@22871" type="MeshInstance3D" parent="Decorative/DecorativeMarker"]
+material_override = SubResource("StandardMaterial3D_3hk7j")
+mesh = SubResource("SphereMesh_xt64o")
+
+[node name="WalkableRegions" type="Node3D" parent="."]
+
+[node name="ClearingWalkable" type="Node3D" parent="WalkableRegions"]
+script = ExtResource("6_walkable")
+vertices_xz = PackedVector2Array(-10, -10, 10, -10, 10, 10, -10, 10)
+
+[node name="NavigationObstacles" type="Node3D" parent="."]
+
+[node name="BoulderBlocker" type="StaticBody3D" parent="NavigationObstacles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.6, 3)
+collision_layer = 0
+collision_mask = 0
+script = ExtResource("7_obstacle")
+obstacle_id = "boulder-blocker-01"
+navigation_radius_m = 0.8
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationObstacles/BoulderBlocker"]
+shape = SubResource("ObstacleCollision")
+
+[node name="Preview" type="MeshInstance3D" parent="NavigationObstacles/BoulderBlocker"]
+mesh = SubResource("ObstaclePreviewMesh")
+
+[node name="FoxSpawnMarkers" type="Node3D" parent="."]
+
+[node name="FoxSpawn" type="Marker3D" parent="FoxSpawnMarkers" groups=["raposa_fox_spawn"]]
+
+[node name="FoxPreview" parent="." instance=ExtResource("4_fox")]
+unique_name_in_owner = true
+
+[node name="Lighting" type="Node3D" parent="."]
+
+[node name="DayNightPreview" type="DirectionalLight3D" parent="Lighting"]
+transform = Transform3D(-0.904827, -0.181288, -0.385256, 0, 0.904827, -0.425779, 0.425779, -0.385257, -0.818712, 0, 0, 0)
+light_color = Color(1, 0.829705, 0.642245, 1)
+light_energy = 0.56814
+light_angular_distance = 1.2
+shadow_enabled = true
+shadow_opacity = 0.45
+script = ExtResource("2_day")
+day_fraction = 0.32
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Lighting"]
+environment = SubResource("Environment_tnirg")
+
+[node name="Cameras" type="Node3D" parent="."]
+
+[node name="FreeFollowCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.886995, 0.461779, 0, -0.461779, 0.886995, 0, 11, 17)
+current = true
+script = ExtResource("3_camera")
+follow_target_path = NodePath("../../FoxPreview")
+
+[node name="LiveViewer" type="Node" parent="."]
+script = ExtResource("8_viewer")
+fox_path = NodePath("../FoxPreview")
+camera_path = NodePath("../Cameras/FreeFollowCamera")
+terrain_root_path = NodePath("../Terrain")
+authoring_root_path = NodePath("..")

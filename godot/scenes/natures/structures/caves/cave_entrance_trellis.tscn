@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" uid="uid://b7u8vjahohxu6" path="res://assets/external/natural_structures/caves/cave_entrance_trellis.glb" id="1_trellis"]
+
+[node name="TrellisCaveEntrance" type="Node3D"]
+metadata/external_asset_id = "user-created-trellis-cave-2026-11-28"
+metadata/source_model = "Microsoft TRELLIS.2; supplied by project owner"
+metadata/source_format = "GLB 2.0"
+
+[node name="Model" parent="." instance=ExtResource("1_trellis")]

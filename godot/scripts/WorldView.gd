@@ -87,10 +87,17 @@ func update_spatial(spatial: Dictionary) -> void:
 				var available: Variant = place.get("availability", null)
 				var availability_text := "disponível" if available == true else "indisponível" if available == false else "desconhecida"
 				var color := Color("81858a") if stale else Color("d0b26f") if available == false else Color("72bd83") if available == true else Color("8b91a1")
-				var detail := "%s · %s · %s · observado no tick %s" % [str(place.get("kind", "?")), str(place.get("object_id", "")), availability_text, str(place.get("last_observed_tick", "?"))]
+				var object_id := str(place.get("object_id", ""))
+				var short_id := object_id.left(14)
+				var detail := "%s · %s%s" % [str(place.get("kind", "?")), short_id, " · antigo" if stale else ""]
 				if stale:
-					detail += " · desatualizado"
-				points.append({"x": float(place["x"]), "y": float(place["y"]), "label": detail, "color": color})
+					availability_text = "desatualizado; última observação: " + availability_text
+				var tooltip_detail := "%s · %s · %s · observado no tick %s%s" % [
+					str(place.get("kind", "?")), object_id, availability_text,
+					str(place.get("last_observed_tick", "?")),
+					" · coordenadas lembradas" if place.get("stale", false) else "",
+				]
+				points.append({"x": float(place["x"]), "y": float(place["y"]), "label": detail, "tooltip": tooltip_detail, "color": color})
 	var current: Variant = spatial.get("current_position", null)
 	if current is Dictionary and _has_xy(current):
 		points.append({"x": float(current["x"]), "y": float(current["y"]), "label": "Raposa", "color": Color("f28b65"), "current": true})
@@ -117,7 +124,7 @@ func update_spatial(spatial: Dictionary) -> void:
 		var point_x: float = float(point["x"])
 		var point_y: float = float(point["y"])
 		marker.position = Vector2(8.0 + (point_x - min_x) / span_x * 170.0, 8.0 + (max_y - point_y) / span_y * 155.0)
-		marker.tooltip_text = "%s · (%.2f, %.2f)" % [str(point["label"]), point_x, point_y]
+		marker.tooltip_text = "%s · (%.2f, %.2f)" % [str(point.get("tooltip", point["label"])), point_x, point_y]
 		spatial_map_content.add_child(marker)
 
 func _has_xy(value: Dictionary) -> bool:

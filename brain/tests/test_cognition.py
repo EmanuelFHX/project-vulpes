@@ -77,6 +77,34 @@ async def test_context_uses_perception_and_never_hidden_world_properties(store):
 
 
 @pytest.mark.asyncio
+async def test_recovered_behavior_changes_are_published_before_new_cycle(store, monkeypatch):
+    published = []
+    async def reconciled(**kwargs):
+        return [{
+            "cycle_id": "previous-cycle", "source_session_id": "previous-session",
+            "profile": {"compact": {"curiosity": 51}},
+            "updates": [{"trait": "curiosity", "before": 50, "after": 51,
+                         "experience_id": "previous-experience"}],
+        }]
+
+    monkeypatch.setattr(store, "reconcile_behavior_profile", reconciled)
+    provider = FakeProvider([response({"kind": "wait", "parameters": {}})])
+    runtime = CognitiveOrchestrator(
+        create_experimental_clearing(), store, provider, Settings(_env_file=None),
+        event_publisher=lambda session_id, event_type, payload:
+            published.append((session_id, event_type, payload)),
+    )
+    await runtime.run_manual()
+    behavior = [item for item in published if item[1] == "behavior.trait.changed"]
+    cycle_start = next(i for i, item in enumerate(published) if item[1] == "cycle.started")
+    assert len(behavior) == 1
+    assert behavior[0][0] == store.session_id
+    assert behavior[0][2]["source_session_id"] == "previous-session"
+    assert behavior[0][2]["recovered"] is True
+    assert published.index(behavior[0]) < cycle_start
+
+
+@pytest.mark.asyncio
 async def test_context_offers_intermediate_approach_then_inspection(store):
     provider = FakeProvider([
         response({"kind": "approach", "parameters": {"target": {"object_id": "stone-01"}}}),

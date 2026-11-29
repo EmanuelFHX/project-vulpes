@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://dqb0hai2fdv10"]
+
+[ext_resource type="PackedScene" uid="uid://2yirb2q36cuk" path="res://scenes/WorldGeography3DDecoratedOptimized.tscn" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/animals/FoxVisual3D.tscn" id="2_fox"]
+[ext_resource type="Script" uid="uid://ymec4iiv86fu" path="res://scripts/FoxWorldPreview3D.gd" id="3_preview"]
+
+[node name="FoxWorldPreview3D" type="Node3D"]
+script = ExtResource("3_preview")
+
+[node name="World" parent="." instance=ExtResource("1_world")]
+
+[node name="FoxVisual3D" parent="." instance=ExtResource("2_fox")]
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+current = true
+fov = 48.0

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/natural_structures/imported/cave_entrance.glb" id="1_model"]
+
+[node name="CaveEntranceExternalAsset" type="Node3D"]
+metadata/external_asset_id = "oga-cave-entrance-cc0"
+metadata/source_author = "zisongbr / OrbitStudios / Fernando Ferreira"
+
+[node name="ImportedCaveMesh" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.53, -1.32, 0.18)

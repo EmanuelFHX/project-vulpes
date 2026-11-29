@@ -1,0 +1,128 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/CaveAssetApprovalGallery3D.gd" id="1_gallery"]
+[ext_resource type="PackedScene" path="res://assets/external/cave_candidates/imported/VinishCaveModularAssembly.tscn" id="2_vinish_assembly"]
+[ext_resource type="PackedScene" path="res://assets/external/cave_candidates/imported/VinishCaveGrotto.tscn" id="3_vinish_grotto"]
+[ext_resource type="PackedScene" path="res://assets/external/cave_candidates/imported/OgaMineCaveKit.tscn" id="4_oga_kit"]
+
+[sub_resource type="Environment" id="Environment_neutral"]
+background_mode = 1
+background_color = Color(0.36, 0.43, 0.48, 1)
+ambient_light_source = 1
+ambient_light_color = Color(0.82, 0.83, 0.84, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="GroundMaterial"]
+albedo_color = Color(0.27, 0.29, 0.25, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="GroundPlane"]
+size = Vector2(180, 180)
+
+[sub_resource type="CapsuleMesh" id="FoxScaleMesh"]
+radius = 0.15
+height = 0.65
+
+[node name="CaveAssetApprovalGallery3D" type="Node3D"]
+script = ExtResource("1_gallery")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_neutral")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.8, -0.55, 0.0)
+light_color = Color(1.0, 0.96, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.45, 2.2, 0.0)
+light_color = Color(0.72, 0.8, 0.92, 1)
+light_energy = 0.45
+
+[node name="VinishMouthInspectionFill" type="OmniLight3D" parent="."]
+position = Vector3(-22, 2.4, -2.5)
+light_color = Color(0.88, 0.91, 0.98, 1)
+light_energy = 2.0
+omni_range = 12.0
+shadow_enabled = false
+
+[node name="VinishTunnelInspectionFill" type="OmniLight3D" parent="."]
+position = Vector3(-22, 2.4, -6.0)
+light_color = Color(0.88, 0.91, 0.98, 1)
+light_energy = 1.5
+omni_range = 9.0
+shadow_enabled = false
+
+[node name="VinishGrottoInspectionFill" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.2, -1.0)
+light_color = Color(0.88, 0.91, 0.98, 1)
+light_energy = 3.0
+omni_range = 18.0
+shadow_enabled = false
+
+[node name="Camera3D" type="Camera3D" parent="."]
+current = true
+fov = 52.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("GroundPlane")
+surface_material_override/0 = SubResource("GroundMaterial")
+
+[node name="VinishModularAssembly" parent="." instance=ExtResource("2_vinish_assembly")]
+position = Vector3(-22, 0, 0)
+
+[node name="VinishGrotto" parent="." instance=ExtResource("3_vinish_grotto")]
+position = Vector3(0, 0, 0)
+
+[node name="OgaKit" parent="." instance=ExtResource("4_oga_kit")]
+position = Vector3(200, 0, 0)
+
+[node name="VinishAssemblyLabel" type="Label3D" parent="."]
+position = Vector3(-22, 5.5, 2.4)
+font_size = 48
+text = "VINISH.DEV · KIT MODULAR · CC BY 4.0"
+billboard = 1
+
+[node name="VinishGrottoLabel" type="Label3D" parent="."]
+position = Vector3(0, 6.2, 2.0)
+font_size = 48
+text = "VINISH.DEV · GRUTA · CC BY 4.0"
+billboard = 1
+
+[node name="OgaLabel" type="Label3D" parent="."]
+position = Vector3(200, 7.0, 2.0)
+font_size = 44
+text = "OPEN GAME ART · MINES & CAVE · CC0"
+billboard = 1
+
+[node name="VinishAssemblyFoxScale" type="MeshInstance3D" parent="."]
+position = Vector3(-25.7, 0.325, 5.5)
+mesh = SubResource("FoxScaleMesh")
+
+[node name="VinishGrottoFoxScale" type="MeshInstance3D" parent="."]
+position = Vector3(-4.0, 0.325, 5.0)
+mesh = SubResource("FoxScaleMesh")
+
+[node name="OgaFoxScale" type="MeshInstance3D" parent="."]
+position = Vector3(196.0, 0.325, 5.0)
+mesh = SubResource("FoxScaleMesh")
+
+[node name="VinishAssemblyScaleLabel" type="Label3D" parent="."]
+position = Vector3(-25.7, 0.85, 5.5)
+font_size = 22
+text = "escala raposa: 0,65 m"
+billboard = 1
+
+[node name="VinishGrottoScaleLabel" type="Label3D" parent="."]
+position = Vector3(-4.0, 0.85, 5.0)
+font_size = 22
+text = "escala raposa: 0,65 m"
+billboard = 1
+
+[node name="OgaScaleLabel" type="Label3D" parent="."]
+position = Vector3(196.0, 0.85, 5.0)
+font_size = 22
+text = "escala raposa: 0,65 m"
+billboard = 1

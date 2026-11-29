@@ -12,6 +12,12 @@ venv/
 .pytest_cache/
 .ruff_cache/
 
+# Perfis e configurações locais de agentes
+.codex/
+**/.codex/
+.godot_task_profile/
+**/.godot_task_profile/
+
 # Dados e bancos locais
 data/**
 !godot/data/
@@ -20,6 +26,17 @@ data/**
 *.db
 *.sqlite
 *.sqlite3
+
+# Backups e arquivos operacionais locais
+backups/
+**/backups/
+*.log
+*.lock
+*.tmp
+*.TMP
+*~
+~*.dll
+*.zip
 
 # IDE e sistema operacional
 .idea/

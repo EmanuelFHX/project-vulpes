@@ -2,6 +2,7 @@
 
 from contextlib import asynccontextmanager
 from ipaddress import ip_address
+import os
 from logging import getLogger
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -31,7 +32,17 @@ async def lifespan(application: FastAPI):
     hub = LiveEventHub()
     with TemporaryDirectory(prefix="raposa-live-demo-") as scratch:
         database_path = Path(scratch) / "live-demo.sqlite3"
-        demo = LiveDemoService(settings, hub, database_path)
+        configured_manifest = os.environ.get("RAPOSA_WORLD3D_MANIFEST")
+        manifest_path: Path | None = None
+        if configured_manifest:
+            manifest_path = Path(configured_manifest).resolve()
+            try:
+                manifest_path.relative_to(ROOT.resolve())
+            except ValueError as exc:
+                raise RuntimeError("The 3D mock manifest must be inside the project workspace.") from exc
+            if not manifest_path.is_file():
+                raise RuntimeError("The configured 3D mock manifest does not exist.")
+        demo = LiveDemoService(settings, hub, database_path, world3d_manifest_path=manifest_path)
         application.state.live_events = hub
         application.state.live_demo = demo
         application.state.experiments = None

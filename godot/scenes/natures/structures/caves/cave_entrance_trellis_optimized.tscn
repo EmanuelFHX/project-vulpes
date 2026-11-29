@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/external/natural_structures/caves/cave_entrance_trellis_optimized.glb" id="1_trellis_optimized"]
+
+[node name="TrellisCaveEntranceOptimized" type="Node3D"]
+metadata/external_asset_id = "user-created-trellis-cave-2026-11-28-optimized"
+metadata/source_model = "Microsoft TRELLIS.2; supplied by project owner"
+metadata/optimization = "Blender Decimate collapse, UV map retained, target 40000 triangles"
+metadata/source_asset = "res://assets/external/natural_structures/caves/cave_entrance_trellis.glb"
+
+[node name="Model" parent="." instance=ExtResource("1_trellis_optimized")]

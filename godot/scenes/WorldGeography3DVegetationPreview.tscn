@@ -1,0 +1,8 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/WorldGeography3D.tscn" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/VegetationExperimentalPatch3D.tscn" id="2_patch"]
+
+[node name="World3D" instance=ExtResource("1_world")]
+
+[node name="VegetationExperimentalPatch3D" parent="Vegetation" instance=ExtResource("2_patch")]

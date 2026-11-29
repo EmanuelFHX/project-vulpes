@@ -1,0 +1,76 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/VegetationPreviewPatch3D.gd" id="1_patch"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/trees/pinetree_1.tscn" id="2_pine1"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/trees/pinetree_2.tscn" id="3_pine2"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/trees/pinetree_3.tscn" id="4_pine3"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/trees/pinetree_4.tscn" id="5_pine4"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/trees/birchtree_1.tscn" id="6_birch"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/trees/commontree_1.tscn" id="7_common"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/bushes/bush_1.tscn" id="8_bush"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/bushes/bushberries_1.tscn" id="9_berry"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/grass/grass.tscn" id="10_grass"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/grass/grass_short.tscn" id="11_short"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/rocks/rock_moss_1.tscn" id="12_rock"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/rocks/rock_2.tscn" id="13_rock2"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/logs/woodlog_moss.tscn" id="14_log"]
+[ext_resource type="PackedScene" path="res://scenes/natures/library/flowers/flowers.tscn" id="15_flowers"]
+
+[node name="VegetationExperimentalPatch3D" type="Node3D"]
+script = ExtResource("1_patch")
+metadata/authoring_area_m = Vector2(30, 30)
+metadata/description = "Optional visual composition for the 30 x 30 m sample area. Does not modify the simulation or manifest."
+
+[node name="PineTree1" parent="." instance=ExtResource("2_pine1")]
+position = Vector3(-12, 0, -10)
+rotation_degrees = Vector3(0, 18, 0)
+
+[node name="PineTree2" parent="." instance=ExtResource("3_pine2")]
+position = Vector3(0, 0, -12)
+rotation_degrees = Vector3(0, 134, 0)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="PineTree3" parent="." instance=ExtResource("4_pine3")]
+position = Vector3(12, 0, -9)
+rotation_degrees = Vector3(0, 247, 0)
+scale = Vector3(0.92, 0.92, 0.92)
+
+[node name="PineTree4" parent="." instance=ExtResource("5_pine4")]
+position = Vector3(-8, 0, 3)
+rotation_degrees = Vector3(0, 82, 0)
+scale = Vector3(1.08, 1.08, 1.08)
+
+[node name="BirchComplement" parent="." instance=ExtResource("6_birch")]
+position = Vector3(8, 0, 5)
+rotation_degrees = Vector3(0, 205, 0)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="CommonTreeComplement" parent="." instance=ExtResource("7_common")]
+position = Vector3(-2, 0, 8)
+rotation_degrees = Vector3(0, 310, 0)
+scale = Vector3(0.9, 0.9, 0.9)
+
+[node name="Bush" parent="." instance=ExtResource("8_bush")]
+position = Vector3(-9, 0, -5)
+
+[node name="BerryBush" parent="." instance=ExtResource("9_berry")]
+position = Vector3(10, 0, 0)
+
+[node name="GrassClump" parent="." instance=ExtResource("10_grass")]
+position = Vector3(-4, 0, 1)
+
+[node name="ShortGrass" parent="." instance=ExtResource("11_short")]
+position = Vector3(4, 0, 11)
+
+[node name="MossRock" parent="." instance=ExtResource("12_rock")]
+position = Vector3(-12, 0, 10)
+
+[node name="Rock" parent="." instance=ExtResource("13_rock2")]
+position = Vector3(12, 0, 10)
+
+[node name="FallenLog" parent="." instance=ExtResource("14_log")]
+position = Vector3(7, 0, 11)
+rotation_degrees = Vector3(0, 42, 0)
+
+[node name="Flowers" parent="." instance=ExtResource("15_flowers")]
+position = Vector3(0, 0, 13)

@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/VegetationAsset3D.gd" id="1_asset"]
+[ext_resource type="PackedScene" path="res://assets/nature/trees/BirchTree_5.fbx" id="2_model"]
+
+[node name="BirchTree_5" type="Node3D"]
+script = ExtResource("1_asset")
+asset_id = "tree_birchtree_5"
+category = 0
+scale_min = 0.8
+scale_max = 1.2
+maximum_ground_slope_degrees = 25.0
+minimum_spacing_m = 4.0
+collision_radius_m = 0.25
+collision_height_m = 1.5
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

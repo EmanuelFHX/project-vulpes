@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cisl85enjq7qw"]
+
+[ext_resource type="Script" uid="uid://dn0epcywoq5ya" path="res://scripts/VegetationAtmosphereDiagnosis3D.gd" id="1_diagnosis"]
+
+[node name="VegetationAtmosphereDiagnosis3D" type="Node3D"]
+script = ExtResource("1_diagnosis")

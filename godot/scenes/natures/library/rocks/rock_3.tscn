@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/VegetationAsset3D.gd" id="1_asset"]
+[ext_resource type="PackedScene" path="res://assets/nature/rocks/Rock_3.fbx" id="2_model"]
+
+[node name="Rock_3" type="Node3D"]
+script = ExtResource("1_asset")
+asset_id = "rocks_rock_3"
+category = 5
+scale_min = 0.75
+scale_max = 1.25
+maximum_ground_slope_degrees = 45.0
+minimum_spacing_m = 1.5
+collision_radius_m = 0.35
+collision_height_m = 0.8
+
+[node name="Model" parent="." instance=ExtResource("2_model")]

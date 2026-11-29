@@ -199,9 +199,9 @@ async def observatory_experiment(experiment_id: str, request: Request) -> dict:
 
 @router.post("/live-demo/sessions", response_model=ExperimentSession, tags=["live"])
 async def create_live_demo_session(
-    request: Request, scenario: str = Query(default="clearing", pattern="^(clearing|biology)$")
+    request: Request, scenario: str = Query(default="clearing", pattern="^(clearing|biology|world3d)$")
 ) -> ExperimentSession:
-    """Create an isolated mock-provider session. It does not start cognitive cycles."""
+    """Create an isolated mock-provider session; it does not start cognitive cycles."""
     try:
         return await request.app.state.live_demo.create_session(scenario=scenario)
     except RuntimeBusy as exc:
@@ -304,6 +304,9 @@ async def _live_snapshot(request: Request, session_id: str) -> dict | None:
             "recovered": last_cycle.learning_context if last_cycle else {},
             "context_metrics": last_cycle.context_metrics if last_cycle else {},
         },
+        "behavior": await controller.runtime.memory.behavior_profile(
+            experiment_id=controller.runtime.experiment_id,
+        ),
         "last_cycle_completed": (
             {"cycle_id": str(last_cycle.cycle_id), "status": last_cycle.status,
              "objective": last_cycle.objective, "action_kind": last_cycle.action_kind}

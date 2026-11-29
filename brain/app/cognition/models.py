@@ -80,5 +80,7 @@ class CycleRecord(ContractModel):
     spatial_context: dict[str, Any] = Field(default_factory=dict)
     learning_updates: list[dict[str, Any]] = Field(default_factory=list)
     learning_classification: str | None = None
+    behavior_profile: dict[str, int] = Field(default_factory=dict)
+    behavior_updates: list[dict[str, Any]] = Field(default_factory=list)
     context_metrics: dict[str, int] = Field(default_factory=dict)
     hypothesis_statement: str | None = None

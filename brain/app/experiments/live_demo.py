@@ -16,7 +16,12 @@ from app.live.events import LiveEventHub
 from app.memory.sqlite_store import SQLiteMemoryStore
 from app.providers.mock import ScriptedMockProvider
 from app.schemas.contracts import ModelFinalResponse
-from app.simulation.world import SimulationWorld, create_biological_clearing, create_experimental_clearing
+from app.simulation.biology import BiologyConfig
+from app.simulation.world import (
+    SimulationWorld, create_biological_clearing, create_experimental_clearing,
+    create_world_from_3d_manifest,
+)
+from app.simulation.world3d import World3DManifest, load_world3d_manifest
 from app.experiments.supervised import SupervisedExecutionService
 
 
@@ -43,13 +48,42 @@ def _scripted_outcomes(scenario: str = "clearing") -> list[ModelFinalResponse]:
     ]
 
 
+def _scripted_world3d_outcomes(water_id: str) -> list[ModelFinalResponse]:
+    """Short, explicitly scripted mock proving the imported scene reaches the world."""
+    return [
+        ModelFinalResponse(final_response=json.dumps({
+            "objective": "mock: testar interação com recurso percebido",
+            "action": {"kind": "approach", "parameters": {"target": {"object_id": water_id}}},
+            "operational_rationale": "Decisão roteirizada da demonstração local.",
+            "hypothesis": None,
+        }, separators=(",", ":"))),
+        ModelFinalResponse(final_response=json.dumps({
+            "objective": "mock: registrar uma interação permitida",
+            "action": {"kind": "drink", "parameters": {"target": {"object_id": water_id}}},
+            "operational_rationale": "Decisão roteirizada da demonstração local.",
+            "hypothesis": None,
+        }, separators=(",", ":"))),
+        ModelFinalResponse(final_response=json.dumps({
+            "objective": "mock: observar o estado resultante",
+            "action": {"kind": "observe", "parameters": {}},
+            "operational_rationale": "Decisão roteirizada da demonstração local.",
+            "hypothesis": None,
+        }, separators=(",", ":"))),
+    ]
+
+
 class LiveDemoService:
     """Owns one temporary SQLite session, world, and supervised mock operation."""
 
-    def __init__(self, settings: Settings, events: LiveEventHub, database_path: Path) -> None:
+    def __init__(
+        self, settings: Settings, events: LiveEventHub, database_path: Path,
+        world3d_manifest_path: Path | None = None,
+    ) -> None:
         self.settings = settings
         self.events = events
         self.database_path = database_path
+        self.world3d_manifest_path = world3d_manifest_path
+        self._world3d_water_id: str | None = None
         self.memory: SQLiteMemoryStore | None = None
         self.world: SimulationWorld | None = None
         self.execution: SupervisedExecutionService | None = None
@@ -63,8 +97,20 @@ class LiveDemoService:
         return self.memory.session_id if self.memory is not None else None
 
     async def create_session(self, scenario: str = "clearing") -> ExperimentSession:
-        if scenario not in {"clearing", "biology"}:
-            raise ValueError("Scenario must be clearing or biology.")
+        if scenario not in {"clearing", "biology", "world3d"}:
+            raise ValueError("Scenario must be clearing, biology, or world3d.")
+        if scenario == "world3d" and self.world3d_manifest_path is None:
+            raise ValueError("world3d scenario requires a manifest configured by the local CLI.")
+        world3d_manifest: World3DManifest | None = None
+        water_id: str | None = None
+        if scenario == "world3d":
+            assert self.world3d_manifest_path is not None
+            world3d_manifest = load_world3d_manifest(self.world3d_manifest_path)
+            water = next((item for item in world3d_manifest.objects
+                          if item.simulation_enabled and item.resource_type == "water"), None)
+            if water is None:
+                raise ValueError("The exported world needs a simulation-enabled water resource for the mock demo.")
+            water_id = water.object_id
         if self._job_task is not None and not self._job_task.done():
             raise RuntimeBusy("The live demo is still running.")
         if self.execution is not None:
@@ -77,8 +123,12 @@ class LiveDemoService:
             session_id=session_id,
         )
         self.scenario = scenario
-        self.world = (create_biological_clearing() if scenario == "biology"
-                      else create_experimental_clearing())
+        self._world3d_water_id = water_id
+        if world3d_manifest is not None:
+            self.world = create_world_from_3d_manifest(world3d_manifest, biology=BiologyConfig())
+        else:
+            self.world = (create_biological_clearing() if scenario == "biology"
+                          else create_experimental_clearing())
         self.execution = None
         self.provider = None
         self._job = None
@@ -154,6 +204,10 @@ class LiveDemoService:
                 "recovered": last_cycle.learning_context if last_cycle else {},
                 "context_metrics": last_cycle.context_metrics if last_cycle else {},
             },
+            "behavior": await self.memory.behavior_profile(
+                experiment_id=(self.execution.orchestrator.experiment_id
+                               if self.execution and self.execution.orchestrator else None),
+            ),
             "last_cycle_completed": ({
                 "cycle_id": str(last_cycle.cycle_id), "status": last_cycle.status,
                 "objective": last_cycle.objective, "action_kind": last_cycle.action_kind,
@@ -168,7 +222,10 @@ class LiveDemoService:
             raise ValueError("The live mock demo accepts 1 to 3 cycles.")
         if self._job is not None:
             raise RuntimeBusy("This session already has a bounded operation; create a new session.")
-        self.provider = ScriptedMockProvider(_scripted_outcomes(self.scenario))
+        outcomes = (_scripted_world3d_outcomes(self._world3d_water_id)
+                    if self.scenario == "world3d" and self._world3d_water_id
+                    else _scripted_outcomes(self.scenario))
+        self.provider = ScriptedMockProvider(outcomes)
         self.execution = SupervisedExecutionService(
             self.memory, self.settings, experiment_id=f"live-{session_id}",
             max_cycles=cycles, max_calls=3, provider=self.provider, mode="mock",

@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/animals/fox/optimized/fox.glb" id="1_fox"]
+
+[node name="FoxVisual3D" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_fox")]
+
+[node name="ReferenceMarkers" type="Node3D" parent="."]
+
+[node name="GroundOrigin" type="Marker3D" parent="ReferenceMarkers"]
+
+[node name="ShoulderHeight" type="Marker3D" parent="ReferenceMarkers"]
+position = Vector3(0, 0.35, 0)

@@ -111,6 +111,12 @@ async def test_mock_live_demo_runs_real_cycles_and_publishes_confirmed_discovery
     ]
     assert len(discoveries) == 1
     assert completed_inspections and completed_inspections[0] < discoveries[0]
+    behavior_events = [event for event in events if event.event_type == "behavior.trait.changed"]
+    assert behavior_events
+    assert behavior_events[-1].payload["change"]["trait"] == "familiarity"
+    assert behavior_events[-1].payload["change"]["experience_id"] == str(
+        finished.results[-1].cycle_id
+    )
     cycle_starts = [event for event in events if event.event_type == "cycle.started"]
     assert len(cycle_starts) == 3
     assert "basalto" not in json.dumps(
@@ -130,6 +136,14 @@ async def test_mock_live_demo_runs_real_cycles_and_publishes_confirmed_discovery
     assert budget["calls_reserved"] == 3
     assert budget["remaining"] == 0
     contexts = [json.loads(prompt.split("CONTEXTO:\n", 1)[1]) for prompt in service.provider.prompts]
+    assert all(set(context["behavior_profile"]) == {
+        "curiosity", "caution", "persistence", "familiarity", "flexibility",
+    } for context in contexts)
+    assert all("actions" in context["perception"] or "visible_objects" in context["perception"]
+               for context in contexts)
+    assert all(result.context_metrics["behavior_context_delta_chars"] > 0
+               for result in finished.results)
+    assert all(result.context_metrics["context_chars"] <= 12000 for result in finished.results)
     assert all("basalto" not in json.dumps(item, ensure_ascii=False).lower() for item in contexts[:2])
     third_context = contexts[2]
     assert "basalto" in json.dumps(third_context, ensure_ascii=False).lower()
@@ -246,6 +260,11 @@ async def test_reconnections_restore_snapshot_without_restarting_completed_run(t
     await service._job_task
     completed = service.job_state(session.session_id, job.job_id)
     before = await service.memory.list_cognitive_cycles(limit=500)
+    async with service.memory._lock:
+        async with service.memory._db.execute(
+            "SELECT count(*) FROM behavior_processed_experiences"
+        ) as cursor:
+            processed_before = (await cursor.fetchone())[0]
     app = SimpleNamespace(state=SimpleNamespace(live_events=hub, live_demo=service))
 
     first_socket = FakeSocket(app)
@@ -253,15 +272,22 @@ async def test_reconnections_restore_snapshot_without_restarting_completed_run(t
     second_socket = FakeSocket(app)
     await live_session_websocket(second_socket, session.session_id)
     after = await service.memory.list_cognitive_cycles(limit=500)
+    async with service.memory._lock:
+        async with service.memory._db.execute(
+            "SELECT count(*) FROM behavior_processed_experiences"
+        ) as cursor:
+            processed_after = (await cursor.fetchone())[0]
 
     assert completed.status == "completed"
     assert len(before) == len(after) == 3
     assert [record.cycle_id for record in before] == [record.cycle_id for record in after]
+    assert processed_after == processed_before
     for socket in (first_socket, second_socket):
         snapshot = socket.sent[0]
         assert snapshot["event_type"] == "session.snapshot"
         assert snapshot["payload"]["status"] == "active"
         assert snapshot["payload"]["operation_status"] == "completed"
+        assert snapshot["payload"]["behavior"]["compact"] == completed.results[-1].behavior_profile
         assert snapshot["payload"]["last_cycle_completed"]["cycle_id"] == str(
             completed.results[-1].cycle_id
         )
@@ -357,6 +383,10 @@ async def test_biological_live_demo_snapshot_events_and_cycles(tmp_path: Path):
     session = await service.create_session(scenario="biology")
     snapshot = await service.snapshot_payload(session.session_id)
     assert snapshot["biology"]["health"] == 100
+    assert snapshot["behavior"]["compact"] == {
+        "curiosity": 50, "caution": 50, "persistence": 50,
+        "familiarity": 50, "flexibility": 50,
+    }
     assert {resource["type"] for resource in snapshot["resources"]} == {"water", "food"}
     assert snapshot["active_goal"] is None
     assert snapshot["motivations"] == []
@@ -373,8 +403,12 @@ async def test_biological_live_demo_snapshot_events_and_cycles(tmp_path: Path):
     assert any("drinking water reduces thirst" in entry["statement"]
                for entry in completed.results[2].learning_context["semantic"])
     assert completed.results[2].context_metrics["context_chars"] <= completed.results[2].context_metrics["context_limit_chars"]
+    assert completed.results[0].behavior_profile == snapshot["behavior"]["compact"]
+    assert completed.results[0].context_metrics["behavior_profile_chars"] < 160
+    assert completed.results[2].context_metrics["context_chars"] <= 12000
     final_snapshot = await service.snapshot_payload(session.session_id)
     assert final_snapshot["biology"]["thirst"] < 30
+    assert final_snapshot["behavior"]["compact"] == completed.results[-1].behavior_profile
     assert final_snapshot["active_goal"]["origin"] == "internal"
     assert final_snapshot["motivations"]
     assert any(item["topic"] == "hydration" for item in final_snapshot["learning"]["knowledge"])

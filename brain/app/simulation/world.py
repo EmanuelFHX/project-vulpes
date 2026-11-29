@@ -48,6 +48,7 @@ from app.simulation.models import (
     RealWorldObject,
     WorldBounds,
 )
+from app.simulation.world3d import World3DManifest
 
 FOX_ID = "fox-01"
 SUPPORTED_ACTIONS = frozenset({"observe", "inspect", "approach", "wait", "drink", "eat", "rest"})
@@ -76,6 +77,7 @@ class SimulationWorld:
         biology: BiologyConfig | None = None,
         environment_id: str = "custom-world-v1",
         navigation_step_m: float | None = None,
+        spatial_manifest: World3DManifest | None = None,
     ) -> None:
         copied_objects = [obj.model_copy(deep=True) for obj in objects]
         ids = [obj.object_id for obj in copied_objects]
@@ -94,6 +96,9 @@ class SimulationWorld:
             raise ValueError("navigation_step_m must be positive and no greater than sensor range")
         self.environment_id = environment_id
         self.navigation_step_m = navigation_step_m
+        if spatial_manifest is not None and spatial_manifest.environment_id != environment_id:
+            raise ValueError("3D manifest and SimulationWorld environment ids must match")
+        self._spatial_manifest = spatial_manifest
         if any(not self._bounds.contains(obj.position) for obj in copied_objects):
             raise ValueError("Every initial object position must be inside world bounds.")
         self._tick = 0
@@ -628,6 +633,14 @@ class SimulationWorld:
             )
             if 0 < projection < 1 and obstacle_distance <= obstacle.collision_radius_m:
                 return False
+        if self._spatial_manifest is not None:
+            target_position = (
+                self._objects[target_id].position
+                if target_id is not None and target_id in self._objects
+                else position
+            )
+            if not self._spatial_manifest.terrain_line_is_clear(fox.position, target_position):
+                return False
         return True
 
     def _path_is_clear(
@@ -636,6 +649,10 @@ class SimulationWorld:
         end: WorldPosition,
         target: RealWorldObject | None,
     ) -> bool:
+        if self._spatial_manifest is not None and not self._spatial_manifest.segment_is_walkable(
+            start, end, self._sensor.fox_collision_radius_m
+        ):
+            return False
         for obstacle in self._objects.values():
             if (
                 obstacle.object_id == FOX_ID
@@ -847,4 +864,45 @@ def create_biological_clearing(
     return SimulationWorld(
         objects, sensor=sensor, biology=biology or BiologyConfig(),
         environment_id=environment_id,
+    )
+
+
+def create_world_from_3d_manifest(
+    manifest: World3DManifest,
+    *,
+    spawn_index: int = 0,
+    sensor: SensorConfig | None = None,
+    biology: BiologyConfig | None = None,
+) -> SimulationWorld:
+    """Load an exported authoring scene while keeping movement authoritative here."""
+    if not manifest.fox_spawn_markers:
+        raise ValueError("3D scenario must export at least one fox spawn marker")
+    if spawn_index < 0 or spawn_index >= len(manifest.fox_spawn_markers):
+        raise ValueError("spawn_index does not identify an exported fox spawn marker")
+    spawn = manifest.fox_spawn_markers[spawn_index]
+    fox_position = manifest.python_position(spawn)
+    spawn_height = manifest.height_at(fox_position.x, fox_position.y)
+    if spawn_height is None:
+        raise ValueError("selected fox spawn marker has no exported terrain height")
+    if abs(spawn.y - spawn_height) > manifest.max_step_height_m + 1e-6:
+        raise ValueError("fox spawn marker elevation does not match exported terrain")
+    if not manifest.contains_walkable(fox_position.x, fox_position.y):
+        raise ValueError("selected fox spawn marker is outside walkable terrain")
+    fox = RealWorldObject(
+        object_id=FOX_ID, true_name="raposa",
+        position=fox_position, appearance="Raposa de pelagem alaranjada.",
+        apparent_properties={"mobilidade": "móvel"}, apparent_state={"posture": "standing"},
+        physical_properties={"collision_radius_m": 0.35, "mobile": True},
+        hidden_properties={},
+        allowed_actions=frozenset({*SUPPORTED_ACTIONS}), state={"posture": "standing"},
+        collision_radius_m=0.35, heading_degrees=0,
+    )
+    objects = [fox, *manifest.real_objects()]
+    bounds = WorldBounds(
+        min_x=manifest.bounds["min_x"], max_x=manifest.bounds["max_x"],
+        min_y=manifest.bounds["min_z"], max_y=manifest.bounds["max_z"],
+    )
+    return SimulationWorld(
+        objects, sensor=sensor, bounds=bounds, biology=biology,
+        environment_id=manifest.environment_id, spatial_manifest=manifest,
     )

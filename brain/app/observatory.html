@@ -57,6 +57,8 @@
         percepcao: visible, memorias: cycle.memories_used,
         conteudo_de_memoria: cycle.memory_summaries, objetivo: cycle.objective,
         fisiologia_percebida: cycle.perception?.biology,
+        perfil_comportamental: cycle.behavior_profile ?? {},
+        alteracoes_comportamentais: cycle.behavior_updates ?? [],
         recursos_percebidos: cycle.perception?.resources,
         objetivo_estruturado: cycle.active_goal,
         motivacoes: cycle.motivation_snapshot,
@@ -69,6 +71,9 @@
         descobertas: cycle.discoveries
       }, null, 2);
       card.append(title, content);
+      if (cycle?.behavior_profile && typeof cycle.behavior_profile === 'object') {
+        card.append(showBehavior(cycle.behavior_profile, cycle.behavior_updates ?? []));
+      }
       const learning = cycle?.learning ?? (cycle?.learning_context ? {
         recovered: cycle.learning_context,
         knowledge: cycle.learning_updates ?? [],
@@ -81,6 +86,29 @@
       const learningEvents = events.filter(event => typeof event?.event_type === 'string' && event.event_type.startsWith('learning.'));
       for (const event of learningEvents) card.append(showLearningEvent(event));
       return card;
+    }
+    function showBehavior(profile, changes) {
+      const section = document.createElement('section');
+      section.className = 'learning-section';
+      const heading = document.createElement('h3');
+      heading.textContent = 'Perfil comportamental';
+      section.append(heading);
+      const values = profile.compact ?? profile;
+      const summary = document.createElement('p');
+      summary.textContent = Object.entries(values)
+        .map(([trait, value]) => `${trait}: ${value}`)
+        .join(' · ');
+      section.append(summary);
+      if (Array.isArray(changes) && changes.length) {
+        const list = document.createElement('ul');
+        for (const change of changes) {
+          const item = document.createElement('li');
+          item.textContent = `${change.trait}: ${change.before} → ${change.after} · experiência ${change.experience_id} · ${change.rationale}`;
+          list.append(item);
+        }
+        section.append(list);
+      }
+      return section;
     }
     function showLearning(learning) {
       const section = document.createElement('section');

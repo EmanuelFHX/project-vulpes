@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://blrejy601y7b6"]
+
+[ext_resource type="Script" uid="uid://daobd5nych3wj" path="res://scripts/MultiMeshBoundsRebakeDiagnostic3D.gd" id="1_script"]
+
+[node name="MultiMeshBoundsRebakeDiagnostic3D" type="Node3D"]
+script = ExtResource("1_script")

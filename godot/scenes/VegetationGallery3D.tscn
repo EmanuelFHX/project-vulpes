@@ -1,0 +1,51 @@
+[gd_scene load_steps=7 format=3 uid="uid://bd5t1hbc028ty"]
+
+[ext_resource type="Script" uid="uid://cn3058b80a8bn" path="res://scripts/VegetationGallery3D.gd" id="1_gallery"]
+[ext_resource type="Script" uid="uid://dfeqr35cmdkbh" path="res://scripts/VegetationGalleryCameras3D.gd" id="2_camera_modes"]
+[ext_resource type="Script" uid="uid://cuv4aximoxkeg" path="res://scripts/GalleryFlyCamera3D.gd" id="3_fly_camera"]
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.37, 0.43, 0.33, 1)
+
+[sub_resource type="PlaneMesh" id="Plane_gallery"]
+material = SubResource("Material_floor")
+size = Vector2(200, 210)
+
+[sub_resource type="Environment" id="Environment_gallery"]
+background_mode = 1
+background_color = Color(0.66, 0.76, 0.79, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.82, 0.84, 0.77, 1)
+ambient_light_energy = 0.82
+
+[node name="VegetationGallery3D" type="Node3D"]
+script = ExtResource("1_gallery")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 12)
+mesh = SubResource("Plane_gallery")
+
+[node name="GeneratedGallery" type="Node3D" parent="."]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gallery")
+
+[node name="Daylight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.913545, -0.27216, -0.302264, 0, 0.743145, -0.669131, 0.406737, 0.611281, 0.678897, 0, 0, 0)
+light_color = Color(1, 0.97, 0.88, 1)
+shadow_enabled = true
+
+[node name="Cameras" type="Node3D" parent="."]
+script = ExtResource("2_camera_modes")
+
+[node name="OverviewCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.848048, 0.529919, 0, -0.529919, 0.848048, 0, 140, 225)
+fov = 72.0
+far = 800.0
+
+[node name="InspectionCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 15, 22)
+fov = 65.0
+far = 500.0
+script = ExtResource("3_fly_camera")
+move_speed_m_s = 14.0

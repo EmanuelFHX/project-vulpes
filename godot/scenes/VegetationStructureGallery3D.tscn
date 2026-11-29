@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://ck4rimn1ykou8"]
+
+[ext_resource type="Script" path="res://scripts/VegetationStructureGallery3D.gd" id="1_gallery"]
+[ext_resource type="Script" uid="uid://dfeqr35cmdkbh" path="res://scripts/VegetationGalleryCameras3D.gd" id="2_camera_modes"]
+[ext_resource type="Script" uid="uid://cuv4aximoxkeg" path="res://scripts/GalleryFlyCamera3D.gd" id="3_fly_camera"]
+
+[sub_resource type="StandardMaterial3D" id="Material_ground"]
+albedo_color = Color(0.28, 0.31, 0.28, 1)
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Material_ground")
+size = Vector2(68, 50)
+
+[sub_resource type="Environment" id="Environment_gallery"]
+background_mode = 1
+background_color = Color(0.47, 0.52, 0.55, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.73, 0.7, 1)
+ambient_light_energy = 0.9
+
+[node name="VegetationStructureGallery3D" type="Node3D"]
+script = ExtResource("1_gallery")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 7)
+mesh = SubResource("Mesh_ground")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_gallery")
+
+[node name="NeutralKeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.939693, -0.17101, -0.296198, 0, 0.866025, -0.5, 0.34202, 0.469846, 0.813798, 0, 0, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+shadow_enabled = true
+
+[node name="Cameras" type="Node3D" parent="."]
+script = ExtResource("2_camera_modes")
+
+[node name="OverviewCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.819152, 0.573576, 0, -0.573576, 0.819152, 0, 42, 56)
+fov = 72.0
+far = 150.0
+
+[node name="InspectionCamera" type="Camera3D" parent="Cameras"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 10, 37)
+fov = 62.0
+far = 120.0
+script = ExtResource("3_fly_camera")

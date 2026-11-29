@@ -48,7 +48,7 @@ async def _count(store: SQLiteMemoryStore, table: str) -> int:
 
 async def test_database_creation_and_versioned_schema(store: SQLiteMemoryStore) -> None:
     assert store.database_path.endswith("memory.sqlite3")
-    assert await store.schema_version() == 12
+    assert await store.schema_version() == 13
     assert await _count(store, "action_events") == 0
     assert await _count(store, "discoveries") == 0
     async with store._lock:
@@ -56,9 +56,9 @@ async def test_database_creation_and_versioned_schema(store: SQLiteMemoryStore) 
             "SELECT version FROM schema_migrations ORDER BY version"
         ) as cursor:
             rows = await cursor.fetchall()
-    assert [row[0] for row in rows] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    assert [row[0] for row in rows] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
     await store._migrate()
-    assert await store.schema_version() == 12
+    assert await store.schema_version() == 13
     assert await _count(store, "biological_events") == 0
 
 
@@ -93,6 +93,44 @@ async def test_v11_spatial_scope_migration_is_additive_idempotent_and_rolls_back
         assert await _count(upgraded, "spatial_places_scoped") == 0
         await upgraded._migrate()
         assert await upgraded.schema_version() == 12
+    finally:
+        await upgraded.close()
+
+
+async def test_v12_behavior_profile_migration_is_additive_and_idempotent(
+    tmp_path: Path, monkeypatch,
+) -> None:
+    from app.memory import sqlite_store as sqlite_module
+
+    path = tmp_path / "legacy-v12-behavior.sqlite3"
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 12)
+    legacy = await SQLiteMemoryStore.open(path, agent_id="legacy-v12-fox")
+    await legacy.close()
+    migrations = sqlite_module._MIGRATIONS.copy()
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 13)
+    broken = migrations.copy()
+    broken[13] = ("CREATE TABLE deliberately_invalid (",)
+    monkeypatch.setattr(sqlite_module, "_MIGRATIONS", broken)
+    with pytest.raises(MemoryStoreError, match="migration failed"):
+        await SQLiteMemoryStore.open(path, agent_id="legacy-v12-fox")
+    with sqlite3.connect(path) as connection:
+        assert connection.execute("PRAGMA user_version").fetchone()[0] == 12
+        assert connection.execute(
+            "SELECT 1 FROM sqlite_master WHERE type='table' AND name='behavior_profiles'"
+        ).fetchone() is None
+    monkeypatch.setattr(sqlite_module, "_MIGRATIONS", migrations)
+    upgraded = await SQLiteMemoryStore.open(path, agent_id="legacy-v12-fox")
+    try:
+        assert await upgraded.schema_version() == 13
+        async with upgraded._lock:
+            async with upgraded._db.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'behavior_%'"
+            ) as cursor:
+                names = {row[0] for row in await cursor.fetchall()}
+        assert {"behavior_profiles", "behavior_processed_experiences", "behavior_processed_cycles",
+                "behavior_adjustments"} <= names
+        await upgraded._migrate()
+        assert await upgraded.schema_version() == 13
     finally:
         await upgraded.close()
 
@@ -456,7 +494,7 @@ async def test_independent_connections_do_not_replay_initial_migrations(tmp_path
         SQLiteMemoryStore.open(path, session_id="b" * 32),
     )
     try:
-        assert [await store.schema_version() for store in stores] == [12, 12]
+        assert [await store.schema_version() for store in stores] == [13, 13]
     finally:
         await asyncio.gather(*(store.close() for store in stores))
 

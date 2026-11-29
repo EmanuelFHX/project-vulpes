@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://h6m206e7jc03"]
+
+[ext_resource type="Script" path="res://scripts/VegetationLodBenchmark3D.gd" id="1_script"]
+
+[node name="VegetationLodBenchmark3D" type="Node3D"]
+script = ExtResource("1_script")
