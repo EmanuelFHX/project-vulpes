@@ -323,10 +323,18 @@ func _paint_stamp(center: Vector3) -> void:
 		var min_scale: float = _dock.get_scale_min()
 		var max_scale: float = _dock.get_scale_max()
 		if asset_metadata != null:
-			min_scale = maxf(min_scale, float(asset_metadata.get("scale_min")))
-			max_scale = minf(max_scale, float(asset_metadata.get("scale_max")))	
+			var asset_min: float = float(asset_metadata.get("scale_min"))
+			var asset_max: float = float(asset_metadata.get("scale_max"))
+			var overlap_min := maxf(min_scale, asset_min)
+			var overlap_max := minf(max_scale, asset_max)
+			if overlap_min <= overlap_max:
+				min_scale = overlap_min
+				max_scale = overlap_max
+			else:
+				min_scale = asset_min
+				max_scale = asset_max
 		var uniform_scale := _rng.randf_range(min_scale, maxf(min_scale, max_scale))
-		instance.scale = Vector3.ONE * uniform_scale
+		instance.scale = Vector3(1.0, uniform_scale, 1.0) if asset_metadata != null and int(asset_metadata.get("category")) == VegetationAsset3D.Category.GRASS else Vector3.ONE * uniform_scale
 		instance.set_meta("vegetation_painter_managed", true)
 		instance.set_meta("vegetation_asset_path", asset_path)
 		_stroke_nodes.append(instance)

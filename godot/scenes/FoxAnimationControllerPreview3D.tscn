@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/animals/FoxVisual3D.tscn" id="1_fox"]
+[ext_resource type="Script" path="res://scripts/FoxAnimationController3D.gd" id="2_controller"]
+
+[sub_resource type="Environment" id="Environment_preview"]
+background_mode = 1
+background_color = Color(0.34, 0.38, 0.42, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.72, 0.75, 0.78, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+size = Vector2(4, 4)
+
+[sub_resource type="StandardMaterial3D" id="Material_floor"]
+albedo_color = Color(0.28, 0.31, 0.34, 1)
+roughness = 0.9
+
+[node name="FoxAnimationControllerPreview3D" type="Node3D"]
+script = ExtResource("2_controller")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_preview")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.836463, 0.373554, -0.400983, 0, 0.731689, 0.681639, 0.548024, -0.570165, 0.61203, 0, 0, 0)
+light_color = Color(1, 0.96, 0.88, 1)
+light_energy = 1.15
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.012, 0)
+mesh = SubResource("PlaneMesh_floor")
+surface_material_override/0 = SubResource("Material_floor")
+
+[node name="FoxVisual3D" parent="." instance=ExtResource("1_fox")]
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+current = true
+fov = 42.0

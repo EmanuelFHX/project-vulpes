@@ -23,6 +23,20 @@ func _ready() -> void:
 	_sync_time(_atmosphere.day_fraction)
 
 
+func set_inspection_visible(visible: bool) -> void:
+	if _details == null:
+		return
+	_details.visible = visible
+	if visible:
+		show()
+	else:
+		hide()
+
+
+func is_inspection_visible() -> bool:
+	return _details != null and _details.visible
+
+
 func _process(_delta: float) -> void:
 	if _fps_visible and is_instance_valid(_fps_label):
 		_fps_label.text = "FPS: %d" % Engine.get_frames_per_second()

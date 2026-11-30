@@ -1,0 +1,171 @@
+{
+  "source": "godot/assets/animals/fox/optimized/fox.glb",
+  "sha256": "a1e9dadf588e07d4fb446b7a9f4d1fea8b88e094668b4cba1b8fd6ba83c62794",
+  "scene_roots": [
+    "AnimalArmature"
+  ],
+  "clip_names": [
+    "Attack",
+    "Death",
+    "Eating",
+    "Gallop",
+    "Gallop_Jump",
+    "Idle",
+    "Idle_2",
+    "Idle_2_HeadLow",
+    "Idle_HitReact_Left",
+    "Idle_HitReact_Right",
+    "Jump_ToIdle",
+    "Walk"
+  ],
+  "clip_count": 12,
+  "scene_root_animation_channels": [],
+  "body_bone_parent": "AnimalArmature",
+  "body_translation_range_by_clip": {
+    "Attack": {
+      "range_glb_units_xyz": [
+        0.0,
+        0.358736,
+        0.574882
+      ],
+      "range_scene_meters_xyz": [
+        0.0,
+        0.078922,
+        0.126474
+      ]
+    },
+    "Death": {
+      "range_glb_units_xyz": [
+        0.202057,
+        0.353229,
+        0.030088
+      ],
+      "range_scene_meters_xyz": [
+        0.044452,
+        0.07771,
+        0.006619
+      ]
+    },
+    "Eating": {
+      "range_glb_units_xyz": [
+        0.072008,
+        0.109136,
+        0.373498
+      ],
+      "range_scene_meters_xyz": [
+        0.015842,
+        0.02401,
+        0.08217
+      ]
+    },
+    "Gallop": {
+      "range_glb_units_xyz": [
+        0.0,
+        0.294902,
+        0.041254
+      ],
+      "range_scene_meters_xyz": [
+        0.0,
+        0.064878,
+        0.009076
+      ]
+    },
+    "Gallop_Jump": {
+      "range_glb_units_xyz": [
+        0.0,
+        1.29246,
+        0.029489
+      ],
+      "range_scene_meters_xyz": [
+        0.0,
+        0.284341,
+        0.006488
+      ]
+    },
+    "Idle": {
+      "range_glb_units_xyz": [
+        0.0,
+        0.017637,
+        0.008818
+      ],
+      "range_scene_meters_xyz": [
+        0.0,
+        0.00388,
+        0.00194
+      ]
+    },
+    "Idle_2": {
+      "range_glb_units_xyz": [
+        0.045279,
+        0.019578,
+        0.020988
+      ],
+      "range_scene_meters_xyz": [
+        0.009961,
+        0.004307,
+        0.004617
+      ]
+    },
+    "Idle_2_HeadLow": {
+      "range_glb_units_xyz": [
+        0.0,
+        0.0,
+        0.024661
+      ],
+      "range_scene_meters_xyz": [
+        0.0,
+        0.0,
+        0.005425
+      ]
+    },
+    "Idle_HitReact_Left": {
+      "range_glb_units_xyz": [
+        0.008432,
+        0.103941,
+        0.023782
+      ],
+      "range_scene_meters_xyz": [
+        0.001855,
+        0.022867,
+        0.005232
+      ]
+    },
+    "Idle_HitReact_Right": {
+      "range_glb_units_xyz": [
+        0.008432,
+        0.103941,
+        0.023782
+      ],
+      "range_scene_meters_xyz": [
+        0.001855,
+        0.022867,
+        0.005232
+      ]
+    },
+    "Jump_ToIdle": {
+      "range_glb_units_xyz": [
+        0.0,
+        1.29246,
+        0.029489
+      ],
+      "range_scene_meters_xyz": [
+        0.0,
+        0.284341,
+        0.006488
+      ]
+    },
+    "Walk": {
+      "range_glb_units_xyz": [
+        0.0,
+        0.048146,
+        0.0
+      ],
+      "range_scene_meters_xyz": [
+        0.0,
+        0.010592,
+        0.0
+      ]
+    }
+  },
+  "result": "PASS"
+}

@@ -5,10 +5,10 @@ const ASSET_ROOT := "res://scenes/natures/library"
 const PRESET_DIRECTORY := "user://vegetation_painter_presets"
 const CATEGORY_LABELS := ["Todos", "Coníferas", "Folhas largas", "Árvores secas", "Arbustos", "Gramíneas", "Flores", "Rochas", "Troncos", "Outros naturais"]
 const BUILTIN_PRESETS := {
-	"dense": {"title": "Floresta densa", "groups": ["Coníferas"], "radius": 7.0, "density": 0.22, "spacing": 4.0, "scale_min": 0.8, "scale_max": 1.2, "slope": 25.0},
-	"open": {"title": "Floresta aberta", "groups": ["Coníferas", "Folhas largas"], "radius": 8.0, "density": 0.09, "spacing": 8.0, "scale_min": 0.85, "scale_max": 1.25, "slope": 25.0},
-	"understory": {"title": "Vegetação rasteira", "groups": ["Arbustos", "Gramíneas", "Flores"], "radius": 5.0, "density": 0.28, "spacing": 1.0, "scale_min": 0.75, "scale_max": 1.1, "slope": 30.0},
-	"riverbank": {"title": "Margens de rio", "groups": ["Arbustos", "Gramíneas", "Flores"], "radius": 4.0, "density": 0.08, "spacing": 2.0, "scale_min": 0.75, "scale_max": 1.15, "slope": 20.0},
+	"dense": {"title": "Floresta densa", "groups": ["Coníferas"], "radius": 7.0, "density": 0.22, "spacing": 4.0, "scale_min": 1.0, "scale_max": 3.8, "slope": 25.0},
+	"open": {"title": "Floresta aberta", "groups": ["Coníferas", "Folhas largas"], "radius": 8.0, "density": 0.09, "spacing": 8.0, "scale_min": 0.75, "scale_max": 3.0, "slope": 25.0},
+	"understory": {"title": "Vegetação rasteira", "groups": ["Arbustos", "Gramíneas", "Flores"], "radius": 5.0, "density": 0.28, "spacing": 1.0, "scale_min": 0.15, "scale_max": 0.65, "slope": 30.0},
+	"riverbank": {"title": "Margens de rio", "groups": ["Arbustos", "Gramíneas", "Flores"], "radius": 4.0, "density": 0.08, "spacing": 2.0, "scale_min": 0.15, "scale_max": 0.65, "slope": 20.0},
 	"rocks_logs": {"title": "Rochas e troncos", "groups": ["Rochas", "Troncos"], "radius": 6.0, "density": 0.07, "spacing": 3.0, "scale_min": 0.8, "scale_max": 1.2, "slope": 32.0}
 }
 
@@ -88,8 +88,8 @@ func _build_ui() -> void:
 	_radius = _add_spin("Raio (m)", 0.5, 30.0, 0.5, 5.0)
 	_density = _add_spin("Tentativas/m²", 0.01, 2.0, 0.01, 0.12)
 	_spacing = _add_spin("Distância mínima (m)", 0.0, 30.0, 0.25, 4.0)
-	_scale_min = _add_spin("Escala mínima", 0.1, 3.0, 0.05, 0.8)
-	_scale_max = _add_spin("Escala máxima", 0.1, 3.0, 0.05, 1.2)
+	_scale_min = _add_spin("Escala mínima", 0.05, 8.0, 0.05, 0.8)
+	_scale_max = _add_spin("Escala máxima", 0.05, 8.0, 0.05, 1.2)
 	_slope = _add_spin("Inclinação máxima (°)", 0.0, 60.0, 1.0, 25.0)
 	_seed = _add_spin("Seed", 0.0, 2147483000.0, 1.0, 2026.0)
 	_protect_clearing = CheckBox.new()

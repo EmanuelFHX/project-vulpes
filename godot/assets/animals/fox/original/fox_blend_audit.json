@@ -1,0 +1,4096 @@
+{
+  "blender_version": "5.3.0",
+  "filepath": "E:\\Diversos\\Projetos\\Raposa-Simulação\\godot\\assets\\animals\\fox\\original\\Fox.blend",
+  "scene": "Scene",
+  "fps": 30,
+  "fps_base": 1.0,
+  "unit_system": "NONE",
+  "unit_scale": 1.0,
+  "frame_range": [
+    1,
+    50
+  ],
+  "objects": [
+    {
+      "name": "AnimalArmature",
+      "type": "ARMATURE",
+      "parent": null,
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.948709,
+        6.48326,
+        2.607432
+      ]
+    },
+    {
+      "name": "Fox",
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_euler": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        1.12235,
+        5.591198,
+        2.692113
+      ]
+    }
+  ],
+  "mesh_count": 1,
+  "meshes": [
+    {
+      "object": "Fox",
+      "data": "Cube",
+      "vertices": 926,
+      "polygons": 952,
+      "triangles": 1848,
+      "loops": 3752,
+      "uv_layers": [],
+      "color_attributes": [],
+      "normals_present": true,
+      "tangent_loops": 0,
+      "materials": [
+        "Main",
+        "Black",
+        "Eyes",
+        "Main_Light",
+        "Grey"
+      ],
+      "vertex_groups": 72,
+      "weighted_vertices": 926,
+      "group_vertex_counts": {
+        "Back": 88,
+        "Torso": 75,
+        "BackShoulder.L": 39,
+        "BackLeg.L": 65,
+        "Torso2": 102,
+        "Tail1": 68,
+        "UpperBackLeg.L": 75,
+        "BackLeg.R": 65,
+        "UpperFrontLeg.R": 77,
+        "Shoulder.L": 75,
+        "UpperFrontLeg.L": 77,
+        "Shoulder.R": 75,
+        "FrontShoulder.L": 60,
+        "FrontUpperLeg.L": 57,
+        "FrontShoulder.R": 60,
+        "Torso3": 79,
+        "Neck": 245,
+        "Neck3": 113,
+        "Neck1": 84,
+        "Neck2": 76,
+        "Ear1.L": 112,
+        "Head": 241,
+        "UpperBackLeg.R": 75,
+        "BackUpperLeg.L": 66,
+        "Bone.008": 66,
+        "Bone.007": 47,
+        "Tail2": 48,
+        "BackShoulder.R": 39,
+        "BackUpperLeg.R": 66,
+        "Ear2.L": 58,
+        "Ear1.R": 156,
+        "Ear3.L": 41,
+        "Bone.009": 43,
+        "Tail3": 40,
+        "Tail4": 48,
+        "Bone.010": 34,
+        "Tail5": 49,
+        "Bone.011": 44,
+        "Tail6": 31,
+        "Bone.012": 30,
+        "Tail7": 26,
+        "Tail8": 25,
+        "Ear4.L": 30,
+        "LowerBackLeg.L": 78,
+        "BackLowerLeg.L": 45,
+        "IKBackLeg.L": 48,
+        "BackPaw.L": 47,
+        "FFB.L": 40,
+        "LowerFrontLeg.L": 78,
+        "FrontLowerLeg.L": 62,
+        "Paw.L": 52,
+        "IKFrontLeg.L": 42,
+        "FF.L": 44,
+        "FrontUpperLeg.R": 57,
+        "Ear2.R": 58,
+        "Ear3.R": 41,
+        "Ear4.R": 30,
+        "LowerBackLeg.R": 78,
+        "BackLowerLeg.R": 45,
+        "IKBackLeg.R": 48,
+        "BackPaw.R": 47,
+        "FFB.R": 40,
+        "LowerFrontLeg.R": 78,
+        "FrontLowerLeg.R": 62,
+        "Paw.R": 52,
+        "IKFrontLeg.R": 42,
+        "FF.R": 44
+      },
+      "group_weight_ranges": {
+        "Back": {
+          "min": 0.002067,
+          "max": 0.803601,
+          "mean": 0.27736
+        },
+        "Torso": {
+          "min": 0.006968,
+          "max": 0.624884,
+          "mean": 0.222657
+        },
+        "BackShoulder.L": {
+          "min": 0.002486,
+          "max": 0.416363,
+          "mean": 0.145721
+        },
+        "BackLeg.L": {
+          "min": 0.001342,
+          "max": 0.901837,
+          "mean": 0.233922
+        },
+        "Torso2": {
+          "min": 0.003773,
+          "max": 0.751387,
+          "mean": 0.257905
+        },
+        "Tail1": {
+          "min": 0.00443,
+          "max": 0.806987,
+          "mean": 0.270033
+        },
+        "UpperBackLeg.L": {
+          "min": 0.002247,
+          "max": 0.984446,
+          "mean": 0.408703
+        },
+        "BackLeg.R": {
+          "min": 0.001342,
+          "max": 0.901837,
+          "mean": 0.233922
+        },
+        "UpperFrontLeg.R": {
+          "min": 0.000114,
+          "max": 0.953199,
+          "mean": 0.373547
+        },
+        "Shoulder.L": {
+          "min": 0.001328,
+          "max": 0.526613,
+          "mean": 0.155834
+        },
+        "UpperFrontLeg.L": {
+          "min": 0.000114,
+          "max": 0.953199,
+          "mean": 0.373547
+        },
+        "Shoulder.R": {
+          "min": 0.001328,
+          "max": 0.526613,
+          "mean": 0.155834
+        },
+        "FrontShoulder.L": {
+          "min": 0.002632,
+          "max": 0.779489,
+          "mean": 0.19048
+        },
+        "FrontUpperLeg.L": {
+          "min": 0.002912,
+          "max": 0.935933,
+          "mean": 0.377603
+        },
+        "FrontShoulder.R": {
+          "min": 0.002632,
+          "max": 0.779489,
+          "mean": 0.19048
+        },
+        "Torso3": {
+          "min": 0.002547,
+          "max": 0.534697,
+          "mean": 0.165623
+        },
+        "Neck": {
+          "min": 0.002282,
+          "max": 0.633137,
+          "mean": 0.150786
+        },
+        "Neck3": {
+          "min": 0.003881,
+          "max": 0.726865,
+          "mean": 0.224463
+        },
+        "Neck1": {
+          "min": 0.000133,
+          "max": 0.587899,
+          "mean": 0.156705
+        },
+        "Neck2": {
+          "min": 0.00232,
+          "max": 0.497277,
+          "mean": 0.118876
+        },
+        "Ear1.L": {
+          "min": 0.0,
+          "max": 0.728413,
+          "mean": 0.06727
+        },
+        "Head": {
+          "min": 0.002614,
+          "max": 1.0,
+          "mean": 0.89375
+        },
+        "UpperBackLeg.R": {
+          "min": 0.002247,
+          "max": 0.984446,
+          "mean": 0.408703
+        },
+        "BackUpperLeg.L": {
+          "min": 0.001278,
+          "max": 0.996091,
+          "mean": 0.514242
+        },
+        "Bone.008": {
+          "min": 0.005428,
+          "max": 0.895643,
+          "mean": 0.330158
+        },
+        "Bone.007": {
+          "min": 0.00942,
+          "max": 0.431051,
+          "mean": 0.13374
+        },
+        "Tail2": {
+          "min": 0.004398,
+          "max": 0.759491,
+          "mean": 0.252894
+        },
+        "BackShoulder.R": {
+          "min": 0.002486,
+          "max": 0.416363,
+          "mean": 0.145721
+        },
+        "BackUpperLeg.R": {
+          "min": 0.001278,
+          "max": 0.996091,
+          "mean": 0.514242
+        },
+        "Ear2.L": {
+          "min": 0.000639,
+          "max": 0.774684,
+          "mean": 0.173788
+        },
+        "Ear1.R": {
+          "min": 0.0,
+          "max": 0.680296,
+          "mean": 0.040438
+        },
+        "Ear3.L": {
+          "min": 0.00304,
+          "max": 0.945791,
+          "mean": 0.309774
+        },
+        "Bone.009": {
+          "min": 0.01129,
+          "max": 0.963733,
+          "mean": 0.440924
+        },
+        "Tail3": {
+          "min": 0.003683,
+          "max": 0.828484,
+          "mean": 0.320459
+        },
+        "Tail4": {
+          "min": 0.011203,
+          "max": 0.876215,
+          "mean": 0.380492
+        },
+        "Bone.010": {
+          "min": 0.007286,
+          "max": 0.776095,
+          "mean": 0.313096
+        },
+        "Tail5": {
+          "min": 0.007197,
+          "max": 0.871142,
+          "mean": 0.402899
+        },
+        "Bone.011": {
+          "min": 0.001873,
+          "max": 0.958414,
+          "mean": 0.487095
+        },
+        "Tail6": {
+          "min": 0.001067,
+          "max": 0.722174,
+          "mean": 0.249476
+        },
+        "Bone.012": {
+          "min": 0.015667,
+          "max": 1.004466,
+          "mean": 0.658384
+        },
+        "Tail7": {
+          "min": 0.00141,
+          "max": 0.686959,
+          "mean": 0.231354
+        },
+        "Tail8": {
+          "min": 0.009199,
+          "max": 1.072236,
+          "mean": 0.475774
+        },
+        "Ear4.L": {
+          "min": 0.008543,
+          "max": 1.005501,
+          "mean": 0.474315
+        },
+        "LowerBackLeg.L": {
+          "min": 0.005547,
+          "max": 0.999139,
+          "mean": 0.463758
+        },
+        "BackLowerLeg.L": {
+          "min": 0.030554,
+          "max": 0.99765,
+          "mean": 0.536203
+        },
+        "IKBackLeg.L": {
+          "min": 0.007696,
+          "max": 0.894631,
+          "mean": 0.384519
+        },
+        "BackPaw.L": {
+          "min": 0.002633,
+          "max": 0.997044,
+          "mean": 0.68131
+        },
+        "FFB.L": {
+          "min": 0.007284,
+          "max": 0.988965,
+          "mean": 0.557038
+        },
+        "LowerFrontLeg.L": {
+          "min": 0.002094,
+          "max": 0.997794,
+          "mean": 0.453521
+        },
+        "FrontLowerLeg.L": {
+          "min": 0.003575,
+          "max": 0.999369,
+          "mean": 0.530448
+        },
+        "Paw.L": {
+          "min": 0.051693,
+          "max": 1.006567,
+          "mean": 0.719146
+        },
+        "IKFrontLeg.L": {
+          "min": 0.00095,
+          "max": 0.860689,
+          "mean": 0.321357
+        },
+        "FF.L": {
+          "min": 0.089147,
+          "max": 0.996928,
+          "mean": 0.66479
+        },
+        "FrontUpperLeg.R": {
+          "min": 0.002912,
+          "max": 0.935933,
+          "mean": 0.377603
+        },
+        "Ear2.R": {
+          "min": 0.000639,
+          "max": 0.774684,
+          "mean": 0.173788
+        },
+        "Ear3.R": {
+          "min": 0.00304,
+          "max": 0.945791,
+          "mean": 0.309774
+        },
+        "Ear4.R": {
+          "min": 0.008543,
+          "max": 1.005501,
+          "mean": 0.474315
+        },
+        "LowerBackLeg.R": {
+          "min": 0.005547,
+          "max": 0.999139,
+          "mean": 0.463758
+        },
+        "BackLowerLeg.R": {
+          "min": 0.030554,
+          "max": 0.99765,
+          "mean": 0.536203
+        },
+        "IKBackLeg.R": {
+          "min": 0.007696,
+          "max": 0.894631,
+          "mean": 0.384519
+        },
+        "BackPaw.R": {
+          "min": 0.002633,
+          "max": 0.997044,
+          "mean": 0.68131
+        },
+        "FFB.R": {
+          "min": 0.007284,
+          "max": 0.988965,
+          "mean": 0.557038
+        },
+        "LowerFrontLeg.R": {
+          "min": 0.002094,
+          "max": 0.997794,
+          "mean": 0.453521
+        },
+        "FrontLowerLeg.R": {
+          "min": 0.003575,
+          "max": 0.999369,
+          "mean": 0.530448
+        },
+        "Paw.R": {
+          "min": 0.051693,
+          "max": 1.006567,
+          "mean": 0.719146
+        },
+        "IKFrontLeg.R": {
+          "min": 0.00095,
+          "max": 0.860689,
+          "mean": 0.321357
+        },
+        "FF.R": {
+          "min": 0.089147,
+          "max": 0.996928,
+          "mean": 0.66479
+        }
+      },
+      "modifiers": [
+        {
+          "name": "Armature",
+          "type": "ARMATURE",
+          "show_viewport": true,
+          "show_render": true
+        }
+      ],
+      "parent": "AnimalArmature",
+      "dimensions_local": [
+        1.12235,
+        5.591198,
+        2.692113
+      ],
+      "world_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "materials": [
+    {
+      "name": "Black",
+      "type": "Material",
+      "users": 1,
+      "diffuse_color": [
+        0.02721,
+        0.02721,
+        0.02721,
+        1.0
+      ],
+      "nodes": [
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Material Output",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "Diffuse BSDF",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "NodeFrame",
+          "name": "Quadro",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfPrincipled",
+          "name": "BSDF - Pré-fundamentado",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material.001",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "BSDF - Difuso",
+          "image": null,
+          "image_path": null
+        }
+      ]
+    },
+    {
+      "name": "Eyes",
+      "type": "Material",
+      "users": 1,
+      "diffuse_color": [
+        0.02721,
+        0.02721,
+        0.02721,
+        1.0
+      ],
+      "nodes": [
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Material Output",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "Diffuse BSDF",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "NodeFrame",
+          "name": "Quadro",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfPrincipled",
+          "name": "BSDF - Pré-fundamentado",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material.001",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "BSDF - Difuso",
+          "image": null,
+          "image_path": null
+        }
+      ]
+    },
+    {
+      "name": "Grey",
+      "type": "Material",
+      "users": 1,
+      "diffuse_color": [
+        0.0985,
+        0.0985,
+        0.0985,
+        1.0
+      ],
+      "nodes": [
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Material Output",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "Diffuse BSDF",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "NodeFrame",
+          "name": "Quadro",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfPrincipled",
+          "name": "BSDF - Pré-fundamentado",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material.001",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "BSDF - Difuso",
+          "image": null,
+          "image_path": null
+        }
+      ]
+    },
+    {
+      "name": "Main",
+      "type": "Material",
+      "users": 1,
+      "diffuse_color": [
+        0.4672,
+        0.17048,
+        0.05593,
+        1.0
+      ],
+      "nodes": [
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Material Output",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "Diffuse BSDF",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "NodeFrame",
+          "name": "Quadro",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfPrincipled",
+          "name": "BSDF - Pré-fundamentado",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material.001",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "BSDF - Difuso",
+          "image": null,
+          "image_path": null
+        }
+      ]
+    },
+    {
+      "name": "Main_Light",
+      "type": "Material",
+      "users": 1,
+      "diffuse_color": [
+        0.36438,
+        0.37575,
+        0.33151,
+        1.0
+      ],
+      "nodes": [
+        {
+          "type": "NodeFrame",
+          "name": "Quadro",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfPrincipled",
+          "name": "BSDF - Pré-fundamentado",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeOutputMaterial",
+          "name": "Saída de material.001",
+          "image": null,
+          "image_path": null
+        },
+        {
+          "type": "ShaderNodeBsdfDiffuse",
+          "name": "BSDF - Difuso",
+          "image": null,
+          "image_path": null
+        }
+      ]
+    }
+  ],
+  "armature_count": 1,
+  "armatures": [
+    {
+      "object": "AnimalArmature",
+      "data": "Armature",
+      "bone_count": 51,
+      "transform": {
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation_euler": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "determinant": 1.0
+      },
+      "bones": [
+        {
+          "name": "Body",
+          "parent": null,
+          "use_deform": true,
+          "head": [
+            0.0,
+            -0.000906,
+            0.472439
+          ],
+          "tail": [
+            0.0,
+            -0.000906,
+            0.902871
+          ]
+        },
+        {
+          "name": "Back",
+          "parent": "Body",
+          "use_deform": true,
+          "head": [
+            -0.0,
+            0.637898,
+            1.984068
+          ],
+          "tail": [
+            0.0,
+            0.126737,
+            1.883408
+          ]
+        },
+        {
+          "name": "Torso",
+          "parent": "Back",
+          "use_deform": true,
+          "head": [
+            0.0,
+            0.126737,
+            1.883408
+          ],
+          "tail": [
+            0.0,
+            -0.262744,
+            1.862309
+          ]
+        },
+        {
+          "name": "Torso2",
+          "parent": "Torso",
+          "use_deform": true,
+          "head": [
+            0.0,
+            -0.262744,
+            1.862309
+          ],
+          "tail": [
+            -0.0,
+            -0.846402,
+            1.823701
+          ]
+        },
+        {
+          "name": "Torso3",
+          "parent": "Torso2",
+          "use_deform": true,
+          "head": [
+            -0.0,
+            -0.846402,
+            1.823701
+          ],
+          "tail": [
+            -0.0,
+            -1.138074,
+            1.866642
+          ]
+        },
+        {
+          "name": "Neck1",
+          "parent": "Torso3",
+          "use_deform": true,
+          "head": [
+            -0.0,
+            -1.138074,
+            1.866642
+          ],
+          "tail": [
+            -0.0,
+            -1.392075,
+            1.94487
+          ]
+        },
+        {
+          "name": "Neck2",
+          "parent": "Neck1",
+          "use_deform": true,
+          "head": [
+            -0.0,
+            -1.392075,
+            1.94487
+          ],
+          "tail": [
+            0.0,
+            -1.562188,
+            2.008196
+          ]
+        },
+        {
+          "name": "Neck3",
+          "parent": "Neck2",
+          "use_deform": true,
+          "head": [
+            0.0,
+            -1.562188,
+            2.008196
+          ],
+          "tail": [
+            0.0,
+            -2.013278,
+            2.119344
+          ]
+        },
+        {
+          "name": "Head",
+          "parent": "Neck3",
+          "use_deform": true,
+          "head": [
+            0.0,
+            -2.013278,
+            2.119344
+          ],
+          "tail": [
+            0.0,
+            -2.494144,
+            1.926994
+          ]
+        },
+        {
+          "name": "Ear1.L",
+          "parent": "Neck3",
+          "use_deform": true,
+          "head": [
+            0.169175,
+            -1.986981,
+            2.228054
+          ],
+          "tail": [
+            0.264806,
+            -2.042688,
+            2.338674
+          ]
+        },
+        {
+          "name": "Ear2.L",
+          "parent": "Ear1.L",
+          "use_deform": true,
+          "head": [
+            0.264806,
+            -2.042688,
+            2.338674
+          ],
+          "tail": [
+            0.321091,
+            -2.081404,
+            2.434205
+          ]
+        },
+        {
+          "name": "Ear3.L",
+          "parent": "Ear2.L",
+          "use_deform": true,
+          "head": [
+            0.321091,
+            -2.081404,
+            2.434205
+          ],
+          "tail": [
+            0.38735,
+            -2.128298,
+            2.534288
+          ]
+        },
+        {
+          "name": "Ear4.L",
+          "parent": "Ear3.L",
+          "use_deform": true,
+          "head": [
+            0.38735,
+            -2.128298,
+            2.534288
+          ],
+          "tail": [
+            0.465244,
+            -2.197755,
+            2.653967
+          ]
+        },
+        {
+          "name": "Ear1.R",
+          "parent": "Neck3",
+          "use_deform": true,
+          "head": [
+            -0.169175,
+            -1.986981,
+            2.228054
+          ],
+          "tail": [
+            -0.264806,
+            -2.042688,
+            2.338674
+          ]
+        },
+        {
+          "name": "Ear2.R",
+          "parent": "Ear1.R",
+          "use_deform": true,
+          "head": [
+            -0.264806,
+            -2.042688,
+            2.338674
+          ],
+          "tail": [
+            -0.321091,
+            -2.081404,
+            2.434205
+          ]
+        },
+        {
+          "name": "Ear3.R",
+          "parent": "Ear2.R",
+          "use_deform": true,
+          "head": [
+            -0.321091,
+            -2.081404,
+            2.434205
+          ],
+          "tail": [
+            -0.38735,
+            -2.128298,
+            2.534288
+          ]
+        },
+        {
+          "name": "Ear4.R",
+          "parent": "Ear3.R",
+          "use_deform": true,
+          "head": [
+            -0.38735,
+            -2.128298,
+            2.534288
+          ],
+          "tail": [
+            -0.465244,
+            -2.197755,
+            2.653967
+          ]
+        },
+        {
+          "name": "FrontShoulder.L",
+          "parent": "Torso2",
+          "use_deform": true,
+          "head": [
+            0.223062,
+            -0.943748,
+            1.444687
+          ],
+          "tail": [
+            0.326694,
+            -0.943748,
+            1.458193
+          ]
+        },
+        {
+          "name": "FrontUpperLeg.L",
+          "parent": "FrontShoulder.L",
+          "use_deform": true,
+          "head": [
+            0.326694,
+            -0.943748,
+            1.458193
+          ],
+          "tail": [
+            0.326694,
+            -0.88068,
+            1.111047
+          ]
+        },
+        {
+          "name": "FrontLowerLeg.L",
+          "parent": "FrontUpperLeg.L",
+          "use_deform": true,
+          "head": [
+            0.326694,
+            -0.88068,
+            1.111047
+          ],
+          "tail": [
+            0.326694,
+            -1.047858,
+            0.216491
+          ]
+        },
+        {
+          "name": "FrontShoulder.R",
+          "parent": "Torso2",
+          "use_deform": true,
+          "head": [
+            -0.223062,
+            -0.943748,
+            1.444687
+          ],
+          "tail": [
+            -0.326694,
+            -0.943748,
+            1.458193
+          ]
+        },
+        {
+          "name": "FrontUpperLeg.R",
+          "parent": "FrontShoulder.R",
+          "use_deform": true,
+          "head": [
+            -0.326694,
+            -0.943748,
+            1.458193
+          ],
+          "tail": [
+            -0.326694,
+            -0.88068,
+            1.111047
+          ]
+        },
+        {
+          "name": "FrontLowerLeg.R",
+          "parent": "FrontUpperLeg.R",
+          "use_deform": true,
+          "head": [
+            -0.326694,
+            -0.88068,
+            1.111047
+          ],
+          "tail": [
+            -0.326694,
+            -1.047858,
+            0.216491
+          ]
+        },
+        {
+          "name": "BackShoulder.L",
+          "parent": "Back",
+          "use_deform": true,
+          "head": [
+            0.214499,
+            0.6077,
+            1.748084
+          ],
+          "tail": [
+            0.341436,
+            0.6077,
+            1.761589
+          ]
+        },
+        {
+          "name": "BackLeg.L",
+          "parent": "BackShoulder.L",
+          "use_deform": true,
+          "head": [
+            0.341436,
+            0.6077,
+            1.761589
+          ],
+          "tail": [
+            0.341436,
+            0.364289,
+            1.335556
+          ]
+        },
+        {
+          "name": "BackUpperLeg.L",
+          "parent": "BackLeg.L",
+          "use_deform": true,
+          "head": [
+            0.341436,
+            0.364289,
+            1.335556
+          ],
+          "tail": [
+            0.341436,
+            1.240708,
+            0.817334
+          ]
+        },
+        {
+          "name": "BackLowerLeg.L",
+          "parent": "BackUpperLeg.L",
+          "use_deform": true,
+          "head": [
+            0.341436,
+            1.240708,
+            0.817334
+          ],
+          "tail": [
+            0.341436,
+            1.024051,
+            0.203863
+          ]
+        },
+        {
+          "name": "BackShoulder.R",
+          "parent": "Back",
+          "use_deform": true,
+          "head": [
+            -0.214499,
+            0.6077,
+            1.748084
+          ],
+          "tail": [
+            -0.341436,
+            0.6077,
+            1.761589
+          ]
+        },
+        {
+          "name": "BackLeg.R",
+          "parent": "BackShoulder.R",
+          "use_deform": true,
+          "head": [
+            -0.341436,
+            0.6077,
+            1.761589
+          ],
+          "tail": [
+            -0.341436,
+            0.364289,
+            1.335556
+          ]
+        },
+        {
+          "name": "BackUpperLeg.R",
+          "parent": "BackLeg.R",
+          "use_deform": true,
+          "head": [
+            -0.341436,
+            0.364289,
+            1.335556
+          ],
+          "tail": [
+            -0.341436,
+            1.240708,
+            0.817334
+          ]
+        },
+        {
+          "name": "BackLowerLeg.R",
+          "parent": "BackUpperLeg.R",
+          "use_deform": true,
+          "head": [
+            -0.341436,
+            1.240708,
+            0.817334
+          ],
+          "tail": [
+            -0.341436,
+            1.024051,
+            0.203863
+          ]
+        },
+        {
+          "name": "Tail1",
+          "parent": "Back",
+          "use_deform": true,
+          "head": [
+            -0.0,
+            0.884251,
+            1.946989
+          ],
+          "tail": [
+            -0.0,
+            1.045978,
+            2.059831
+          ]
+        },
+        {
+          "name": "Tail2",
+          "parent": "Tail1",
+          "use_deform": true,
+          "head": [
+            -0.0,
+            1.045978,
+            2.059831
+          ],
+          "tail": [
+            0.0,
+            1.314448,
+            2.041944
+          ]
+        },
+        {
+          "name": "Tail3",
+          "parent": "Tail2",
+          "use_deform": true,
+          "head": [
+            0.0,
+            1.314448,
+            2.041944
+          ],
+          "tail": [
+            0.0,
+            1.659196,
+            2.024384
+          ]
+        },
+        {
+          "name": "Tail4",
+          "parent": "Tail3",
+          "use_deform": true,
+          "head": [
+            0.0,
+            1.659196,
+            2.024384
+          ],
+          "tail": [
+            0.0,
+            2.098534,
+            2.003091
+          ]
+        },
+        {
+          "name": "Tail5",
+          "parent": "Tail4",
+          "use_deform": true,
+          "head": [
+            0.0,
+            2.098534,
+            2.003091
+          ],
+          "tail": [
+            0.0,
+            2.545369,
+            2.017313
+          ]
+        },
+        {
+          "name": "Tail6",
+          "parent": "Tail5",
+          "use_deform": true,
+          "head": [
+            0.0,
+            2.545369,
+            2.017313
+          ],
+          "tail": [
+            0.0,
+            2.746896,
+            2.056571
+          ]
+        },
+        {
+          "name": "Tail7",
+          "parent": "Tail6",
+          "use_deform": true,
+          "head": [
+            0.0,
+            2.746896,
+            2.056571
+          ],
+          "tail": [
+            0.0,
+            2.932719,
+            2.095829
+          ]
+        },
+        {
+          "name": "Tail8",
+          "parent": "Tail7",
+          "use_deform": true,
+          "head": [
+            0.0,
+            2.932719,
+            2.095829
+          ],
+          "tail": [
+            0.0,
+            3.113308,
+            2.171729
+          ]
+        },
+        {
+          "name": "PoleTargetBack.L",
+          "parent": "Body",
+          "use_deform": true,
+          "head": [
+            0.217028,
+            -3.658671,
+            0.819489
+          ],
+          "tail": [
+            0.217028,
+            -3.658671,
+            1.081555
+          ]
+        },
+        {
+          "name": "PoleTarget.L",
+          "parent": "Body",
+          "use_deform": true,
+          "head": [
+            0.217283,
+            -3.370614,
+            0.821443
+          ],
+          "tail": [
+            0.217283,
+            -3.370614,
+            1.07109
+          ]
+        },
+        {
+          "name": "PoleTargetBack.R",
+          "parent": "Body",
+          "use_deform": true,
+          "head": [
+            -0.217028,
+            -3.658671,
+            0.819489
+          ],
+          "tail": [
+            -0.217028,
+            -3.658671,
+            1.081555
+          ]
+        },
+        {
+          "name": "PoleTarget.R",
+          "parent": "Body",
+          "use_deform": true,
+          "head": [
+            -0.217283,
+            -3.370614,
+            0.821443
+          ],
+          "tail": [
+            -0.217283,
+            -3.370614,
+            1.07109
+          ]
+        },
+        {
+          "name": "IKBackLeg.L",
+          "parent": null,
+          "use_deform": true,
+          "head": [
+            0.341436,
+            1.024051,
+            0.203863
+          ],
+          "tail": [
+            0.341436,
+            0.881191,
+            0.068775
+          ]
+        },
+        {
+          "name": "FFB.L",
+          "parent": "IKBackLeg.L",
+          "use_deform": true,
+          "head": [
+            0.341436,
+            0.881191,
+            0.068775
+          ],
+          "tail": [
+            0.341436,
+            0.737895,
+            0.068775
+          ]
+        },
+        {
+          "name": "IKFrontLeg.L",
+          "parent": null,
+          "use_deform": true,
+          "head": [
+            0.326694,
+            -1.047858,
+            0.216491
+          ],
+          "tail": [
+            0.326694,
+            -1.167969,
+            0.071631
+          ]
+        },
+        {
+          "name": "FF.L",
+          "parent": "IKFrontLeg.L",
+          "use_deform": true,
+          "head": [
+            0.326694,
+            -1.167969,
+            0.071631
+          ],
+          "tail": [
+            0.326694,
+            -1.320054,
+            0.045699
+          ]
+        },
+        {
+          "name": "IKBackLeg.R",
+          "parent": null,
+          "use_deform": true,
+          "head": [
+            -0.341436,
+            1.024051,
+            0.203863
+          ],
+          "tail": [
+            -0.341436,
+            0.881191,
+            0.068775
+          ]
+        },
+        {
+          "name": "FFB.R",
+          "parent": "IKBackLeg.R",
+          "use_deform": true,
+          "head": [
+            -0.341436,
+            0.881191,
+            0.068775
+          ],
+          "tail": [
+            -0.341436,
+            0.737895,
+            0.068775
+          ]
+        },
+        {
+          "name": "IKFrontLeg.R",
+          "parent": null,
+          "use_deform": true,
+          "head": [
+            -0.326694,
+            -1.047858,
+            0.216491
+          ],
+          "tail": [
+            -0.326694,
+            -1.167969,
+            0.071631
+          ]
+        },
+        {
+          "name": "FF.R",
+          "parent": "IKFrontLeg.R",
+          "use_deform": true,
+          "head": [
+            -0.326694,
+            -1.167969,
+            0.071631
+          ],
+          "tail": [
+            -0.326694,
+            -1.320054,
+            0.045699
+          ]
+        }
+      ],
+      "nla_tracks": [
+        {
+          "name": "NlaTrack",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Attack",
+              "action": "Attack",
+              "frame_start": 0.0,
+              "frame_end": 40.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.001",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Death",
+              "action": "Death",
+              "frame_start": 0.0,
+              "frame_end": 32.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.002",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Eating",
+              "action": "Eating",
+              "frame_start": 0.0,
+              "frame_end": 76.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.003",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Gallop",
+              "action": "Gallop",
+              "frame_start": 0.0,
+              "frame_end": 17.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.004",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Gallop_Jump",
+              "action": "Gallop_Jump",
+              "frame_start": 0.0,
+              "frame_end": 28.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.008",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Idle_HitReact_Left",
+              "action": "Idle_HitReact_Left",
+              "frame_start": 0.0,
+              "frame_end": 20.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.009",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Idle_HitReact_Right",
+              "action": "Idle_HitReact_Right",
+              "frame_start": 0.0,
+              "frame_end": 20.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.010",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Jump_ToIdle",
+              "action": "Jump_ToIdle",
+              "frame_start": 0.0,
+              "frame_end": 40.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.011",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Walk",
+              "action": "Walk",
+              "frame_start": 0.0,
+              "frame_end": 32.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.007",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Idle_2_HeadLow",
+              "action": "Idle_2_HeadLow",
+              "frame_start": 0.0,
+              "frame_end": 120.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.006",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Idle_2",
+              "action": "Idle_2",
+              "frame_start": 0.0,
+              "frame_end": 100.0
+            }
+          ]
+        },
+        {
+          "name": "NlaTrack.005",
+          "mute": false,
+          "strips": [
+            {
+              "name": "Idle",
+              "action": "Idle",
+              "frame_start": 0.0,
+              "frame_end": 100.0
+            }
+          ]
+        }
+      ],
+      "active_action": "Idle"
+    }
+  ],
+  "actions": [
+    {
+      "name": "Attack",
+      "frame_start": 0.0,
+      "frame_end": 40.0,
+      "duration_seconds": 1.3333,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.358736,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 2,
+          "min": -0.264443,
+          "max": 0.31044,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Death",
+      "frame_start": 0.0,
+      "frame_end": 32.0,
+      "duration_seconds": 1.0667,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": 0.0,
+          "max": 0.202057,
+          "first": 0.0,
+          "last": 0.187973
+        },
+        {
+          "axis_index": 1,
+          "min": -0.190793,
+          "max": 0.162436,
+          "first": 0.0,
+          "last": 0.162436
+        },
+        {
+          "axis_index": 2,
+          "min": -0.019068,
+          "max": 0.01102,
+          "first": 0.0,
+          "last": -0.019068
+        }
+      ]
+    },
+    {
+      "name": "Eating",
+      "frame_start": 0.0,
+      "frame_end": 76.0,
+      "duration_seconds": 2.5333,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": 0.0,
+          "max": 0.072008,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.109136,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 2,
+          "min": -0.05366,
+          "max": 0.319839,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Gallop",
+      "frame_start": 0.0,
+      "frame_end": 17.0,
+      "duration_seconds": 0.5667,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 322,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 322,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontUpperLeg.L\"].location",
+                    "pose.bones[\"FrontUpperLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"FrontUpperLeg.L\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.158443,
+          "max": 0.135948,
+          "first": 0.041823,
+          "last": 0.041823
+        },
+        {
+          "axis_index": 2,
+          "min": -0.027503,
+          "max": 0.013751,
+          "first": -0.014476,
+          "last": -0.014476
+        }
+      ]
+    },
+    {
+      "name": "Gallop_Jump",
+      "frame_start": 0.0,
+      "frame_end": 28.0,
+      "duration_seconds": 0.9333,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 322,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 322,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontUpperLeg.L\"].location",
+                    "pose.bones[\"FrontUpperLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"FrontUpperLeg.L\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.357446,
+          "max": 0.935014,
+          "first": 0.041823,
+          "last": 0.041823
+        },
+        {
+          "axis_index": 2,
+          "min": -0.01504,
+          "max": 0.013751,
+          "first": -0.014476,
+          "last": -0.014476
+        }
+      ]
+    },
+    {
+      "name": "Idle",
+      "frame_start": 0.0,
+      "frame_end": 100.0,
+      "duration_seconds": 3.3333,
+      "fps": 30,
+      "fake_user": true,
+      "users": 3,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.017637,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 2,
+          "min": 0.0,
+          "max": 0.008818,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Idle_2",
+      "frame_start": 0.0,
+      "frame_end": 100.0,
+      "duration_seconds": 3.3333,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.045279,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.019578,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 2,
+          "min": 0.0,
+          "max": 0.020988,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Idle_2_HeadLow",
+      "frame_start": 0.0,
+      "frame_end": 120.0,
+      "duration_seconds": 4.0,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 2,
+          "min": 0.0,
+          "max": 0.024661,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Idle_HitReact_Left",
+      "frame_start": 0.0,
+      "frame_end": 20.0,
+      "duration_seconds": 0.6667,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.008432,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.103941,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 2,
+          "min": -0.023782,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Idle_HitReact_Right",
+      "frame_start": 0.0,
+      "frame_end": 20.0,
+      "duration_seconds": 0.6667,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 315,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 315,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.0,
+          "max": 0.008432,
+          "first": -0.0,
+          "last": -0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.103941,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 2,
+          "min": -0.023782,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    },
+    {
+      "name": "Jump_ToIdle",
+      "frame_start": 0.0,
+      "frame_end": 40.0,
+      "duration_seconds": 1.3333,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 322,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 322,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontUpperLeg.L\"].location",
+                    "pose.bones[\"FrontUpperLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"FrontUpperLeg.L\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": -0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.357446,
+          "max": 0.935014,
+          "first": 0.041823,
+          "last": -0.013739
+        },
+        {
+          "axis_index": 2,
+          "min": -0.01504,
+          "max": 0.013751,
+          "first": -0.014476,
+          "last": 0.006869
+        }
+      ]
+    },
+    {
+      "name": "Walk",
+      "frame_start": 0.0,
+      "frame_end": 32.0,
+      "duration_seconds": 1.0667,
+      "fps": 30,
+      "fake_user": true,
+      "users": 2,
+      "fcurve_count": 322,
+      "layers": [
+        {
+          "name": "Legacy Layer",
+          "strips": [
+            {
+              "type": "KEYFRAME",
+              "channelbags": [
+                {
+                  "slot": "Legacy Slot",
+                  "fcurve_count": 322,
+                  "data_paths": [
+                    "pose.bones[\"Back\"].location",
+                    "pose.bones[\"Back\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.L\"].location",
+                    "pose.bones[\"BackLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"BackLowerLeg.R\"].location",
+                    "pose.bones[\"BackLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.L\"].location",
+                    "pose.bones[\"BackShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"BackShoulder.R\"].location",
+                    "pose.bones[\"BackShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"Body\"].location",
+                    "pose.bones[\"Body\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.L\"].location",
+                    "pose.bones[\"Ear1.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear1.R\"].location",
+                    "pose.bones[\"Ear1.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.L\"].location",
+                    "pose.bones[\"Ear2.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear2.R\"].location",
+                    "pose.bones[\"Ear2.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.L\"].location",
+                    "pose.bones[\"Ear3.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear3.R\"].location",
+                    "pose.bones[\"Ear3.R\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.L\"].location",
+                    "pose.bones[\"Ear4.L\"].rotation_quaternion",
+                    "pose.bones[\"Ear4.R\"].location",
+                    "pose.bones[\"Ear4.R\"].rotation_quaternion",
+                    "pose.bones[\"FF.L\"].location",
+                    "pose.bones[\"FF.L\"].rotation_quaternion",
+                    "pose.bones[\"FF.R\"].location",
+                    "pose.bones[\"FF.R\"].rotation_quaternion",
+                    "pose.bones[\"FFB.L\"].location",
+                    "pose.bones[\"FFB.L\"].rotation_quaternion",
+                    "pose.bones[\"FFB.R\"].location",
+                    "pose.bones[\"FFB.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.L\"].location",
+                    "pose.bones[\"FrontLowerLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontLowerLeg.R\"].location",
+                    "pose.bones[\"FrontLowerLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.L\"].location",
+                    "pose.bones[\"FrontShoulder.L\"].rotation_quaternion",
+                    "pose.bones[\"FrontShoulder.R\"].location",
+                    "pose.bones[\"FrontShoulder.R\"].rotation_quaternion",
+                    "pose.bones[\"FrontUpperLeg.L\"].location",
+                    "pose.bones[\"FrontUpperLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"Head\"].location",
+                    "pose.bones[\"Head\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.L\"].location",
+                    "pose.bones[\"IKBackLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKBackLeg.R\"].location",
+                    "pose.bones[\"IKBackLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.L\"].location",
+                    "pose.bones[\"IKFrontLeg.L\"].rotation_quaternion",
+                    "pose.bones[\"IKFrontLeg.R\"].location",
+                    "pose.bones[\"IKFrontLeg.R\"].rotation_quaternion",
+                    "pose.bones[\"Neck1\"].location",
+                    "pose.bones[\"Neck1\"].rotation_quaternion",
+                    "pose.bones[\"Neck2\"].location",
+                    "pose.bones[\"Neck2\"].rotation_quaternion",
+                    "pose.bones[\"Neck3\"].location",
+                    "pose.bones[\"Neck3\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.L\"].location",
+                    "pose.bones[\"PoleTarget.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTarget.R\"].location",
+                    "pose.bones[\"PoleTarget.R\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.L\"].location",
+                    "pose.bones[\"PoleTargetBack.L\"].rotation_quaternion",
+                    "pose.bones[\"PoleTargetBack.R\"].location",
+                    "pose.bones[\"PoleTargetBack.R\"].rotation_quaternion",
+                    "pose.bones[\"Tail1\"].location",
+                    "pose.bones[\"Tail1\"].rotation_quaternion",
+                    "pose.bones[\"Tail2\"].location",
+                    "pose.bones[\"Tail2\"].rotation_quaternion",
+                    "pose.bones[\"Tail3\"].location",
+                    "pose.bones[\"Tail3\"].rotation_quaternion",
+                    "pose.bones[\"Tail4\"].location",
+                    "pose.bones[\"Tail4\"].rotation_quaternion",
+                    "pose.bones[\"Tail5\"].location",
+                    "pose.bones[\"Tail5\"].rotation_quaternion",
+                    "pose.bones[\"Tail6\"].location",
+                    "pose.bones[\"Tail6\"].rotation_quaternion",
+                    "pose.bones[\"Tail7\"].location",
+                    "pose.bones[\"Tail7\"].rotation_quaternion",
+                    "pose.bones[\"Tail8\"].location",
+                    "pose.bones[\"Tail8\"].rotation_quaternion",
+                    "pose.bones[\"Torso\"].location",
+                    "pose.bones[\"Torso\"].rotation_quaternion",
+                    "pose.bones[\"Torso2\"].location",
+                    "pose.bones[\"Torso2\"].rotation_quaternion",
+                    "pose.bones[\"Torso3\"].location",
+                    "pose.bones[\"Torso3\"].rotation_quaternion"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "slots": [
+        "Legacy Slot"
+      ],
+      "location_channels": [
+        "pose.bones[\"Back\"].location",
+        "pose.bones[\"BackLowerLeg.L\"].location",
+        "pose.bones[\"BackLowerLeg.R\"].location",
+        "pose.bones[\"BackShoulder.L\"].location",
+        "pose.bones[\"BackShoulder.R\"].location",
+        "pose.bones[\"Body\"].location",
+        "pose.bones[\"Ear1.L\"].location",
+        "pose.bones[\"Ear1.R\"].location",
+        "pose.bones[\"Ear2.L\"].location",
+        "pose.bones[\"Ear2.R\"].location",
+        "pose.bones[\"Ear3.L\"].location",
+        "pose.bones[\"Ear3.R\"].location",
+        "pose.bones[\"Ear4.L\"].location",
+        "pose.bones[\"Ear4.R\"].location",
+        "pose.bones[\"FF.L\"].location",
+        "pose.bones[\"FF.R\"].location",
+        "pose.bones[\"FFB.L\"].location",
+        "pose.bones[\"FFB.R\"].location",
+        "pose.bones[\"FrontLowerLeg.L\"].location",
+        "pose.bones[\"FrontLowerLeg.R\"].location",
+        "pose.bones[\"FrontShoulder.L\"].location",
+        "pose.bones[\"FrontShoulder.R\"].location",
+        "pose.bones[\"FrontUpperLeg.L\"].location",
+        "pose.bones[\"Head\"].location",
+        "pose.bones[\"IKBackLeg.L\"].location",
+        "pose.bones[\"IKBackLeg.R\"].location",
+        "pose.bones[\"IKFrontLeg.L\"].location",
+        "pose.bones[\"IKFrontLeg.R\"].location",
+        "pose.bones[\"Neck1\"].location",
+        "pose.bones[\"Neck2\"].location",
+        "pose.bones[\"Neck3\"].location",
+        "pose.bones[\"PoleTarget.L\"].location",
+        "pose.bones[\"PoleTarget.R\"].location",
+        "pose.bones[\"PoleTargetBack.L\"].location",
+        "pose.bones[\"PoleTargetBack.R\"].location",
+        "pose.bones[\"Tail1\"].location",
+        "pose.bones[\"Tail2\"].location",
+        "pose.bones[\"Tail3\"].location",
+        "pose.bones[\"Tail4\"].location",
+        "pose.bones[\"Tail5\"].location",
+        "pose.bones[\"Tail6\"].location",
+        "pose.bones[\"Tail7\"].location",
+        "pose.bones[\"Tail8\"].location",
+        "pose.bones[\"Torso\"].location",
+        "pose.bones[\"Torso2\"].location",
+        "pose.bones[\"Torso3\"].location"
+      ],
+      "root_motion_channels": [],
+      "body_root_bone_location_keys": [
+        {
+          "axis_index": 0,
+          "min": 0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        },
+        {
+          "axis_index": 1,
+          "min": -0.1616,
+          "max": -0.113455,
+          "first": -0.1616,
+          "last": -0.1616
+        },
+        {
+          "axis_index": 2,
+          "min": 0.0,
+          "max": 0.0,
+          "first": 0.0,
+          "last": 0.0
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "Render Result",
+      "filepath": "",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Texture.png",
+      "filepath": "//..\\ \\Blender\\DavidThorn\\Library\\Large\\Texture.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    }
+  ],
+  "world_bounds": {
+    "min": [
+      -0.527528,
+      -2.704064,
+      -0.001931
+    ],
+    "max": [
+      0.594822,
+      2.887134,
+      2.690183
+    ],
+    "size": [
+      1.122351,
+      5.591198,
+      2.692113
+    ]
+  },
+  "external_libraries": []
+}

@@ -1,0 +1,7 @@
+OpenGameArt source: https://opengameart.org/content/low-poly-cave-assets
+Author/uploader: agdg reject
+Asset acquired: cave_stone.obj
+License stated on the source page: CC0 (Creative Commons Zero 1.0 Universal).
+The page credits the asset to the uploader and marks it CC0. No separate license file accompanied the downloaded OBJ.
+The source page lists additional OBJ pieces and texture.png; those files were not acquired. The integrated cave_stone asset uses a local neutral material and does not reference a downloaded texture.
+Downloaded 2026-11-27. Source geometry is preserved unchanged in this folder; the configured GLB was generated locally with Blender 5.3.

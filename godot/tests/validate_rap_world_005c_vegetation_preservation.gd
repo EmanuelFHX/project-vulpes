@@ -34,7 +34,7 @@ func _run() -> void:
 		var actual := _transform_values(world.global_transform.affine_inverse() * item.global_transform)
 		var found := -1
 		for index in candidates.size():
-			if _close(actual, candidates[index]):
+			if _same_position_rotation(actual, candidates[index]):
 				found = index
 				break
 		if found >= 0:
@@ -68,10 +68,15 @@ func _transform_values(value: Transform3D) -> PackedFloat64Array:
 		value.origin.x, value.origin.y, value.origin.z,
 	])
 
-func _close(a: PackedFloat64Array, b: PackedFloat64Array) -> bool:
+func _same_position_rotation(a: PackedFloat64Array, b: PackedFloat64Array) -> bool:
 	if a.size() != b.size():
 		return false
-	for index in a.size():
+	for index in range(9, 12):
 		if absf(a[index] - b[index]) > 0.0001:
+			return false
+	var old_columns := [Vector3(a[0], a[3], a[6]), Vector3(a[1], a[4], a[7]), Vector3(a[2], a[5], a[8])]
+	var new_columns := [Vector3(b[0], b[3], b[6]), Vector3(b[1], b[4], b[7]), Vector3(b[2], b[5], b[8])]
+	for index in range(3):
+		if old_columns[index].normalized().distance_to(new_columns[index].normalized()) > 0.0001:
 			return false
 	return true

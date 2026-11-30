@@ -22,7 +22,7 @@ Esta pasta é a entrada estável para pessoas e agentes que trabalham no Project
 
 - Cognitivo: [RAP-003](../rap-003-perception-actions.md), [RAP-004](../rap-004-persistent-memory.md), [RAP-005](../rap-005-cognitive-cycle.md), [RAP-006](../rap-006-lab.md), [RAP-006.2](../rap-006.2-available-actions.md), [RAP-007B.2A final](../rap-007b2a-final.md), [RAP-007B.2A FIX.2](../rap-007b2a-fix2-security.md), [RAP-007B.2B](../rap-007b2b-supervised-cognitive-execution.md), [RAP-007B.2C / E-004](../rap-007b2c-e004-real-experiment.md), [RAP-008](../rap-008-biological-needs.md), [RAP-009](../rap-009-motivation-and-internal-goals.md), [RAP-010](../rap-010-experience-based-learning.md), [RAP-011](../rap-011-spatial-memory-and-navigation.md), [RAP-012](../rap-012-personality-and-behavioral-adaptation.md), [RAP-013](../rap-013-mundo-3d.md).
 - Experimentos: [E-001](../experiments/E-001.md), [E-002](../experiments/E-002.md), [E-003 Fase A](../experiments/E-003-phase-A.md), [E-003 Fase B](../experiments/E-003-phase-B.md), [E-005](../e005-motivated-behavior-experiment.md), [E-006](../e006-learning-and-spatial-memory-experiment.md). E-004 está documentado no relatório RAP-007B.2C.
-- Mundo: relatórios [RAP-WORLD-001–007A](WORLD_3D.md#relatórios-de-referência).
+- Mundo: relatórios [RAP-WORLD-001–008](WORLD_3D.md#relatórios-de-referência), incluindo [007B](../rap-world-007b-animationtree.md), [007C](../rap-world-007c-movimentacao-visual.md), [007D](../rap-world-007d-refinamento-corporal-ambiental.md), [007D.1](../rap-world-007d1-consolidacao-escala-ambiental.md), [007E](../rap-world-007e-integracao-visual-definitiva.md) e [008](../rap-world-008-sistema-observacao-cameras.md).
 
 ## Regras de leitura
 

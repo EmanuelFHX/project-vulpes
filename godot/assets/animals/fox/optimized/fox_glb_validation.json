@@ -1,0 +1,184 @@
+{
+  "filepath": "E:\\Diversos\\Projetos\\Raposa-Simulação\\godot\\assets\\animals\\fox\\optimized\\fox.glb",
+  "mesh_count": 2,
+  "mesh_vertices": 3790,
+  "mesh_triangles": 1928,
+  "max_vertex_influences": 8,
+  "armature_count": 1,
+  "armatures": [
+    {
+      "name": "AnimalArmature",
+      "bone_count": 51,
+      "scale": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "world_bounds": [
+        0.392477,
+        1.569942,
+        0.643241
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "name": "Attack",
+      "frame_range": [
+        0.0,
+        32.0
+      ],
+      "users": 2
+    },
+    {
+      "name": "Death",
+      "frame_range": [
+        0.0,
+        25.6
+      ],
+      "users": 1
+    },
+    {
+      "name": "Eating",
+      "frame_range": [
+        0.0,
+        60.8
+      ],
+      "users": 1
+    },
+    {
+      "name": "Gallop",
+      "frame_range": [
+        0.0,
+        13.6
+      ],
+      "users": 1
+    },
+    {
+      "name": "Gallop_Jump",
+      "frame_range": [
+        0.0,
+        22.4
+      ],
+      "users": 1
+    },
+    {
+      "name": "Idle",
+      "frame_range": [
+        0.0,
+        80.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Idle_2",
+      "frame_range": [
+        0.0,
+        80.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Idle_2_HeadLow",
+      "frame_range": [
+        0.0,
+        96.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Idle_HitReact_Left",
+      "frame_range": [
+        0.0,
+        16.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Idle_HitReact_Right",
+      "frame_range": [
+        0.0,
+        16.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Jump_ToIdle",
+      "frame_range": [
+        0.0,
+        32.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Walk",
+      "frame_range": [
+        0.0,
+        25.6
+      ],
+      "users": 1
+    }
+  ],
+  "objects": [
+    {
+      "name": "AnimalArmature",
+      "type": "ARMATURE",
+      "parent": null,
+      "scale": [
+        0.22,
+        0.22,
+        0.22
+      ],
+      "dimensions": [
+        0.392477,
+        1.569942,
+        0.643241
+      ],
+      "vertices": null,
+      "materials": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "Fox",
+      "type": "MESH",
+      "parent": "AnimalArmature",
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        0.232094,
+        1.229066,
+        0.577066
+      ],
+      "vertices": 3748,
+      "materials": [
+        "Main",
+        "Black",
+        "Eyes",
+        "Main_Light",
+        "Grey"
+      ],
+      "vertex_groups": 51
+    },
+    {
+      "name": "Icosphere",
+      "type": "MESH",
+      "parent": null,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "dimensions": [
+        1.902116,
+        2.0,
+        2.0
+      ],
+      "vertices": 42,
+      "materials": [],
+      "vertex_groups": 0
+    }
+  ]
+}

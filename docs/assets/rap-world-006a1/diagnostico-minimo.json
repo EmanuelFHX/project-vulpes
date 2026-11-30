@@ -1,0 +1,973 @@
+{
+	"aggregated_batch_probe": {
+		"asset_mesh_aabb_position": "(-0.009351, -0.009845, -0.00013)",
+		"asset_mesh_aabb_size": "(0.019562, 0.018154, 0.027)",
+		"batch_transform_in_scene_root": {
+			"basis_x": "(1.0, 0.0, 0.0)",
+			"basis_y": "(0.0, 1.0, 0.0)",
+			"basis_z": "(0.0, 0.0, 1.0)",
+			"determinant": 1.0,
+			"origin": "(0.0, 0.0, 0.0)",
+			"orthogonal": true,
+			"scale": "(1.0, 1.0, 1.0)"
+		},
+		"corner_aabb_position": "(-45.82455, -2.286284, -21.72898)",
+		"corner_aabb_size": "(53.34404, 7.472183, 54.03971)",
+		"first_instance_transform": {
+			"basis_x": "(101.42, 0.0, 41.4832)",
+			"basis_y": "(41.4832, -0.000013, -101.42)",
+			"basis_z": "(0.000005, 109.576, -0.000012)",
+			"determinant": 1315665.0,
+			"origin": "(-80.065, 2.46264, 44.2665)",
+			"orthogonal": true,
+			"scale": "(109.5759, 109.5759, 109.576)"
+		},
+		"instances": 155,
+		"manual_aabb_position": "(-45.7631, -2.286284, -21.25109)",
+		"manual_aabb_size": "(52.90408, 7.472188, 53.34144)",
+		"mesh_surface_count": 2,
+		"recomputed_aabb_position": "(-4265.788, -4825.001, -140.2299)",
+		"recomputed_aabb_size": "(8975.307, 9188.646, 281.4883)",
+		"scene_root_transform": {
+			"basis_x": "(1.0, 0.0, 0.0)",
+			"basis_y": "(0.0, 1.0, 0.0)",
+			"basis_z": "(0.0, 0.0, 1.0)",
+			"determinant": 1.0,
+			"origin": "(0.0, 0.0, 0.0)",
+			"orthogonal": true,
+			"scale": "(1.0, 1.0, 1.0)"
+		},
+		"selected_source_aabb_size": "(53.344, 7.47219, 54.0397)",
+		"source_aabb_position": "(-125.89, 0.176356, 22.5375)",
+		"source_cell": "(0, 3)",
+		"source_multimesh_get_aabb": "[P: (-125.89, 0.176356, 22.5375), S: (53.344, 7.47219, 54.0397)]",
+		"transform_origin_max": "(-75.0166, 3.7472, 74.1998)",
+		"transform_origin_min": "(-123.868, 1.1879, 25.07)",
+		"transform_scale_max": "(119.8295, 119.8295, 119.83)",
+		"transform_scale_min": "(80.2604, 80.2604, 80.2604)"
+	},
+	"baker_mesh": {
+		"class": "ArrayMesh",
+		"surface_count": 2,
+		"surfaces": [
+			{
+				"array_hash": 964063337,
+				"colors": 0,
+				"indices": 168,
+				"material_class": "StandardMaterial3D",
+				"normals": 108,
+				"primitive": 3,
+				"tangents": 432,
+				"uv": 0,
+				"uv2": 0,
+				"vertices": 108
+			},
+			{
+				"array_hash": 3114797113,
+				"colors": 0,
+				"indices": 5592,
+				"material_class": "StandardMaterial3D",
+				"normals": 3728,
+				"primitive": 3,
+				"tangents": 14912,
+				"uv": 0,
+				"uv2": 0,
+				"vertices": 3728
+			}
+		]
+	},
+	"baker_output_transform": {
+		"basis_x": "(78.5985, 0.0, -32.973)",
+		"basis_y": "(-32.973, -0.00001, -78.5985)",
+		"basis_z": "(-0.000004, 85.2347, -0.000009)",
+		"determinant": 619225.3125,
+		"origin": "(-104.287, 3.14042, 106.052)",
+		"orthogonal": true,
+		"scale": "(85.23463, 85.23463, 85.2347)"
+	},
+	"baker_reuses_original_mesh": false,
+	"cull_back_applied": true,
+	"cull_disabled_applied": true,
+	"cull_front_applied": true,
+	"lod_bias_100_tested": true,
+	"lod_bias_16_tested": true,
+	"lod_bias_2_tested": true,
+	"lod_bias_4_tested": true,
+	"lod_bias_8_tested": true,
+	"materials": [
+		{
+			"material_class": "StandardMaterial3D",
+			"material_resource_path": "res://assets/nature/trees/PineTree_1.fbx::StandardMaterial3D_665cd",
+			"properties": {
+				"albedo_color": "(0.3846, 0.2631, 0.2417, 1.0)",
+				"albedo_texture_force_srgb": false,
+				"albedo_texture_msdf": false,
+				"anisotropy_enabled": false,
+				"ao_enabled": false,
+				"backlight_enabled": false,
+				"billboard_mode": 0,
+				"blend_mode": 0,
+				"clearcoat_enabled": false,
+				"cull_mode": 0,
+				"depth_draw_mode": 0,
+				"detail_enabled": false,
+				"diffuse_mode": 0,
+				"disable_ambient_light": false,
+				"disable_fog": false,
+				"disable_receive_shadows": false,
+				"distance_fade_mode": 0,
+				"emission": "(0.4275, 0.2941, 0.2706, 1.0)",
+				"emission_enabled": true,
+				"emission_energy_multiplier": 0.0,
+				"emission_on_uv2": false,
+				"emission_operator": 0,
+				"fixed_size": false,
+				"grow": false,
+				"heightmap_enabled": false,
+				"metallic": 0.0,
+				"metallic_specular": 0.5,
+				"metallic_texture_channel": 0,
+				"no_depth_test": false,
+				"normal_enabled": false,
+				"proximity_fade_enabled": false,
+				"refraction_enabled": false,
+				"render_priority": 0,
+				"rim_enabled": false,
+				"roughness": 1.0,
+				"roughness_texture_channel": 0,
+				"shading_mode": 1,
+				"shadow_to_opacity": false,
+				"specular_mode": 0,
+				"subsurf_scatter_enabled": false,
+				"texture_filter": 3,
+				"texture_repeat": true,
+				"transparency": 0,
+				"use_particle_trails": false,
+				"use_point_size": false,
+				"uv1_offset": "(0.0, 0.0, 0.0)",
+				"uv1_scale": "(1.0, 1.0, 1.0)",
+				"uv1_triplanar": false,
+				"uv2_offset": "(0.0, 0.0, 0.0)",
+				"uv2_scale": "(1.0, 1.0, 1.0)",
+				"uv2_triplanar": false,
+				"vertex_color_is_srgb": false,
+				"vertex_color_use_as_albedo": true
+			},
+			"surface": 0
+		},
+		{
+			"material_class": "StandardMaterial3D",
+			"material_resource_path": "res://assets/nature/trees/PineTree_1.fbx::StandardMaterial3D_caov1",
+			"properties": {
+				"albedo_color": "(0.2933, 0.3839, 0.2424, 1.0)",
+				"albedo_texture_force_srgb": false,
+				"albedo_texture_msdf": false,
+				"anisotropy_enabled": false,
+				"ao_enabled": false,
+				"backlight_enabled": false,
+				"billboard_mode": 0,
+				"blend_mode": 0,
+				"clearcoat_enabled": false,
+				"cull_mode": 0,
+				"depth_draw_mode": 0,
+				"detail_enabled": false,
+				"diffuse_mode": 0,
+				"disable_ambient_light": false,
+				"disable_fog": false,
+				"disable_receive_shadows": false,
+				"distance_fade_mode": 0,
+				"emission": "(0.3272, 0.4267, 0.2714, 1.0)",
+				"emission_enabled": true,
+				"emission_energy_multiplier": 0.0,
+				"emission_on_uv2": false,
+				"emission_operator": 0,
+				"fixed_size": false,
+				"grow": false,
+				"heightmap_enabled": false,
+				"metallic": 0.0,
+				"metallic_specular": 0.5,
+				"metallic_texture_channel": 0,
+				"no_depth_test": false,
+				"normal_enabled": false,
+				"proximity_fade_enabled": false,
+				"refraction_enabled": false,
+				"render_priority": 0,
+				"rim_enabled": false,
+				"roughness": 1.0,
+				"roughness_texture_channel": 0,
+				"shading_mode": 1,
+				"shadow_to_opacity": false,
+				"specular_mode": 0,
+				"subsurf_scatter_enabled": false,
+				"texture_filter": 3,
+				"texture_repeat": true,
+				"transparency": 0,
+				"use_particle_trails": false,
+				"use_point_size": false,
+				"uv1_offset": "(0.0, 0.0, 0.0)",
+				"uv1_scale": "(1.0, 1.0, 1.0)",
+				"uv1_triplanar": false,
+				"uv2_offset": "(0.0, 0.0, 0.0)",
+				"uv2_scale": "(1.0, 1.0, 1.0)",
+				"uv2_triplanar": false,
+				"vertex_color_is_srgb": false,
+				"vertex_color_use_as_albedo": true
+			},
+			"surface": 1
+		}
+	],
+	"real_baker_transform": {
+		"basis_x": "(78.5985, 0.0, -32.973)",
+		"basis_y": "(-32.973, -0.00001, -78.5985)",
+		"basis_z": "(-0.000004, 85.2347, -0.000009)",
+		"determinant": 619225.125,
+		"origin": "(-104.287, 3.14042, 106.052)",
+		"orthogonal": true,
+		"scale": "(85.23463, 85.23463, 85.2347)"
+	},
+	"renderer": "gl_compatibility",
+	"samples": [
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "mesh",
+			"label": "A MeshInstance original",
+			"transform": {
+				"basis_x": "(100.0, 0.0, 0.0)",
+				"basis_y": "(0.0, -0.000012, -100.0)",
+				"basis_z": "(0.0, 100.0, -0.000012)",
+				"determinant": 999999.8125,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(100.0, 100.0, 100.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "multimesh",
+			"label": "B MultiMesh identidade",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "multimesh",
+			"label": "C MultiMesh transform real",
+			"transform": {
+				"basis_x": "(78.5985, 0.0, -32.973)",
+				"basis_y": "(-32.973, -0.00001, -78.5985)",
+				"basis_z": "(-0.000004, 85.2347, -0.000009)",
+				"determinant": 619225.125,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(85.23463, 85.23463, 85.2347)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "multimesh",
+			"label": "D saída real do baker",
+			"transform": {
+				"basis_x": "(78.5985, 0.0, -32.973)",
+				"basis_y": "(-32.973, -0.00001, -78.5985)",
+				"basis_z": "(-0.000004, 85.2347, -0.000009)",
+				"determinant": 619225.3125,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(85.23463, 85.23463, 85.2347)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "mesh",
+			"label": "E MeshInstance espelhado",
+			"transform": {
+				"basis_x": "(-100.0, 0.0, 0.0)",
+				"basis_y": "(0.0, -0.000012, -100.0)",
+				"basis_z": "(0.0, 100.0, -0.000012)",
+				"determinant": -999999.8125,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(-100.0, -100.0, -100.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "multimesh",
+			"label": "F MultiMesh espelhado",
+			"transform": {
+				"basis_x": "(-78.5985, 0.0, -32.973)",
+				"basis_y": "(32.973, -0.00001, -78.5985)",
+				"basis_z": "(0.000004, 85.2347, -0.000009)",
+				"determinant": -619225.125,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(-85.23463, -85.23463, -85.2347)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "multimesh",
+			"label": "G MultiMesh escala original",
+			"transform": {
+				"basis_x": "(100.0, 0.0, 0.0)",
+				"basis_y": "(0.0, -0.000012, -100.0)",
+				"basis_z": "(0.0, 100.0, -0.000012)",
+				"determinant": 999999.8125,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(100.0, 100.0, 100.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "batch",
+			"label": "H lote AABB original (155)",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "batch",
+			"label": "I lote AABB recalculado (155)",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "batch",
+			"label": "J lote AABB por vértices (155)",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "batch",
+			"label": "K lote AABB por cantos (155)",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "mesh_set",
+			"label": "L MeshInstance3D x155 mesmas transforms",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "batch",
+			"label": "M MultiMesh x155 mesmas transforms",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		},
+		{
+			"effective_node_properties": {
+				"cast_shadow": 1,
+				"extra_cull_margin": 0.0,
+				"gi_mode": 1,
+				"layers": 1,
+				"local_transform": {
+					"basis_x": "(100.0, 0.0, 0.0)",
+					"basis_y": "(0.0, -0.000012, -100.0)",
+					"basis_z": "(0.0, 100.0, -0.000012)",
+					"determinant": 999999.8125,
+					"origin": "(0.0, 0.0, 0.0)",
+					"orthogonal": true,
+					"scale": "(100.0, 100.0, 100.0)"
+				},
+				"lod_bias": 1.0,
+				"material_overlay": "null",
+				"material_override": "null",
+				"transparency": 0.0,
+				"visibility_range_begin": 0.0,
+				"visibility_range_end": 0.0,
+				"visibility_range_fade_mode": 0
+			},
+			"kind": "batch",
+			"label": "N MultiMesh x155 LOD bias 100",
+			"transform": {
+				"basis_x": "(1.0, 0.0, 0.0)",
+				"basis_y": "(0.0, 1.0, 0.0)",
+				"basis_z": "(0.0, 0.0, 1.0)",
+				"determinant": 1.0,
+				"origin": "(0.0, 0.0, 0.0)",
+				"orthogonal": true,
+				"scale": "(1.0, 1.0, 1.0)"
+			}
+		}
+	],
+	"single_instance_bake": {
+		"batch_count": 1,
+		"cell_size_m": 50.0,
+		"groundcover_cell_size_m": 25.0,
+		"incompatible": [],
+		"incompatible_roots": 0,
+		"instances_by_asset": {
+			"res://scenes/natures/library/trees/pinetree_1.tscn": 1
+		},
+		"instances_processed": 1,
+		"node_count": 3,
+		"ok": true,
+		"output_path": "user://rap_world_006a1_single_pine_baked.tscn",
+		"source_path": "user://rap_world_006a1_single_pine_source.tscn"
+	},
+	"source_mesh": {
+		"class": "ArrayMesh",
+		"surface_count": 2,
+		"surfaces": [
+			{
+				"array_hash": 964063337,
+				"colors": 0,
+				"indices": 168,
+				"material_class": "StandardMaterial3D",
+				"normals": 108,
+				"primitive": 3,
+				"tangents": 432,
+				"uv": 0,
+				"uv2": 0,
+				"vertices": 108
+			},
+			{
+				"array_hash": 3114797113,
+				"colors": 0,
+				"indices": 5592,
+				"material_class": "StandardMaterial3D",
+				"normals": 3728,
+				"primitive": 3,
+				"tangents": 14912,
+				"uv": 0,
+				"uv2": 0,
+				"vertices": 3728
+			}
+		]
+	},
+	"source_mesh_local_transform": {
+		"basis_x": "(100.0, 0.0, 0.0)",
+		"basis_y": "(0.0, -0.000012, -100.0)",
+		"basis_z": "(0.0, 100.0, -0.000012)",
+		"determinant": 999999.8125,
+		"origin": "(0.0, 0.0, 0.0)",
+		"orthogonal": true,
+		"scale": "(100.0, 100.0, 100.0)"
+	},
+	"world_transform_audit": {
+		"authored": {
+			"res://scenes/natures/library/bushes/bush_1.tscn": {
+				"count": 371,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 371
+			},
+			"res://scenes/natures/library/grass/grass.tscn": {
+				"count": 7841,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 7841
+			},
+			"res://scenes/natures/library/grass/grass_2.tscn": {
+				"count": 2,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 2
+			},
+			"res://scenes/natures/library/grass/grass_short.tscn": {
+				"count": 3,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 3
+			},
+			"res://scenes/natures/library/grass/plant_3.tscn": {
+				"count": 5,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 5
+			},
+			"res://scenes/natures/library/grass/plant_5.tscn": {
+				"count": 2,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 2
+			},
+			"res://scenes/natures/library/logs/woodlog.tscn": {
+				"count": 59,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 59
+			},
+			"res://scenes/natures/library/rocks/rock_1.tscn": {
+				"count": 378,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 378
+			},
+			"res://scenes/natures/library/rocks/rock_3.tscn": {
+				"count": 2,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 2
+			},
+			"res://scenes/natures/library/rocks/rock_moss_2.tscn": {
+				"count": 1,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 1
+			},
+			"res://scenes/natures/library/trees/birchtree_1.tscn": {
+				"count": 253,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 253
+			},
+			"res://scenes/natures/library/trees/pinetree_1.tscn": {
+				"count": 1092,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 1092
+			}
+		},
+		"optimized": {
+			"res://scenes/natures/library/bushes/bush_1.tscn": {
+				"count": 371,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 371
+			},
+			"res://scenes/natures/library/grass/grass.tscn": {
+				"count": 7841,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 7841
+			},
+			"res://scenes/natures/library/grass/grass_2.tscn": {
+				"count": 2,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 2
+			},
+			"res://scenes/natures/library/grass/grass_short.tscn": {
+				"count": 3,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 3
+			},
+			"res://scenes/natures/library/grass/plant_3.tscn": {
+				"count": 5,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 5
+			},
+			"res://scenes/natures/library/grass/plant_5.tscn": {
+				"count": 2,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 2
+			},
+			"res://scenes/natures/library/logs/woodlog.tscn": {
+				"count": 59,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 59
+			},
+			"res://scenes/natures/library/rocks/rock_1.tscn": {
+				"count": 378,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 378
+			},
+			"res://scenes/natures/library/rocks/rock_3.tscn": {
+				"count": 2,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 2
+			},
+			"res://scenes/natures/library/rocks/rock_moss_2.tscn": {
+				"count": 1,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 1
+			},
+			"res://scenes/natures/library/trees/birchtree_1.tscn": {
+				"count": 253,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 253
+			},
+			"res://scenes/natures/library/trees/pinetree_1.tscn": {
+				"count": 1092,
+				"near_zero": 0,
+				"negative": 0,
+				"negative_examples": [],
+				"non_orthogonal": 0,
+				"positive": 1092
+			}
+		}
+	}
+}

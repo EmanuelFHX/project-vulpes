@@ -1,0 +1,38 @@
+{
+  "camera": "Bancada: câmera fixa próxima ao ponto inicial; world: PreviewCamera acompanha o pivô, offset (1.0,0.9,1.2).",
+  "cpu": "AMD Ryzen 5 5500",
+  "date": "2026-11-30",
+  "gpu": "AMD Radeon RX 580 2048SP",
+  "renderer": "gl_compatibility",
+  "resolution": "(1280, 720)",
+  "sample_duration_s": 5,
+  "scenes": {
+    "bench": {
+      "idle": {
+        "elapsed_s": 5.008908,
+        "fps": 60.2925827346,
+        "frames": 302
+      },
+      "moving": {
+        "elapsed_s": 5.008454,
+        "fps": 60.2980480603396,
+        "frames": 302
+      },
+      "target_accepted": true
+    },
+    "world": {
+      "idle": {
+        "elapsed_s": 5.00583,
+        "fps": 60.1298885499508,
+        "frames": 301
+      },
+      "moving": {
+        "elapsed_s": 5.005332,
+        "fps": 60.1358711070514,
+        "frames": 301
+      },
+      "target_accepted": true
+    }
+  },
+  "warmup_s": 2
+}

@@ -1,0 +1,2696 @@
+{
+  "assets": [
+    {
+      "category": "trees",
+      "center_m": [
+        0.0281338691711426,
+        1.78081808052957,
+        -0.67059600353241
+      ],
+      "dimensions_m": [
+        1.70186030864716,
+        3.57379984855652,
+        2.47973012924194
+      ],
+      "mesh_names": [
+        "Cube"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.00314688682556152,
+        1.97292657569051,
+        0.388571351766586
+      ],
+      "dimensions_m": [
+        1.46894192695618,
+        4.03077411651611,
+        1.69272720813751
+      ],
+      "mesh_names": [
+        "Cube_064"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0266230702400208,
+        1.97457236051559,
+        -0.243121981620789
+      ],
+      "dimensions_m": [
+        1.57477629184723,
+        4.09320020675659,
+        1.77036666870117
+      ],
+      "mesh_names": [
+        "Cube_065"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.229587614536285,
+        1.77316942624748,
+        -0.325769543647766
+      ],
+      "dimensions_m": [
+        1.15300631523132,
+        3.55850172042847,
+        3.28725576400757
+      ],
+      "mesh_names": [
+        "Cube_070"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0659339427947998,
+        2.43256061524153,
+        -0.247910022735596
+      ],
+      "dimensions_m": [
+        1.18724739551544,
+        5.00917673110962,
+        1.93346261978149
+      ],
+      "mesh_names": [
+        "Cube_072"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0956669449806213,
+        1.75871083699167,
+        -0.67059600353241
+      ],
+      "dimensions_m": [
+        1.70186054706573,
+        3.57379984855652,
+        2.47973012924194
+      ],
+      "mesh_names": [
+        "Cube_097"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_autumn_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.00314688682556152,
+        1.97292657569051,
+        0.388571351766586
+      ],
+      "dimensions_m": [
+        1.46894192695618,
+        4.03077411651611,
+        1.69272720813751
+      ],
+      "mesh_names": [
+        "Cube_083"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_autumn_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0266230702400208,
+        1.97457236051559,
+        -0.243121981620789
+      ],
+      "dimensions_m": [
+        1.57477629184723,
+        4.09320020675659,
+        1.77036666870117
+      ],
+      "mesh_names": [
+        "Cube_082"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_autumn_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.119878709316254,
+        1.77316942624748,
+        -0.325769543647766
+      ],
+      "dimensions_m": [
+        1.15300643444061,
+        3.55850172042847,
+        3.28725576400757
+      ],
+      "mesh_names": [
+        "Cube_081"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_autumn_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0659339427947998,
+        2.43256061524153,
+        -0.247910022735596
+      ],
+      "dimensions_m": [
+        1.18724739551544,
+        5.00917673110962,
+        1.93346261978149
+      ],
+      "mesh_names": [
+        "Cube_080"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_autumn_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0602734237909317,
+        1.11789077334106,
+        -0.707818567752838
+      ],
+      "dimensions_m": [
+        0.480605393648148,
+        2.24794507026672,
+        1.62621080875397
+      ],
+      "mesh_names": [
+        "Cube_100"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0402803122997284,
+        1.27419066429138,
+        0.328935846686363
+      ],
+      "dimensions_m": [
+        0.68853098154068,
+        2.63330221176147,
+        0.881068766117096
+      ],
+      "mesh_names": [
+        "Cube_114"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.101314008235931,
+        1.51858139038086,
+        -0.203583240509033
+      ],
+      "dimensions_m": [
+        0.722631335258484,
+        3.18121814727783,
+        0.809575200080872
+      ],
+      "mesh_names": [
+        "Cube_115"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0305321663618088,
+        1.34013134799898,
+        -0.35765552520752
+      ],
+      "dimensions_m": [
+        0.499235391616821,
+        2.69242548942566,
+        2.59679126739502
+      ],
+      "mesh_names": [
+        "Cube_116"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.00313296914100647,
+        2.11192201077938,
+        -0.214133501052856
+      ],
+      "dimensions_m": [
+        0.571630656719208,
+        4.3678994178772,
+        1.05280733108521
+      ],
+      "mesh_names": [
+        "Cube_117"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0602734237909317,
+        1.11789077334106,
+        -0.707818567752838
+      ],
+      "dimensions_m": [
+        0.480605393648148,
+        2.24794507026672,
+        1.62621080875397
+      ],
+      "mesh_names": [
+        "Cube_100"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_snow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0402803122997284,
+        1.27419066429138,
+        0.328935846686363
+      ],
+      "dimensions_m": [
+        0.68853098154068,
+        2.63330221176147,
+        0.881068766117096
+      ],
+      "mesh_names": [
+        "Cube_048"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_snow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.101314008235931,
+        1.51858139038086,
+        -0.203583240509033
+      ],
+      "dimensions_m": [
+        0.722631335258484,
+        3.18121814727783,
+        0.809575200080872
+      ],
+      "mesh_names": [
+        "Cube_047"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_snow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0305321663618088,
+        1.34013134799898,
+        -0.35765552520752
+      ],
+      "dimensions_m": [
+        0.499235391616821,
+        2.69242548942566,
+        2.59679126739502
+      ],
+      "mesh_names": [
+        "Cube_041"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_snow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.00313296914100647,
+        2.11192201077938,
+        -0.214133501052856
+      ],
+      "dimensions_m": [
+        0.571630656719208,
+        4.3678994178772,
+        1.05280733108521
+      ],
+      "mesh_names": [
+        "Cube_040"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_dead_snow_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0281338691711426,
+        1.78839836083353,
+        -0.67059600353241
+      ],
+      "dimensions_m": [
+        1.70186030864716,
+        3.58896040916443,
+        2.47973012924194
+      ],
+      "mesh_names": [
+        "Cube_135"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_snow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.00314688682556152,
+        2.00484128668904,
+        0.388571351766586
+      ],
+      "dimensions_m": [
+        1.46894192695618,
+        4.09460353851318,
+        1.69272720813751
+      ],
+      "mesh_names": [
+        "Cube_121"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_snow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0266230702400208,
+        2.00440520048141,
+        -0.243121981620789
+      ],
+      "dimensions_m": [
+        1.57477629184723,
+        4.15286588668823,
+        1.77036666870117
+      ],
+      "mesh_names": [
+        "Cube_120"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_snow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.119878709316254,
+        1.79320624284446,
+        -0.325769543647766
+      ],
+      "dimensions_m": [
+        1.15300643444061,
+        3.59857535362244,
+        3.28725576400757
+      ],
+      "mesh_names": [
+        "Cube_119"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_snow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0659339427947998,
+        2.45911996811628,
+        -0.247910022735596
+      ],
+      "dimensions_m": [
+        1.18724739551544,
+        5.06229543685913,
+        1.93346261978149
+      ],
+      "mesh_names": [
+        "Cube_118"
+      ],
+      "scene": "res://scenes/natures/library/trees/birchtree_snow_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0266746878623962,
+        1.19782053679228,
+        0.212229490280151
+      ],
+      "dimensions_m": [
+        1.88911414146423,
+        2.48056221008301,
+        2.77313590049744
+      ],
+      "mesh_names": [
+        "Cube_049"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0117663145065308,
+        1.50735100358725,
+        0.33325183391571
+      ],
+      "dimensions_m": [
+        1.66318881511688,
+        3.12279057502747,
+        2.54091310501099
+      ],
+      "mesh_names": [
+        "Cube_036"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0668708086013794,
+        1.65615721791983,
+        -0.0110572576522827
+      ],
+      "dimensions_m": [
+        1.27503657341003,
+        3.45636987686157,
+        1.56162333488464
+      ],
+      "mesh_names": [
+        "Cube_031"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.312827825546265,
+        1.28236220777035,
+        -0.218001663684845
+      ],
+      "dimensions_m": [
+        1.5786464214325,
+        2.78443837165833,
+        1.80069768428802
+      ],
+      "mesh_names": [
+        "Cube_001"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.169895648956299,
+        1.2178620621562,
+        0.28711599111557
+      ],
+      "dimensions_m": [
+        1.2906858921051,
+        2.52595710754395,
+        2.2462842464447
+      ],
+      "mesh_names": [
+        "Cube_014"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0266746878623962,
+        1.19782053679228,
+        0.212229490280151
+      ],
+      "dimensions_m": [
+        1.88911414146423,
+        2.48056221008301,
+        2.77313590049744
+      ],
+      "mesh_names": [
+        "Cube_089"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_autumn_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0117663145065308,
+        1.50735100358725,
+        0.33325183391571
+      ],
+      "dimensions_m": [
+        1.66318881511688,
+        3.12279057502747,
+        2.54091310501099
+      ],
+      "mesh_names": [
+        "Cube_090"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_autumn_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0668708086013794,
+        1.65615721791983,
+        -0.0110572576522827
+      ],
+      "dimensions_m": [
+        1.27503657341003,
+        3.45636987686157,
+        1.56162333488464
+      ],
+      "mesh_names": [
+        "Cube_091"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_autumn_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.312827825546265,
+        1.28236220777035,
+        -0.218001663684845
+      ],
+      "dimensions_m": [
+        1.5786464214325,
+        2.78443837165833,
+        1.80069768428802
+      ],
+      "mesh_names": [
+        "Cube_098"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_autumn_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.169895648956299,
+        1.2178620621562,
+        0.28711599111557
+      ],
+      "dimensions_m": [
+        1.2906858921051,
+        2.52595710754395,
+        2.2462842464447
+      ],
+      "mesh_names": [
+        "Cube_139"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_autumn_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0269790887832642,
+        1.06794967129827,
+        0.0946147441864014
+      ],
+      "dimensions_m": [
+        1.04478716850281,
+        2.22082042694092,
+        2.11999726295471
+      ],
+      "mesh_names": [
+        "Cube_108"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0343393683433533,
+        1.42554700747132,
+        0.329708158969879
+      ],
+      "dimensions_m": [
+        1.32981824874878,
+        2.95918250083923,
+        1.86487221717834
+      ],
+      "mesh_names": [
+        "Cube_107"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.208722174167633,
+        1.42880465835333,
+        0.0842052102088928
+      ],
+      "dimensions_m": [
+        0.635242462158203,
+        3.00166463851929,
+        0.812454521656036
+      ],
+      "mesh_names": [
+        "Cube_106"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.179271668195724,
+        1.0748650059104,
+        -0.292048990726471
+      ],
+      "dimensions_m": [
+        0.816056430339813,
+        2.36944389343262,
+        1.0836865901947
+      ],
+      "mesh_names": [
+        "Cube_099"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.170512855052948,
+        1.10288547724485,
+        0.268366426229477
+      ],
+      "dimensions_m": [
+        0.844308018684387,
+        2.29600381851196,
+        1.20035672187805
+      ],
+      "mesh_names": [
+        "Cube_140"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0269790887832642,
+        1.06794967129827,
+        0.0946147441864014
+      ],
+      "dimensions_m": [
+        1.04478716850281,
+        2.22082042694092,
+        2.11999726295471
+      ],
+      "mesh_names": [
+        "Cube_056"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_snow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0343393683433533,
+        1.42554700747132,
+        0.329708158969879
+      ],
+      "dimensions_m": [
+        1.32981824874878,
+        2.95918250083923,
+        1.86487221717834
+      ],
+      "mesh_names": [
+        "Cube_057"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_snow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.208722174167633,
+        1.42880465835333,
+        0.0842052102088928
+      ],
+      "dimensions_m": [
+        0.635242462158203,
+        3.00166463851929,
+        0.812454521656036
+      ],
+      "mesh_names": [
+        "Cube_058"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_snow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.179271668195724,
+        1.0748650059104,
+        -0.292048990726471
+      ],
+      "dimensions_m": [
+        0.816056430339813,
+        2.36944389343262,
+        1.0836865901947
+      ],
+      "mesh_names": [
+        "Cube_059"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_snow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.170512855052948,
+        1.10288547724485,
+        0.268366426229477
+      ],
+      "dimensions_m": [
+        0.844308018684387,
+        2.29600381851196,
+        1.20035672187805
+      ],
+      "mesh_names": [
+        "Cube_001"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_dead_snow_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0266785025596619,
+        1.21203707903624,
+        0.212225675582886
+      ],
+      "dimensions_m": [
+        1.88911414146423,
+        2.50899529457092,
+        2.77313590049744
+      ],
+      "mesh_names": [
+        "Cube_127"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_snow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0117644667625427,
+        1.52836342900991,
+        0.333255529403687
+      ],
+      "dimensions_m": [
+        1.66318905353546,
+        3.1648154258728,
+        2.54091310501099
+      ],
+      "mesh_names": [
+        "Cube_128"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_snow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0668697953224182,
+        1.66515298932791,
+        -0.0110589861869812
+      ],
+      "dimensions_m": [
+        1.2750346660614,
+        3.47436141967773,
+        1.56161952018738
+      ],
+      "mesh_names": [
+        "Cube_129"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_snow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.312827825546265,
+        1.29000817239285,
+        -0.218001663684845
+      ],
+      "dimensions_m": [
+        1.5786464214325,
+        2.79973030090332,
+        1.80069768428802
+      ],
+      "mesh_names": [
+        "Cube_136"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_snow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.169895648956299,
+        1.23855596035719,
+        0.28711599111557
+      ],
+      "dimensions_m": [
+        1.2906858921051,
+        2.56734490394592,
+        2.2462842464447
+      ],
+      "mesh_names": [
+        "Cube_138"
+      ],
+      "scene": "res://scenes/natures/library/trees/commontree_snow_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.170881986618042,
+        2.21193800866604,
+        0.229608178138733
+      ],
+      "dimensions_m": [
+        2.87691068649292,
+        4.47139692306519,
+        2.60899090766907
+      ],
+      "mesh_names": [
+        "Cylinder_041"
+      ],
+      "scene": "res://scenes/natures/library/trees/palmtree_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0859990119934082,
+        1.41911391913891,
+        1.47660567611456
+      ],
+      "dimensions_m": [
+        2.32090854644775,
+        2.90904998779297,
+        3.17813014984131
+      ],
+      "mesh_names": [
+        "Cylinder_039"
+      ],
+      "scene": "res://scenes/natures/library/trees/palmtree_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.170881986618042,
+        1.94050440751016,
+        0.10350489616394
+      ],
+      "dimensions_m": [
+        2.87691068649292,
+        3.92852973937988,
+        2.51404786109924
+      ],
+      "mesh_names": [
+        "Cylinder_037"
+      ],
+      "scene": "res://scenes/natures/library/trees/palmtree_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.101248621940613,
+        1.73442985850852,
+        0.102806925773621
+      ],
+      "dimensions_m": [
+        2.33995842933655,
+        3.47218871116638,
+        2.59013080596924
+      ],
+      "mesh_names": [
+        "Cylinder_036"
+      ],
+      "scene": "res://scenes/natures/library/trees/palmtree_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.042950451374054,
+        1.33701665513217,
+        0.076856255531311
+      ],
+      "dimensions_m": [
+        1.95616126060486,
+        2.70002675056458,
+        1.81536269187927
+      ],
+      "mesh_names": [
+        "Cylinder_018"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0805315971374512,
+        1.7659265268594,
+        -0.0376930236816406
+      ],
+      "dimensions_m": [
+        1.79716801643372,
+        3.56468653678894,
+        1.95750427246094
+      ],
+      "mesh_names": [
+        "Cylinder_024"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0143295526504517,
+        1.65304107032716,
+        0.0342513918876648
+      ],
+      "dimensions_m": [
+        2.16385912895203,
+        3.30440926551819,
+        1.95397007465363
+      ],
+      "mesh_names": [
+        "Cylinder_025"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.09886234998703,
+        1.67209870071383,
+        -0.255827486515045
+      ],
+      "dimensions_m": [
+        1.25406777858734,
+        3.34252452850342,
+        1.39305019378662
+      ],
+      "mesh_names": [
+        "Cylinder_027"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0492687225341797,
+        1.33959180302918,
+        -0.0346201658248901
+      ],
+      "dimensions_m": [
+        1.47264456748962,
+        2.69487643241882,
+        1.34144520759583
+      ],
+      "mesh_names": [
+        "Cylinder_028"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.160689175128937,
+        1.33701665513217,
+        0.076856255531311
+      ],
+      "dimensions_m": [
+        1.95616126060486,
+        2.70002675056458,
+        1.81536269187927
+      ],
+      "mesh_names": [
+        "Cylinder_065"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_autumn_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0805315971374512,
+        1.76592652872205,
+        -0.0141487121582031
+      ],
+      "dimensions_m": [
+        1.79716801643372,
+        3.56468653678894,
+        1.95750427246094
+      ],
+      "mesh_names": [
+        "Cylinder_064"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_autumn_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0143295526504517,
+        1.65304107125849,
+        0.0417229533195496
+      ],
+      "dimensions_m": [
+        2.16385912895203,
+        3.30440926551819,
+        1.95397019386292
+      ],
+      "mesh_names": [
+        "Cylinder_063"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_autumn_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.09886234998703,
+        1.67209870304214,
+        -0.235980629920959
+      ],
+      "dimensions_m": [
+        1.25406777858734,
+        3.34252452850342,
+        1.39304995536804
+      ],
+      "mesh_names": [
+        "Cylinder_062"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_autumn_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0492687225341797,
+        1.33959168381989,
+        -0.0319375991821289
+      ],
+      "dimensions_m": [
+        1.47264456748962,
+        2.69487619400024,
+        1.33527374267578
+      ],
+      "mesh_names": [
+        "Cylinder_061"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_autumn_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.042950451374054,
+        1.33701665513217,
+        0.076856255531311
+      ],
+      "dimensions_m": [
+        1.95616126060486,
+        2.70002675056458,
+        1.81536269187927
+      ],
+      "mesh_names": [
+        "Cylinder_080"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_snow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0805315971374512,
+        1.7659265268594,
+        -0.0376930236816406
+      ],
+      "dimensions_m": [
+        1.79716801643372,
+        3.56468653678894,
+        1.95750427246094
+      ],
+      "mesh_names": [
+        "Cylinder_079"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_snow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0143295526504517,
+        1.65304107032716,
+        0.0342513918876648
+      ],
+      "dimensions_m": [
+        2.16385912895203,
+        3.30440926551819,
+        1.95397007465363
+      ],
+      "mesh_names": [
+        "Cylinder_078"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_snow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.09886234998703,
+        1.67209870071383,
+        -0.255827486515045
+      ],
+      "dimensions_m": [
+        1.25406777858734,
+        3.34252452850342,
+        1.39305019378662
+      ],
+      "mesh_names": [
+        "Cylinder_077"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_snow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0492687225341797,
+        1.33959168381989,
+        -0.0357673168182373
+      ],
+      "dimensions_m": [
+        1.47264456748962,
+        2.69487619400024,
+        1.33915090560913
+      ],
+      "mesh_names": [
+        "Cylinder_076"
+      ],
+      "scene": "res://scenes/natures/library/trees/pinetree_snow_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.223032236099243,
+        1.40982955414802,
+        -0.59277081489563
+      ],
+      "dimensions_m": [
+        1.44969344139099,
+        2.84614419937134,
+        2.55374717712402
+      ],
+      "mesh_names": [
+        "Cube_010"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.106610834598541,
+        1.60741669684649,
+        -1.24738073348999
+      ],
+      "dimensions_m": [
+        1.95498502254486,
+        3.32475233078003,
+        3.10890579223633
+      ],
+      "mesh_names": [
+        "Cube_011"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0319398045539856,
+        1.16129874810576,
+        -0.824215829372406
+      ],
+      "dimensions_m": [
+        1.31625497341156,
+        2.34842419624329,
+        1.98134100437164
+      ],
+      "mesh_names": [
+        "Cube_012"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.151196837425232,
+        1.6659543402493,
+        -0.526516318321228
+      ],
+      "dimensions_m": [
+        2.18638920783997,
+        3.38610672950745,
+        3.04473662376404
+      ],
+      "mesh_names": [
+        "Cube_043"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0757547318935394,
+        1.1996750747785,
+        0.254905700683594
+      ],
+      "dimensions_m": [
+        1.00993871688843,
+        2.41522002220154,
+        2.49023151397705
+      ],
+      "mesh_names": [
+        "Cube_046"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.223032236099243,
+        1.40982955414802,
+        -0.59277081489563
+      ],
+      "dimensions_m": [
+        1.44969344139099,
+        2.84614419937134,
+        2.55374717712402
+      ],
+      "mesh_names": [
+        "Cube_088"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_autumn_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.106610834598541,
+        1.60741669684649,
+        -1.24738073348999
+      ],
+      "dimensions_m": [
+        1.95498502254486,
+        3.32475233078003,
+        3.10890579223633
+      ],
+      "mesh_names": [
+        "Cube_087"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_autumn_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0319398045539856,
+        1.11925262957811,
+        -0.824215829372406
+      ],
+      "dimensions_m": [
+        1.31625497341156,
+        2.34842395782471,
+        1.98134100437164
+      ],
+      "mesh_names": [
+        "Cube_086"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_autumn_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.151196837425232,
+        1.62071049213409,
+        -0.527830719947815
+      ],
+      "dimensions_m": [
+        2.18638920783997,
+        3.38610672950745,
+        3.04473662376404
+      ],
+      "mesh_names": [
+        "Cube_085"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_autumn_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0757547318935394,
+        1.19967508222908,
+        0.317754685878754
+      ],
+      "dimensions_m": [
+        1.00993871688843,
+        2.41522002220154,
+        2.49023127555847
+      ],
+      "mesh_names": [
+        "Cube_084"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_autumn_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0157179087400436,
+        1.33297058288008,
+        -0.744185268878937
+      ],
+      "dimensions_m": [
+        0.499235570430756,
+        2.6924262046814,
+        1.81492054462433
+      ],
+      "mesh_names": [
+        "Cube_109"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0542959570884705,
+        1.36319472268224,
+        -1.03157365322113
+      ],
+      "dimensions_m": [
+        1.17389857769012,
+        2.8363082408905,
+        2.39605689048767
+      ],
+      "mesh_names": [
+        "Cube_110"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.00382354855537415,
+        0.897931452840567,
+        -0.622448444366455
+      ],
+      "dimensions_m": [
+        0.310905486345291,
+        1.90578150749207,
+        1.57780623435974
+      ],
+      "mesh_names": [
+        "Cube_111"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0222241282463074,
+        1.28912809491158,
+        -0.540159821510315
+      ],
+      "dimensions_m": [
+        1.01473164558411,
+        2.72294187545776,
+        2.58611869812012
+      ],
+      "mesh_names": [
+        "Cube_112"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0665566772222519,
+        1.00972524099052,
+        0.288453996181488
+      ],
+      "dimensions_m": [
+        0.566952049732208,
+        2.03532028198242,
+        1.95432364940643
+      ],
+      "mesh_names": [
+        "Cube_113"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0157179087400436,
+        1.33297058288008,
+        -0.744185268878937
+      ],
+      "dimensions_m": [
+        0.499235570430756,
+        2.6924262046814,
+        1.81492054462433
+      ],
+      "mesh_names": [
+        "Cube_055"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_snow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0542959570884705,
+        1.36319472268224,
+        -1.03157365322113
+      ],
+      "dimensions_m": [
+        1.17389857769012,
+        2.8363082408905,
+        2.39605689048767
+      ],
+      "mesh_names": [
+        "Cube_054"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_snow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.00382354855537415,
+        0.897931452840567,
+        -0.622448444366455
+      ],
+      "dimensions_m": [
+        0.310905486345291,
+        1.90578150749207,
+        1.57780623435974
+      ],
+      "mesh_names": [
+        "Cube_053"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_snow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        -0.0222241282463074,
+        1.28912809491158,
+        -0.540159821510315
+      ],
+      "dimensions_m": [
+        1.01473164558411,
+        2.72294187545776,
+        2.58611869812012
+      ],
+      "mesh_names": [
+        "Cube_052"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_snow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0665566772222519,
+        1.00972524099052,
+        0.288453996181488
+      ],
+      "dimensions_m": [
+        0.566952049732208,
+        2.03532028198242,
+        1.95432364940643
+      ],
+      "mesh_names": [
+        "Cube_050"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_dead_snow_5.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.223032236099243,
+        1.45358508545905,
+        -0.586580038070679
+      ],
+      "dimensions_m": [
+        1.44969344139099,
+        2.93365526199341,
+        2.56612873077393
+      ],
+      "mesh_names": [
+        "Cube_145"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_snow_1.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.106610834598541,
+        1.67745036631823,
+        -1.23604643344879
+      ],
+      "dimensions_m": [
+        1.95498502254486,
+        3.46481966972351,
+        3.16306233406067
+      ],
+      "mesh_names": [
+        "Cube_144"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_snow_2.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0319398045539856,
+        1.14952773600817,
+        -0.824215829372406
+      ],
+      "dimensions_m": [
+        1.31625497341156,
+        2.40897417068481,
+        1.98134100437164
+      ],
+      "mesh_names": [
+        "Cube_143"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_snow_3.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.151196837425232,
+        1.70451318100095,
+        -0.526516318321228
+      ],
+      "dimensions_m": [
+        2.18638920783997,
+        3.46322441101074,
+        3.04473662376404
+      ],
+      "mesh_names": [
+        "Cube_142"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_snow_4.tscn"
+    },
+    {
+      "category": "trees",
+      "center_m": [
+        0.0757547318935394,
+        1.22368644829839,
+        0.254905700683594
+      ],
+      "dimensions_m": [
+        1.00993871688843,
+        2.46324276924133,
+        2.49023151397705
+      ],
+      "mesh_names": [
+        "Cube_141"
+      ],
+      "scene": "res://scenes/natures/library/trees/willow_snow_5.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        -0.0272408723831177,
+        0.605873618274927,
+        0.00163745880126953
+      ],
+      "dimensions_m": [
+        1.39238500595093,
+        1.27599656581879,
+        1.71888840198517
+      ],
+      "mesh_names": [
+        "Cube_044"
+      ],
+      "scene": "res://scenes/natures/library/bushes/bushberries_1.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.0,
+        0.506816137582064,
+        -0.0000000596046447753906
+      ],
+      "dimensions_m": [
+        1.33873319625854,
+        1.12979602813721,
+        1.33448088169098
+      ],
+      "mesh_names": [
+        "Cube_039"
+      ],
+      "scene": "res://scenes/natures/library/bushes/bushberries_2.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.0,
+        0.584609109908342,
+        -0.000000119209289550781
+      ],
+      "dimensions_m": [
+        1.32842862606049,
+        1.24174773693085,
+        1.69002640247345
+      ],
+      "mesh_names": [
+        "Cube_045"
+      ],
+      "scene": "res://scenes/natures/library/bushes/bush_1.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.0,
+        0.473600789904594,
+        -0.0000000596046447753906
+      ],
+      "dimensions_m": [
+        1.34600794315338,
+        1.11056363582611,
+        1.3278933763504
+      ],
+      "mesh_names": [
+        "Cube_042"
+      ],
+      "scene": "res://scenes/natures/library/bushes/bush_2.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        -0.0103091597557068,
+        0.580118551850319,
+        -0.0103497505187988
+      ],
+      "dimensions_m": [
+        1.39167642593384,
+        1.2840883731842,
+        1.77590477466583
+      ],
+      "mesh_names": [
+        "Cube_131"
+      ],
+      "scene": "res://scenes/natures/library/bushes/bush_snow_1.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        -0.00793617963790894,
+        0.5099788159132,
+        0.000536262989044189
+      ],
+      "dimensions_m": [
+        1.3618803024292,
+        1.15810203552246,
+        1.35802185535431
+      ],
+      "mesh_names": [
+        "Cube_133"
+      ],
+      "scene": "res://scenes/natures/library/bushes/bush_snow_2.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.00765365362167358,
+        0.493087887763977,
+        -0.000094681978225708
+      ],
+      "dimensions_m": [
+        0.549684941768646,
+        1.00762987136841,
+        0.562913835048676
+      ],
+      "mesh_names": [
+        "Cube_005"
+      ],
+      "scene": "res://scenes/natures/library/bushes/cactus_1.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.136649399995804,
+        0.83807878382504,
+        -0.0281462669372559
+      ],
+      "dimensions_m": [
+        0.700168371200562,
+        1.69761157035828,
+        1.05066847801209
+      ],
+      "mesh_names": [
+        "Cube_029"
+      ],
+      "scene": "res://scenes/natures/library/bushes/cactus_2.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.0000000149011611938477,
+        0.69458794221282,
+        0.0207520723342896
+      ],
+      "dimensions_m": [
+        0.341841399669647,
+        1.41062986850739,
+        1.00221991539001
+      ],
+      "mesh_names": [
+        "Cube_009"
+      ],
+      "scene": "res://scenes/natures/library/bushes/cactus_3.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.0108456797897816,
+        0.663349870592356,
+        0.0960384905338287
+      ],
+      "dimensions_m": [
+        0.109971359372139,
+        1.37093806266785,
+        0.919017791748047
+      ],
+      "mesh_names": [
+        "Cube_006"
+      ],
+      "scene": "res://scenes/natures/library/bushes/cactus_4.tscn"
+    },
+    {
+      "category": "bushes",
+      "center_m": [
+        0.0112947337329388,
+        0.42530722450465,
+        -0.210013180971146
+      ],
+      "dimensions_m": [
+        0.111573159694672,
+        0.881222307682037,
+        0.680379092693329
+      ],
+      "mesh_names": [
+        "Cube_034"
+      ],
+      "scene": "res://scenes/natures/library/bushes/cactus_5.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        0.00829192996025085,
+        0.996995822060853,
+        -0.000787556171417236
+      ],
+      "dimensions_m": [
+        0.823680698871613,
+        1.98396754264832,
+        1.09479856491089
+      ],
+      "mesh_names": [
+        "Cube_033"
+      ],
+      "scene": "res://scenes/natures/library/grass/corn_1.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        0.00829192996025085,
+        0.996995822060853,
+        -0.000787556171417236
+      ],
+      "dimensions_m": [
+        0.823680698871613,
+        1.98396754264832,
+        1.09479856491089
+      ],
+      "mesh_names": [
+        "Cube_051"
+      ],
+      "scene": "res://scenes/natures/library/grass/corn_2.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        -0.0100327283143997,
+        0.490529142320156,
+        -0.00058390200138092
+      ],
+      "dimensions_m": [
+        0.373837739229202,
+        1.01278293132782,
+        0.327216863632202
+      ],
+      "mesh_names": [
+        "Plane_005"
+      ],
+      "scene": "res://scenes/natures/library/grass/grass.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        -0.0328977108001709,
+        0.584768684580922,
+        -0.036065861582756
+      ],
+      "dimensions_m": [
+        0.316210240125656,
+        1.2012619972229,
+        0.441736668348312
+      ],
+      "mesh_names": [
+        "Plane_002"
+      ],
+      "scene": "res://scenes/natures/library/grass/grass_2.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        -0.0328977108001709,
+        0.196945934556425,
+        -0.0360658168792725
+      ],
+      "dimensions_m": [
+        0.316210240125656,
+        0.404576539993286,
+        0.441736578941345
+      ],
+      "mesh_names": [
+        "Plane_002"
+      ],
+      "scene": "res://scenes/natures/library/grass/grass_short.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        0.0,
+        0.0835408940911293,
+        0.0
+      ],
+      "dimensions_m": [
+        1.19719541072845,
+        0.220864623785019,
+        1.1891223192215
+      ],
+      "mesh_names": [
+        "Cylinder_016"
+      ],
+      "scene": "res://scenes/natures/library/grass/lilypad.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        0.00670462846755981,
+        0.22560322098434,
+        0.0985571444034576
+      ],
+      "dimensions_m": [
+        1.20132696628571,
+        0.50731086730957,
+        0.945561110973358
+      ],
+      "mesh_names": [
+        "Plane_004"
+      ],
+      "scene": "res://scenes/natures/library/grass/plant_1.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        -0.0332629382610321,
+        0.8870224430284,
+        -0.00218784809112549
+      ],
+      "dimensions_m": [
+        0.685919642448425,
+        1.77445650100708,
+        0.685900449752808
+      ],
+      "mesh_names": [
+        "Cylinder_020"
+      ],
+      "scene": "res://scenes/natures/library/grass/plant_2.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        -0.0461763143539429,
+        0.452629022300243,
+        0.0579068660736084
+      ],
+      "dimensions_m": [
+        1.08967614173889,
+        0.943717539310455,
+        0.972396731376648
+      ],
+      "mesh_names": [
+        "Plane"
+      ],
+      "scene": "res://scenes/natures/library/grass/plant_3.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        -0.0957144498825073,
+        0.399350811261684,
+        -0.0802359580993652
+      ],
+      "dimensions_m": [
+        1.91487216949463,
+        0.810888409614563,
+        2.11753416061401
+      ],
+      "mesh_names": [
+        "Plane_006"
+      ],
+      "scene": "res://scenes/natures/library/grass/plant_4.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        0.0,
+        0.669958524405956,
+        -0.000000119209289550781
+      ],
+      "dimensions_m": [
+        1.74334013462067,
+        1.38534259796143,
+        1.71819090843201
+      ],
+      "mesh_names": [
+        "Plane_001"
+      ],
+      "scene": "res://scenes/natures/library/grass/plant_5.tscn"
+    },
+    {
+      "category": "grass",
+      "center_m": [
+        0.0358827263116837,
+        0.550866398320068,
+        -0.0204626470804214
+      ],
+      "dimensions_m": [
+        0.357798248529434,
+        1.10222101211548,
+        0.35648500919342
+      ],
+      "mesh_names": [
+        "Cube_032"
+      ],
+      "scene": "res://scenes/natures/library/grass/wheat.tscn"
+    },
+    {
+      "category": "flowers",
+      "center_m": [
+        0.104050695896149,
+        0.958765184506774,
+        -0.0098801851272583
+      ],
+      "dimensions_m": [
+        0.765365839004517,
+        1.93898439407349,
+        1.28327488899231
+      ],
+      "mesh_names": [
+        "Cube_015"
+      ],
+      "scene": "res://scenes/natures/library/flowers/cactusflowers_2.tscn"
+    },
+    {
+      "category": "flowers",
+      "center_m": [
+        -0.00349663197994232,
+        0.823828210122883,
+        0.0299815535545349
+      ],
+      "dimensions_m": [
+        0.477384865283966,
+        1.66911041736603,
+        1.11740207672119
+      ],
+      "mesh_names": [
+        "Cube_002"
+      ],
+      "scene": "res://scenes/natures/library/flowers/cactusflowers_3.tscn"
+    },
+    {
+      "category": "flowers",
+      "center_m": [
+        0.0108456797897816,
+        0.674531383439898,
+        0.0775000154972076
+      ],
+      "dimensions_m": [
+        0.109971359372139,
+        1.38448715209961,
+        0.971950948238373
+      ],
+      "mesh_names": [
+        "Cube_008"
+      ],
+      "scene": "res://scenes/natures/library/flowers/cactusflowers_4.tscn"
+    },
+    {
+      "category": "flowers",
+      "center_m": [
+        0.00446183234453201,
+        0.460825343616307,
+        -0.230042666196823
+      ],
+      "dimensions_m": [
+        0.11166226118803,
+        0.93823105096817,
+        0.733979761600494
+      ],
+      "mesh_names": [
+        "Cube_038"
+      ],
+      "scene": "res://scenes/natures/library/flowers/cactusflowers_5.tscn"
+    },
+    {
+      "category": "flowers",
+      "center_m": [
+        0.0,
+        -0.00771717727184296,
+        0.0
+      ],
+      "dimensions_m": [
+        0.881852090358734,
+        0.361327826976776,
+        0.868298172950745
+      ],
+      "mesh_names": [
+        "Plane_012"
+      ],
+      "scene": "res://scenes/natures/library/flowers/cactusflower_1.tscn"
+    },
+    {
+      "category": "flowers",
+      "center_m": [
+        -0.115104913711548,
+        0.405108135193586,
+        -0.192701250314713
+      ],
+      "dimensions_m": [
+        0.489488244056702,
+        0.828947305679321,
+        0.61367928981781
+      ],
+      "mesh_names": [
+        "Plane_029"
+      ],
+      "scene": "res://scenes/natures/library/flowers/flowers.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.00029359757900238,
+        0.387773551046848,
+        -0.0182600617408752
+      ],
+      "dimensions_m": [
+        0.485322892665863,
+        0.877749919891357,
+        0.466748178005219
+      ],
+      "mesh_names": [
+        "Cube_018"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_1.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.00308603048324585,
+        0.231848567724228,
+        -0.00607851147651672
+      ],
+      "dimensions_m": [
+        0.561372458934784,
+        0.645615816116333,
+        0.565029203891754
+      ],
+      "mesh_names": [
+        "Cube_016"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_2.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0915793776512146,
+        0.216661535203457,
+        0.112698644399643
+      ],
+      "dimensions_m": [
+        0.738359153270721,
+        0.675989866256714,
+        0.802583575248718
+      ],
+      "mesh_names": [
+        "Cube_017"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_3.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0677019953727722,
+        0.118692606687546,
+        0.0
+      ],
+      "dimensions_m": [
+        0.743569612503052,
+        0.783637225627899,
+        1.25051558017731
+      ],
+      "mesh_names": [
+        "Cube_022"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_4.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.00893974304199219,
+        0.263148508965969,
+        -0.0264946222305298
+      ],
+      "dimensions_m": [
+        0.663190305233002,
+        0.652782917022705,
+        0.914782643318176
+      ],
+      "mesh_names": [
+        "Cube_024"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_5.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0724483132362366,
+        0.359777240082622,
+        -0.0953149795532227
+      ],
+      "dimensions_m": [
+        0.912030458450317,
+        0.707818269729614,
+        1.14195108413696
+      ],
+      "mesh_names": [
+        "Cube_026"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_6.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.115416884422302,
+        0.121997028589249,
+        0.0961827635765076
+      ],
+      "dimensions_m": [
+        0.875545859336853,
+        0.8493812084198,
+        1.0982700586319
+      ],
+      "mesh_names": [
+        "Cube_030"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_7.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.0578299015760422,
+        0.303182154893875,
+        0.00851978361606598
+      ],
+      "dimensions_m": [
+        0.485322892665863,
+        0.950033366680145,
+        0.466748237609863
+      ],
+      "mesh_names": [
+        "Cube_019"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_moss_1.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.0418341159820557,
+        0.208779469132423,
+        -0.0303404927253723
+      ],
+      "dimensions_m": [
+        0.612545967102051,
+        0.691753923892975,
+        0.650426268577576
+      ],
+      "mesh_names": [
+        "Cube_021"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_moss_2.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0915793776512146,
+        0.276305771898478,
+        0.112698644399643
+      ],
+      "dimensions_m": [
+        0.738359153270721,
+        0.556701302528381,
+        0.802583575248718
+      ],
+      "mesh_names": [
+        "Cube_020"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_moss_3.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0677019953727722,
+        0.118692606687546,
+        0.0
+      ],
+      "dimensions_m": [
+        0.743569612503052,
+        0.783637225627899,
+        1.25051558017731
+      ],
+      "mesh_names": [
+        "Cube_023"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_moss_4.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.00893974304199219,
+        0.301170267164707,
+        -0.0264946222305298
+      ],
+      "dimensions_m": [
+        0.663190364837646,
+        0.576739370822906,
+        0.914782643318176
+      ],
+      "mesh_names": [
+        "Cube_025"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_moss_5.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0724483132362366,
+        0.359777240082622,
+        -0.0953149795532227
+      ],
+      "dimensions_m": [
+        0.912030458450317,
+        0.707818269729614,
+        1.14195108413696
+      ],
+      "mesh_names": [
+        "Cube_027"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_moss_6.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.115416884422302,
+        0.159737378358841,
+        0.0961826741695404
+      ],
+      "dimensions_m": [
+        0.875545859336853,
+        0.77390056848526,
+        1.0982700586319
+      ],
+      "mesh_names": [
+        "Cube_028"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_moss_7.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.0578299015760422,
+        0.320102602243423,
+        0.00851978361606598
+      ],
+      "dimensions_m": [
+        0.485322892665863,
+        0.983874261379242,
+        0.466748237609863
+      ],
+      "mesh_names": [
+        "Cube_019"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_snow_1.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.0418341159820557,
+        0.223138973116875,
+        -0.0303404927253723
+      ],
+      "dimensions_m": [
+        0.612545967102051,
+        0.720472931861877,
+        0.650426268577576
+      ],
+      "mesh_names": [
+        "Cube_000"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_snow_2.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0915793776512146,
+        0.287452943157405,
+        0.112698644399643
+      ],
+      "dimensions_m": [
+        0.738359153270721,
+        0.578995645046234,
+        0.802583575248718
+      ],
+      "mesh_names": [
+        "Cube_079"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_snow_3.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0677019953727722,
+        0.126645237207413,
+        0.0
+      ],
+      "dimensions_m": [
+        0.743569612503052,
+        0.799542486667633,
+        1.25051558017731
+      ],
+      "mesh_names": [
+        "Cube_077"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_snow_4.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        0.00893974304199219,
+        0.315572507679462,
+        -0.0264946222305298
+      ],
+      "dimensions_m": [
+        0.663190364837646,
+        0.605543851852417,
+        0.914782643318176
+      ],
+      "mesh_names": [
+        "Cube_076"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_snow_5.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.0724483132362366,
+        0.374490378424525,
+        -0.0953149795532227
+      ],
+      "dimensions_m": [
+        0.912030458450317,
+        0.737244546413422,
+        1.14195108413696
+      ],
+      "mesh_names": [
+        "Cube_075"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_snow_6.tscn"
+    },
+    {
+      "category": "rocks",
+      "center_m": [
+        -0.115416884422302,
+        0.167436748743057,
+        0.0961826741695404
+      ],
+      "dimensions_m": [
+        0.875545859336853,
+        0.789299309253693,
+        1.0982700586319
+      ],
+      "mesh_names": [
+        "Cube_074"
+      ],
+      "scene": "res://scenes/natures/library/rocks/rock_snow_7.tscn"
+    },
+    {
+      "category": "logs",
+      "center_m": [
+        -0.12666392326355,
+        0.30429270863533,
+        0.0690420567989349
+      ],
+      "dimensions_m": [
+        1.35956645011902,
+        0.62158066034317,
+        1.03139138221741
+      ],
+      "mesh_names": [
+        "Cylinder_010"
+      ],
+      "scene": "res://scenes/natures/library/logs/treestump.tscn"
+    },
+    {
+      "category": "logs",
+      "center_m": [
+        -0.12666392326355,
+        0.30429270863533,
+        0.0690420567989349
+      ],
+      "dimensions_m": [
+        1.35956645011902,
+        0.62158066034317,
+        1.03139138221741
+      ],
+      "mesh_names": [
+        "Cylinder_010"
+      ],
+      "scene": "res://scenes/natures/library/logs/treestump_moss.tscn"
+    },
+    {
+      "category": "logs",
+      "center_m": [
+        -0.12666392326355,
+        0.30429270863533,
+        0.0690420567989349
+      ],
+      "dimensions_m": [
+        1.35956645011902,
+        0.62158066034317,
+        1.03139138221741
+      ],
+      "mesh_names": [
+        "Cylinder_021"
+      ],
+      "scene": "res://scenes/natures/library/logs/treestump_snow.tscn"
+    },
+    {
+      "category": "logs",
+      "center_m": [
+        0.0138958096504211,
+        0.372792987618595,
+        -0.163050174713135
+      ],
+      "dimensions_m": [
+        0.632855713367462,
+        0.748350203037262,
+        2.67029523849487
+      ],
+      "mesh_names": [
+        "Cylinder"
+      ],
+      "scene": "res://scenes/natures/library/logs/woodlog.tscn"
+    },
+    {
+      "category": "logs",
+      "center_m": [
+        -0.11799430847168,
+        0.342779694590718,
+        -0.163050174713135
+      ],
+      "dimensions_m": [
+        0.89663565158844,
+        0.688323616981506,
+        2.67029523849487
+      ],
+      "mesh_names": [
+        "Cylinder_011"
+      ],
+      "scene": "res://scenes/natures/library/logs/woodlog_moss.tscn"
+    },
+    {
+      "category": "logs",
+      "center_m": [
+        -0.0555489659309387,
+        0.272641910240054,
+        0.0735557079315186
+      ],
+      "dimensions_m": [
+        0.626713275909424,
+        0.584153234958649,
+        2.49451446533203
+      ],
+      "mesh_names": [
+        "Cylinder_019"
+      ],
+      "scene": "res://scenes/natures/library/logs/woodlog_snow.tscn"
+    }
+  ],
+  "authored_inventory": {
+    "counts_by_asset_file": {
+      "birchtree_1.tscn": 253,
+      "bush_1.tscn": 371,
+      "grass.tscn": 7840,
+      "pinetree_1.tscn": 1092,
+      "rock_1.tscn": 376,
+      "woodlog.tscn": 59
+    },
+    "counts_by_category": {
+      "bushes": 371,
+      "grass": 7840,
+      "logs": 59,
+      "rocks": 376,
+      "trees": 1345
+    },
+    "instances_with_asset_path": 9991,
+    "note": "Contagens extraídas da cena de autoria existente; nenhum gerador foi executado. A cena otimizada mantém 10.009 peças de malha em 112 lotes MultiMesh, não IDs de raiz individuais.",
+    "painted_managed_roots": 10009,
+    "unique_asset_files": 6
+  },
+  "category_summary": {
+    "bushes": {
+      "max_m": 1.69761157035828,
+      "median_m": 1.24174773693085,
+      "min_m": 0.881222307682037,
+      "models": 11
+    },
+    "flowers": {
+      "max_m": 1.93898439407349,
+      "median_m": 1.38448715209961,
+      "min_m": 0.361327826976776,
+      "models": 6
+    },
+    "grass": {
+      "max_m": 1.98396754264832,
+      "median_m": 1.10222101211548,
+      "min_m": 0.220864623785019,
+      "models": 12
+    },
+    "logs": {
+      "max_m": 0.748350203037262,
+      "median_m": 0.62158066034317,
+      "min_m": 0.584153234958649,
+      "models": 6
+    },
+    "rocks": {
+      "max_m": 0.983874261379242,
+      "median_m": 0.720472931861877,
+      "min_m": 0.556701302528381,
+      "models": 21
+    },
+    "trees": {
+      "max_m": 5.06229543685913,
+      "median_m": 2.95918250083923,
+      "min_m": 1.90578150749207,
+      "models": 94
+    }
+  },
+  "world": {
+    "mesh_groups": {
+      "Cube_017|0.007384|0.008026|0.006760": {
+        "count": 2,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Cube_017",
+        "mesh_size": "(0.007384, 0.008026, 0.00676)"
+      },
+      "Cube_018|0.004853|0.004667|0.008778": {
+        "count": 378,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Cube_018",
+        "mesh_size": "(0.004853, 0.004667, 0.008778)"
+      },
+      "Cube_021|0.006125|0.006504|0.006918": {
+        "count": 1,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Cube_021",
+        "mesh_size": "(0.006125, 0.006504, 0.006918)"
+      },
+      "Cube_045|0.013284|0.016900|0.012417": {
+        "count": 371,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Cube_045",
+        "mesh_size": "(0.013284, 0.0169, 0.012417)"
+      },
+      "Cube|0.017019|0.024797|0.035738": {
+        "count": 253,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Cube",
+        "mesh_size": "(0.017019, 0.024797, 0.035738)"
+      },
+      "Cylinder_018|0.019562|0.018154|0.027000": {
+        "count": 1092,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Cylinder_018",
+        "mesh_size": "(0.019562, 0.018154, 0.027)"
+      },
+      "Cylinder|0.006329|0.026703|0.007484": {
+        "count": 59,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Cylinder",
+        "mesh_size": "(0.006329, 0.026703, 0.007484)"
+      },
+      "Plane_001|0.017433|0.017182|0.013853": {
+        "count": 2,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Plane_001",
+        "mesh_size": "(0.017433, 0.017182, 0.013853)"
+      },
+      "Plane_002|0.003162|0.004417|0.012013": {
+        "count": 5,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Plane_002",
+        "mesh_size": "(0.003162, 0.004417, 0.012013)"
+      },
+      "Plane_005|0.003738|0.003272|0.010128": {
+        "count": 7841,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Plane_005",
+        "mesh_size": "(0.003738, 0.003272, 0.010128)"
+      },
+      "Plane|0.010897|0.009724|0.009437": {
+        "count": 5,
+        "instance_y_scale_max": 1.0,
+        "instance_y_scale_min": 1.0,
+        "mesh_name": "Plane",
+        "mesh_size": "(0.010897, 0.009724, 0.009437)"
+      }
+    },
+    "multimesh_nodes": 112,
+    "total_mesh_instances": 10009
+  }
+}

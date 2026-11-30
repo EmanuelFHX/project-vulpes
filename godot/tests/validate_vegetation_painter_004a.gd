@@ -16,6 +16,7 @@ func _run() -> void:
 	var builtin_preset_list := dock.get("_preset_list") as OptionButton
 	assert(builtin_preset_list.item_count >= 5, "Expected five built-in presets")
 	dock.call("_apply_builtin_preset", "dense")
+	assert(is_equal_approx(float(dock.call("get_scale_min")), 1.0) and is_equal_approx(float(dock.call("get_scale_max")), 3.8), "Dense tree preset must expose its mature size range")
 	var selected: PackedStringArray = dock.call("get_selected_asset_paths")
 	assert(not selected.is_empty(), "Dense preset must select available conifers")
 	for path in selected:
@@ -98,6 +99,8 @@ func _run() -> void:
 	assert(plugin_source.contains("func _apply_stamp(center: Vector3)"), "Paint and erase modes must share one explicit stamp dispatcher")
 	assert(plugin_source.contains("func _intersect_terrain_heightfield("), "Viewport input must have an editor-safe terrain intersection fallback")
 	assert(plugin_source.contains("func generate_optimized_scene()"), "Painter must expose reversible optimized-scene generation")
+	assert(plugin_source.contains("Vector3(1.0, uniform_scale, 1.0)"), "Grass painting must preserve its horizontal footprint while setting height")
+	assert(plugin_source.contains("if overlap_min <= overlap_max"), "Brush and asset scale ranges must combine without invalid inverted intervals")
 	assert(plugin_source.contains("_mark_optimized_stale()"), "Painter edits must mark the optimized scene stale")
 	assert(plugin_source.contains("Ray diagnostic: %s"), "Failed raycasts must show local ray coordinates and direction")
 	assert(plugin_source.contains("terrain_mesh.get_aabb()"), "Ray marching must be clipped to the generated terrain mesh bounds")

@@ -1,0 +1,35 @@
+{
+	"bake_report": {
+		"batch_count": 112,
+		"cell_size_m": 50.0,
+		"groundcover_cell_size_m": 25.0,
+		"incompatible": [],
+		"incompatible_roots": 0,
+		"instances_by_asset": {
+			"res://scenes/natures/library/bushes/bush_1.tscn": 371,
+			"res://scenes/natures/library/grass/grass.tscn": 7841,
+			"res://scenes/natures/library/grass/grass_2.tscn": 2,
+			"res://scenes/natures/library/grass/grass_short.tscn": 3,
+			"res://scenes/natures/library/grass/plant_3.tscn": 5,
+			"res://scenes/natures/library/grass/plant_5.tscn": 2,
+			"res://scenes/natures/library/logs/woodlog.tscn": 59,
+			"res://scenes/natures/library/rocks/rock_1.tscn": 378,
+			"res://scenes/natures/library/rocks/rock_3.tscn": 2,
+			"res://scenes/natures/library/rocks/rock_moss_2.tscn": 1,
+			"res://scenes/natures/library/trees/birchtree_1.tscn": 253,
+			"res://scenes/natures/library/trees/pinetree_1.tscn": 1092
+		},
+		"instances_processed": 10009,
+		"node_count": 382,
+		"ok": true,
+		"output_path": "res://scenes/WorldGeography3DDecoratedOptimized.tscn",
+		"source_path": "res://scenes/WorldGeography3DDecorated.tscn"
+	},
+	"batch_count": 112,
+	"bounds_mismatch_count": 0,
+	"maximum_aabb_error_m": 0.00048065185546875,
+	"maximum_batch_aabb_extent": "(53.9668, 25.1884, 54.3425)",
+	"mismatches": [],
+	"multimesh_instance_count": 10009,
+	"renderer": "gl_compatibility"
+}

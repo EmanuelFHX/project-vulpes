@@ -1,0 +1,13 @@
+[gd_scene load_steps=4 format=3 uid="uid://co8m8d4mbpj0u"]
+
+[ext_resource type="PackedScene" uid="uid://dyqsfledc2gje" path="res://scenes/FoxWorldMovementPreview3D.tscn" id="1_preview"]
+[ext_resource type="Script" uid="uid://c7d4wcytqd6j8" path="res://scripts/SimulationWorld3D.gd" id="2_controller"]
+[ext_resource type="Script" uid="uid://dmxfgxtqleljm" path="res://scripts/SimulationCameraController3D.gd" id="3_camera_controller"]
+
+[node name="SimulationWorld3D" type="Node3D"]
+script = ExtResource("2_controller")
+
+[node name="IntegratedPreview" parent="." instance=ExtResource("1_preview")]
+
+[node name="CameraController" type="Node3D" parent="."]
+script = ExtResource("3_camera_controller")

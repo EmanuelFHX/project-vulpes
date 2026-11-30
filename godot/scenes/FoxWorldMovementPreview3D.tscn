@@ -1,0 +1,34 @@
+[gd_scene load_steps=6 format=3 uid="uid://dyqsfledc2gje"]
+
+[ext_resource type="PackedScene" uid="uid://gdmuuc3i5kcg" path="res://scenes/WorldGeography3DDecoratedOptimized.tscn" id="1_world"]
+[ext_resource type="PackedScene" path="res://scenes/animals/FoxVisual3D.tscn" id="2_fox"]
+[ext_resource type="Script" uid="uid://3lfvdj8rp68v" path="res://scripts/FoxMovementController3D.gd" id="3_movement"]
+[ext_resource type="Script" uid="uid://cg07c0em2qsnn" path="res://scripts/FoxAnimationController3D.gd" id="4_animation"]
+[ext_resource type="Script" uid="uid://brd2jg36tnad0" path="res://scripts/FoxWorldMovementPreview3D.gd" id="5_preview"]
+
+[node name="FoxWorldMovementPreview3D" type="Node3D"]
+script = ExtResource("5_preview")
+
+[node name="World" parent="." instance=ExtResource("1_world")]
+
+[node name="MovementRoot" type="Node3D" parent="."]
+script = ExtResource("3_movement")
+terrain_path = NodePath("../World/WorldGeography3D/Terrain/TerrainMesh")
+fox_path = NodePath("SurfaceTilt")
+animation_controller_path = NodePath("AnimationController")
+
+[node name="SurfaceTilt" type="Node3D" parent="MovementRoot"]
+
+[node name="FoxVisual3D" parent="MovementRoot/SurfaceTilt" instance=ExtResource("2_fox")]
+
+[node name="AnimationController" type="Node3D" parent="MovementRoot"]
+script = ExtResource("4_animation")
+fox_path = NodePath("../SurfaceTilt/FoxVisual3D")
+camera_path = NodePath("../../PreviewCamera")
+show_controls = false
+manage_camera = false
+
+[node name="PreviewCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 2, 4)
+current = true
+fov = 48.0

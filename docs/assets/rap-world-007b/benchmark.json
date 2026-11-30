@@ -1,0 +1,10 @@
+{
+	"average_fps": 60.016454175524,
+	"frames": 298,
+	"godot_version": "4.4-stable (official)",
+	"measurement_seconds": 4.965305,
+	"processor": "AMD Ryzen 5 5500",
+	"renderer": "AMD Radeon RX 580 2048SP",
+	"resolution": "(1280, 720)",
+	"warmup_seconds": 2.0
+}

@@ -10,8 +10,8 @@ enum Category { TREES, BUSHES, GRASS, FERNS, MUSHROOMS, ROCKS, LOGS, FLOWERS }
 @export var painter_eligible := true
 
 @export_category("Distribuição futura")
-@export_range(0.1, 3.0, 0.05) var scale_min := 0.8
-@export_range(0.1, 3.0, 0.05) var scale_max := 1.2
+@export_range(0.05, 8.0, 0.05) var scale_min := 0.8
+@export_range(0.05, 8.0, 0.05) var scale_max := 1.2
 @export_range(0.0, 60.0, 1.0) var maximum_ground_slope_degrees := 25.0
 @export_range(0.0, 30.0, 0.1) var minimum_spacing_m := 4.0
 @export var random_yaw := true

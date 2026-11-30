@@ -1,0 +1,153 @@
+{
+  "source": "godot\\assets\\animals\\fox\\optimized\\fox.glb",
+  "clips": {
+    "Gallop": {
+      "duration_s": 0.56667,
+      "single_cycle_hz_if_one_cycle": 1.7647,
+      "limb_channels": [
+        {
+          "bone": "IKBackLeg.L",
+          "path": "translation",
+          "key_count": 18,
+          "start_s": 0.0,
+          "end_s": 0.5667,
+          "translation_range_glb": [
+            0.0,
+            1.02546,
+            2.18578
+          ],
+          "translation_range_scene_m": [
+            0.0,
+            0.2256,
+            0.48087
+          ]
+        },
+        {
+          "bone": "IKBackLeg.R",
+          "path": "translation",
+          "key_count": 18,
+          "start_s": 0.0,
+          "end_s": 0.5667,
+          "translation_range_glb": [
+            0.0,
+            0.97846,
+            2.20154
+          ],
+          "translation_range_scene_m": [
+            0.0,
+            0.21526,
+            0.48434
+          ]
+        },
+        {
+          "bone": "IKFrontLeg.L",
+          "path": "translation",
+          "key_count": 18,
+          "start_s": 0.0,
+          "end_s": 0.5667,
+          "translation_range_glb": [
+            0.05823,
+            0.54865,
+            1.8273
+          ],
+          "translation_range_scene_m": [
+            0.01281,
+            0.1207,
+            0.40201
+          ]
+        },
+        {
+          "bone": "IKFrontLeg.R",
+          "path": "translation",
+          "key_count": 18,
+          "start_s": 0.0,
+          "end_s": 0.5667,
+          "translation_range_glb": [
+            0.05823,
+            0.56163,
+            1.83815
+          ],
+          "translation_range_scene_m": [
+            0.01281,
+            0.12356,
+            0.40439
+          ]
+        }
+      ]
+    },
+    "Walk": {
+      "duration_s": 1.06667,
+      "single_cycle_hz_if_one_cycle": 0.9375,
+      "limb_channels": [
+        {
+          "bone": "IKBackLeg.L",
+          "path": "translation",
+          "key_count": 33,
+          "start_s": 0.0,
+          "end_s": 1.0667,
+          "translation_range_glb": [
+            0.0,
+            0.24023,
+            1.74775
+          ],
+          "translation_range_scene_m": [
+            0.0,
+            0.05285,
+            0.38451
+          ]
+        },
+        {
+          "bone": "IKBackLeg.R",
+          "path": "translation",
+          "key_count": 33,
+          "start_s": 0.0,
+          "end_s": 1.0667,
+          "translation_range_glb": [
+            0.0,
+            0.24023,
+            1.74775
+          ],
+          "translation_range_scene_m": [
+            0.0,
+            0.05285,
+            0.38451
+          ]
+        },
+        {
+          "bone": "IKFrontLeg.L",
+          "path": "translation",
+          "key_count": 33,
+          "start_s": 0.0,
+          "end_s": 1.0667,
+          "translation_range_glb": [
+            0.0,
+            0.23533,
+            1.10825
+          ],
+          "translation_range_scene_m": [
+            0.0,
+            0.05177,
+            0.24381
+          ]
+        },
+        {
+          "bone": "IKFrontLeg.R",
+          "path": "translation",
+          "key_count": 33,
+          "start_s": 0.0,
+          "end_s": 1.0667,
+          "translation_range_glb": [
+            0.0,
+            0.24518,
+            1.10667
+          ],
+          "translation_range_scene_m": [
+            0.0,
+            0.05394,
+            0.24347
+          ]
+        }
+      ]
+    }
+  }
+}

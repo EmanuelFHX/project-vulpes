@@ -7,8 +7,8 @@
 script = ExtResource("1_asset")
 asset_id = "tree_pinetree_1"
 category = 0
-scale_min = 0.8
-scale_max = 1.2
+scale_min = 0.2
+scale_max = 8.0
 maximum_ground_slope_degrees = 25.0
 minimum_spacing_m = 4.0
 collision_radius_m = 0.25

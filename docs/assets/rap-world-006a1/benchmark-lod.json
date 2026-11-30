@@ -1,0 +1,36 @@
+{
+	"measure_frames": 240,
+	"renderer": "gl_compatibility",
+	"variants": [
+		{
+			"average_draw_calls": 516.0,
+			"average_fps": 60.4444480263377,
+			"elapsed_seconds": 3.970588,
+			"maximum_draw_calls": 516.0,
+			"median_frame_ms": 16.655,
+			"minimum_instantaneous_fps": 28.0,
+			"p95_frame_ms": 17.217,
+			"tree_batch_population": {
+				"batch_count": 41,
+				"instance_count": 1716
+			},
+			"variant": "default_lod_bias_1"
+		},
+		{
+			"average_draw_calls": 516.0,
+			"average_fps": 60.4136522771416,
+			"elapsed_seconds": 3.972612,
+			"maximum_draw_calls": 516.0,
+			"median_frame_ms": 16.656,
+			"minimum_instantaneous_fps": 13.0,
+			"p95_frame_ms": 17.191,
+			"tree_batch_population": {
+				"batch_count": 41,
+				"instance_count": 1716
+			},
+			"variant": "tree_lod_bias_100"
+		}
+	],
+	"viewport_size": "(1280.0, 720.0)",
+	"warmup_frames": 60
+}

@@ -1,0 +1,11 @@
+License record for Cave_Entrance_lowpoly.zip
+
+The downloaded OpenGameArt package did not contain a separate license file.
+The OpenGameArt source page identifies this upload as CC0 and lists the upload
+by zisongbr with attribution credits to OrbitStudios and Fernando Ferreira.
+
+Source: https://opengameart.org/content/lowpoly-cave-entrance
+License record captured: 2026-11-27
+
+This note records the source-page license; it is not represented as an
+original license file from the downloaded archive.

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://da5g6b6iwxcd8"]
+
+[ext_resource type="Script" uid="uid://cgo2fpxu41slo" path="res://scripts/FoxMovementPreview3D.gd" id="1_preview"]
+
+[node name="FoxMovementPreview3D" type="Node3D"]
+script = ExtResource("1_preview")

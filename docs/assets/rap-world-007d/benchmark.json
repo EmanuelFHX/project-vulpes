@@ -1,0 +1,142 @@
+{
+  "cpu": "AMD Ryzen 5 5500",
+  "date": "2026-11-30",
+  "godot": {
+    "build": "official",
+    "hash": "4c311cbee68c0b66ff8ebb8b0defdd9979dd2a41",
+    "hex": 263168,
+    "major": 4,
+    "minor": 4,
+    "patch": 0,
+    "status": "stable",
+    "string": "4.4-stable (official)",
+    "timestamp": 0
+  },
+  "gpu": "AMD Radeon RX 580 2048SP",
+  "measurements": [
+    {
+      "camera": "Orbital",
+      "duration_s": 4.002625,
+      "fps": 320.539645857406,
+      "frames": 1283,
+      "ms_per_frame": 3.11973889321902,
+      "scene": "mundo",
+      "state": "parado",
+      "variant": "escala_atual",
+      "warmup_s": 1.5
+    },
+    {
+      "camera": "Terceira pessoa",
+      "duration_s": 4.001176,
+      "fps": 385.386696311284,
+      "frames": 1542,
+      "ms_per_frame": 2.59479636835279,
+      "scene": "mundo",
+      "state": "parado",
+      "variant": "escala_atual",
+      "warmup_s": 1.5
+    },
+    {
+      "camera": "Nível da raposa",
+      "duration_s": 4.001869,
+      "fps": 417.3050142321,
+      "frames": 1670,
+      "ms_per_frame": 2.39632874251497,
+      "scene": "mundo",
+      "state": "parado",
+      "variant": "escala_atual",
+      "warmup_s": 1.5
+    },
+    {
+      "camera": "Lateral",
+      "duration_s": 4.003472,
+      "fps": 243.039042111447,
+      "frames": 973,
+      "ms_per_frame": 4.11456526207605,
+      "scene": "mundo",
+      "state": "parado",
+      "variant": "escala_atual",
+      "warmup_s": 1.5
+    },
+    {
+      "camera": "Aérea",
+      "duration_s": 4.00037,
+      "fps": 729.932481245485,
+      "frames": 2920,
+      "ms_per_frame": 1.3699897260274,
+      "scene": "mundo",
+      "state": "parado",
+      "variant": "escala_atual",
+      "warmup_s": 1.5
+    },
+    {
+      "camera": "terceira_pessoa",
+      "duration_s": 5.002286,
+      "fps": 383.824515431545,
+      "frames": 1920,
+      "ms_per_frame": 2.60535729166667,
+      "scene": "mundo",
+      "state": "parado",
+      "variant": "escala_atual",
+      "warmup_s": 2.0
+    },
+    {
+      "camera": "terceira_pessoa",
+      "duration_s": 4.99421,
+      "fps": 235.072213623376,
+      "frames": 1174,
+      "ms_per_frame": 4.25401192504259,
+      "scene": "mundo",
+      "state": "movimento",
+      "variant": "escala_atual",
+      "warmup_s": 2.0
+    },
+    {
+      "camera": "terceira_pessoa",
+      "duration_s": 5.000452,
+      "fps": 217.580330738101,
+      "frames": 1088,
+      "ms_per_frame": 4.59600367647059,
+      "scene": "mundo",
+      "state": "parado",
+      "variant": "proposta",
+      "warmup_s": 2.0
+    },
+    {
+      "camera": "terceira_pessoa",
+      "duration_s": 5.003341,
+      "fps": 215.65589872847,
+      "frames": 1079,
+      "ms_per_frame": 4.63701668211307,
+      "scene": "mundo",
+      "state": "movimento",
+      "variant": "proposta",
+      "warmup_s": 2.0
+    },
+    {
+      "camera": "visao_geral",
+      "duration_s": 5.000325,
+      "fps": 1056.93129946553,
+      "frames": 5285,
+      "ms_per_frame": 0.946135288552507,
+      "scene": "galeria",
+      "state": "parado",
+      "variant": "atual_e_proposta",
+      "warmup_s": 2.0
+    }
+  ],
+  "notes": "A mesma máquina, resolução e renderer foram usados para escala atual/proposta. A medição da galeria inclui os pares atual+proposta de assets e duas raposas animadas. As escalas experimentais afetam somente buffers MultiMesh nesta cena.",
+  "renderer": "gl_compatibility",
+  "resolution": "(1280.0, 720.0)",
+  "sample_duration_s_by_group": {
+    "gallery": 5.0,
+    "world_cameras": 4.0,
+    "world_idle_moving": 5.0
+  },
+  "vsync_or_frame_cap": "VSync temporarily disabled by this capture script for uncapped measurement, then restored before exit; project settings unchanged.",
+  "warmup_s_by_group": {
+    "gallery": 2.0,
+    "world_cameras": 1.5,
+    "world_idle_moving": 2.0
+  }
+}

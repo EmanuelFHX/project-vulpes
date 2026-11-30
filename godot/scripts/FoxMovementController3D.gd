@@ -1,0 +1,228 @@
+extends Node3D
+class_name FoxMovementController3D
+
+## Visual-only locomotion preview; inputs use terrain-local X/Z and never write simulation state.
+@export var terrain_path: NodePath
+@export var fox_path: NodePath = NodePath("SurfaceTilt/FoxVisual3D")
+@export var animation_controller_path: NodePath
+@export_range(0.1, 4.0, 0.01) var walk_speed_mps := 0.23
+@export_range(0.1, 8.0, 0.01) var run_speed_mps := 0.71
+@export_range(0.1, 8.0, 0.1) var max_animation_playback_multiplier := 3.0
+@export_range(1.0, 40.0, 0.5) var visual_speed_smoothing := 18.0
+@export_range(1.0, 90.0, 1.0) var max_slope_degrees := 38.0
+@export_range(0.1, 2.0, 0.1) var sample_spacing_m := 0.5
+@export_range(1.0, 30.0, 0.5) var tilt_smoothing := 9.0
+@export_range(1.0, 30.0, 0.5) var yaw_smoothing := 7.0
+@export_range(1.0, 30.0, 0.5) var height_smoothing := 12.0
+@export_range(0.0, 35.0, 0.5) var max_body_tilt_degrees := 20.0
+
+var _terrain: Node3D
+var _tilt: Node3D
+var _animation: Node
+var _reference := Vector3.ZERO
+var _target := Vector3.ZERO
+var _direction := Vector2.ZERO
+var _visual_speed := 0.0
+var _commanded_speed := 0.0
+var _desired_yaw := 0.0
+var _authorized := false
+var _state := "parado"
+var _last_rejection := ""
+
+func _ready() -> void:
+	_terrain = get_node_or_null(terrain_path) as Node3D
+	_tilt = get_node_or_null(fox_path) as Node3D
+	_animation = get_node_or_null(animation_controller_path)
+	assert(_tilt != null, "FoxMovementController3D requer o pivô SurfaceTilt/FoxVisual3D")
+	assert(_terrain != null and _terrain.has_method("height_at") and _terrain.has_method("is_walkable_at"), "Terreno deve expor height_at/is_walkable_at")
+	assert(_animation != null and _animation.has_method("set_locomotion"), "AnimationController3D requer set_locomotion")
+	assert(_segment_is_walkable(Vector3.ZERO, Vector3(1.0, 0.0, 0.0)), "Self-check: amostragem deve aceitar trecho caminhável")
+	assert(not _walkable(Vector3(100000.0, 0.0, 100000.0)), "Self-check: terreno deve rejeitar ponto fora dos limites")
+	reset_visual_state()
+
+func _process(delta: float) -> void:
+	rotation.y = lerp_angle(rotation.y, _desired_yaw, 1.0 - exp(-yaw_smoothing * delta))
+	_update_tilt(delta)
+	if not _authorized:
+		_visual_speed = lerpf(_visual_speed, 0.0, 1.0 - exp(-visual_speed_smoothing * delta))
+		_update_visual_position(false, delta)
+		return
+	_visual_speed = lerpf(_visual_speed, _commanded_speed, 1.0 - exp(-visual_speed_smoothing * delta))
+	_update_locomotion()
+	var remaining := Vector2(_target.x - _reference.x, _target.z - _reference.z)
+	var movement_direction := remaining.normalized() if remaining.length_squared() > 0.000001 else Vector2.ZERO
+	var world_units_per_local_unit := (_terrain.global_basis * Vector3(movement_direction.x, 0.0, movement_direction.y)).length()
+	var step := minf(remaining.length(), _visual_speed * delta / maxf(world_units_per_local_unit, 0.0001))
+	if step > 0.0:
+		var direction := remaining.normalized()
+		var next := Vector3(_reference.x + direction.x * step, 0.0, _reference.z + direction.y * step)
+		if not _segment_is_walkable(_reference, next):
+			stop_movement()
+			_last_rejection = "Trecho deixou de ser caminhável; movimento visual interrompido."
+			return
+		_reference = next
+		set_direction(direction)
+	if remaining.length() <= 0.025:
+		_authorized = false
+		_reference = _target
+		_state = "parado"
+		_update_animation(&"Idle", 1.0)
+	_update_visual_position(false, delta)
+
+func set_reference_position(local_position: Vector3) -> void:
+	_reference = Vector3(local_position.x, 0.0, local_position.z)
+	_target = _reference
+	_authorized = false
+	_commanded_speed = 0.0
+	_visual_speed = 0.0
+	_state = "parado"
+	_update_animation(&"Idle", 1.0)
+	_update_visual_position(true)
+
+func set_authorized_target(local_target: Vector3) -> bool:
+	if _commanded_speed <= 0.0:
+		_last_rejection = "Destino rejeitado: defina velocidade visual positiva."
+		return false
+	var candidate := Vector3(local_target.x, 0.0, local_target.z)
+	if not _segment_is_walkable(_reference, candidate):
+		stop_movement()
+		_last_rejection = "Destino rejeitado: segmento em linha reta não é caminhável."
+		return false
+	_target = candidate
+	_authorized = true
+	_last_rejection = ""
+	var delta := Vector2(_target.x - _reference.x, _target.z - _reference.z)
+	if delta.length_squared() <= 0.0001:
+		stop_movement()
+		return true
+	_update_locomotion()
+	set_direction(delta.normalized())
+	return true
+
+func set_direction(direction: Vector2) -> void:
+	if direction.length_squared() < 0.0001:
+		return
+	_direction = direction.normalized()
+	var world_direction: Vector3 = (_terrain.global_basis * Vector3(_direction.x, 0.0, _direction.y)).normalized()
+	var parent_node := get_parent() as Node3D
+	var parent_direction: Vector3 = (parent_node.global_basis.inverse() * world_direction).normalized()
+	_desired_yaw = atan2(parent_direction.x, parent_direction.z)
+
+func set_visual_speed(meters_per_second: float) -> void:
+	set_authorized_speed(meters_per_second)
+
+func set_authorized_speed(meters_per_second: float) -> void:
+	if not is_finite(meters_per_second):
+		return
+	_commanded_speed = maxf(meters_per_second, 0.0)
+	if _commanded_speed <= 0.0:
+		stop_movement()
+	elif _authorized:
+		_update_locomotion()
+
+func stop_movement() -> void:
+	_authorized = false
+	_commanded_speed = 0.0
+	_target = _reference
+	_state = "parado"
+	_update_animation(&"Idle", 1.0)
+
+func observe_direction(direction: Vector2, inspect_ground: bool = false) -> void:
+	stop_movement()
+	set_direction(direction)
+	_state = "inspecionando" if inspect_ground else "observando"
+	_update_animation(&"Idle_2_HeadLow" if inspect_ground else &"Idle_2", 1.0)
+
+func reset_visual_state() -> void:
+	_reference = Vector3.ZERO
+	_target = _reference
+	_direction = Vector2(0.0, 1.0)
+	_visual_speed = walk_speed_mps
+	_commanded_speed = walk_speed_mps
+	_authorized = false
+	_state = "parado"
+	_last_rejection = ""
+	rotation = Vector3.ZERO
+	_desired_yaw = 0.0
+	_update_visual_position(true)
+	set_direction(_direction)
+	_update_animation(&"Idle", 1.0)
+
+func set_position_immediate(local_position: Vector3) -> bool:
+	var candidate := Vector3(local_position.x, 0.0, local_position.z)
+	if not _walkable(candidate):
+		_last_rejection = "Posição rejeitada: ponto não caminhável."
+		return false
+	set_reference_position(candidate)
+	_last_rejection = ""
+	return true
+
+func get_diagnostics() -> Dictionary:
+	var local := _terrain.to_local(_tilt.global_position) if _terrain != null and _tilt != null else Vector3.ZERO
+	return {
+		"estado": _state, "animacao": String(_animation.get_current_animation()) if _animation != null and _animation.has_method("get_current_animation") else "indisponível",
+		"velocidade_mps": _visual_speed if _authorized else 0.0,
+		"velocidade_comandada": _commanded_speed if _authorized else 0.0,
+		"velocidade_visual": _visual_speed if _authorized else 0.0,
+		"playback_multiplier": _animation_playback_multiplier(), "posicao_local": Vector2(local.x, local.z),
+		"alvo_local": Vector2(_target.x, _target.z),
+		"altura": local.y, "inclinacao_graus": rad_to_deg(_surface_normal(_reference).angle_to(Vector3.UP)),
+		"rejeicao": _last_rejection
+	}
+
+func _walkable(point: Vector3) -> bool:
+	return bool(_terrain.call("is_walkable_at", point.x, point.z, max_slope_degrees))
+
+func _segment_is_walkable(from: Vector3, to: Vector3) -> bool:
+	var local_delta := Vector3(to.x - from.x, 0.0, to.z - from.z)
+	var world_length := (_terrain.global_basis * local_delta).length()
+	var count := maxi(1, ceili(world_length / sample_spacing_m))
+	for index in range(count + 1):
+		var point := from.lerp(to, float(index) / float(count))
+		if not _walkable(point):
+			return false
+	return true
+
+func _surface_normal(point: Vector3) -> Vector3:
+	var dx := (float(_terrain.call("height_at", point.x + 0.25, point.z)) - float(_terrain.call("height_at", point.x - 0.25, point.z))) * 2.0
+	var dz := (float(_terrain.call("height_at", point.x, point.z + 0.25)) - float(_terrain.call("height_at", point.x, point.z - 0.25))) * 2.0
+	return Vector3(-dx, 1.0, -dz).normalized()
+
+func _update_visual_position(immediate: bool = false, delta: float = 0.016) -> void:
+	var point := Vector3(_reference.x, float(_terrain.call("height_at", _reference.x, _reference.z)), _reference.z)
+	var target_world := _terrain.to_global(point)
+	if not immediate:
+		target_world.y = lerpf(global_position.y, target_world.y, 1.0 - exp(-height_smoothing * delta))
+	global_position = target_world
+	_update_tilt(maxf(get_process_delta_time(), 0.016))
+
+func _update_tilt(delta: float) -> void:
+	var normal := _surface_normal(_reference)
+	var world_normal := (_terrain.global_basis.inverse().transposed() * normal).normalized()
+	var local_normal := (global_basis.inverse() * world_normal).normalized()
+	var normal_angle := local_normal.angle_to(Vector3.UP)
+	if normal_angle > deg_to_rad(max_body_tilt_degrees):
+		local_normal = Vector3.UP.slerp(local_normal, deg_to_rad(max_body_tilt_degrees) / normal_angle).normalized()
+	var model_forward := Vector3.FORWARD
+	var forward := model_forward - local_normal * model_forward.dot(local_normal)
+	var z_axis := -forward.normalized()
+	var x_axis := local_normal.cross(z_axis).normalized()
+	var desired := Basis(x_axis, local_normal, z_axis).orthonormalized()
+	_tilt.basis = _tilt.basis.slerp(desired, 1.0 - exp(-tilt_smoothing * delta))
+
+func _update_locomotion() -> void:
+	_state = "correndo" if _commanded_speed > walk_speed_mps * 1.35 else "caminhando"
+	var is_running := _state == "correndo"
+	_update_animation(&"Gallop" if is_running else &"Walk", _animation_playback_multiplier())
+
+func _animation_playback_multiplier() -> float:
+	if _commanded_speed <= 0.0:
+		return 0.0
+	var reference_speed := run_speed_mps if _commanded_speed > walk_speed_mps * 1.35 else walk_speed_mps
+	return clampf(_visual_speed / maxf(reference_speed, 0.01), 0.1, max_animation_playback_multiplier)
+
+func _update_animation(name: StringName, speed: float) -> void:
+	if _animation != null and _animation.has_method("set_locomotion"):
+		if not bool(_animation.call("set_locomotion", name, speed)) and name != &"Idle":
+			_animation.call("set_locomotion", &"Idle", 1.0)
+
