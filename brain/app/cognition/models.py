@@ -20,13 +20,22 @@ class ProposedHypothesis(ContractModel):
     object_id: str | None = Field(default=None, max_length=64)
 
 
+class ProposedPlanStep(ContractModel):
+    action: ProposedAction
+    preconditions: list[str] = Field(default_factory=list, max_length=32)
+    completion_criteria: list[str] = Field(default_factory=list, max_length=32)
+    interruption_criteria: list[str] = Field(default_factory=list, max_length=32)
+
+
 class CognitiveDecision(ContractModel):
     """JSON de saída do modelo; todos os campos são validados localmente."""
 
     objective: str = Field(min_length=1, max_length=300)
+    declared_intention: str | None = Field(default=None, min_length=1, max_length=240)
     action: ProposedAction
     operational_rationale: str = Field(min_length=1, max_length=500)
     hypothesis: ProposedHypothesis | None = None
+    plan: list[ProposedPlanStep] | None = Field(default=None, min_length=1, max_length=8)
 
 
 class CycleRecord(ContractModel):
@@ -40,9 +49,15 @@ class CycleRecord(ContractModel):
     completed_at: datetime | None = None
     status: Literal[
         "started", "execution_started", "completed", "provider_error", "invalid_response",
-        "rejected", "persistence_error", "interrupted",
+        "rejected", "persistence_error", "interrupted", "budget_exhausted",
     ]
     objective: str | None = None
+    declared_intention: str | None = Field(default=None, max_length=240)
+    declared_intention_source: Literal["provider", "active_plan"] | None = None
+    sanitized_final_response_excerpt: str | None = Field(default=None, max_length=256)
+    strategic_plan_id: str | None = None
+    strategic_plan_step: int | None = None
+    strategic_plan_status: str | None = None
     action_kind: str | None = None
     action_parameters: dict[str, Any] = Field(default_factory=dict)
     action_available_at_decision: bool | None = None
@@ -61,6 +76,7 @@ class CycleRecord(ContractModel):
     validation_error_type: str | None = None
     validation_fields: list[str] = Field(default_factory=list)
     response_length: int | None = None
+    reasoning_content_present: bool | None = None
     provider_error_type: str | None = None
     memories_used: list[str] = Field(default_factory=list)
     memory_summaries: list[str] = Field(default_factory=list)
@@ -70,6 +86,7 @@ class CycleRecord(ContractModel):
     perception: PerceptibleWorldState
     result_perception: PerceptibleWorldState | None = None
     biological_transition: dict[str, Any] | None = None
+    simulation_time: dict[str, Any] | None = None
     active_goal: dict[str, Any] | None = None
     motivation_snapshot: list[dict[str, Any]] = Field(default_factory=list)
     post_action_goal: dict[str, Any] | None = None

@@ -6,13 +6,19 @@ import pytest
 import pytest_asyncio
 
 from app.memory.integration import MemoryCommitError, PersistentSimulation
+from app.cognition.models import CycleRecord
+from app.cognition.plans import StrategicPlan
 from app.memory.models import MemoryType
 from app.memory.sqlite_store import (
+    CURRENT_SCHEMA_VERSION,
     DatabaseCorruptionError,
     MemoryStoreError,
     SQLiteMemoryStore,
 )
-from app.schemas.contracts import ActionErrorCode, ActionStatus, WorldPosition
+from app.schemas.contracts import ActionErrorCode, ActionStatus, EnvironmentEvent, WorldPosition
+from app.simulation.biology import BiologyConfig
+from app.simulation.clock import SimulationClock
+from app.simulation.biology_v2 import BiologyActionV2, BiologyStateV2, apply_action_v2
 from app.simulation.world import create_biological_clearing, create_experimental_clearing
 
 
@@ -38,7 +44,8 @@ def _inspect_stone():
 
 async def _count(store: SQLiteMemoryStore, table: str) -> int:
     allowed = {"action_events", "biological_events", "discoveries", "memories", "beliefs",
-               "known_locations", "spatial_places", "spatial_places_scoped", "spatial_observations"}
+               "known_locations", "spatial_places", "spatial_places_scoped", "spatial_observations",
+                "world_checkpoints", "strategic_plans", "strategic_plan_history"}
     assert table in allowed
     async with store._lock:
         async with store._db.execute(f"SELECT count(*) FROM {table}") as cursor:
@@ -48,7 +55,7 @@ async def _count(store: SQLiteMemoryStore, table: str) -> int:
 
 async def test_database_creation_and_versioned_schema(store: SQLiteMemoryStore) -> None:
     assert store.database_path.endswith("memory.sqlite3")
-    assert await store.schema_version() == 13
+    assert await store.schema_version() == CURRENT_SCHEMA_VERSION
     assert await _count(store, "action_events") == 0
     assert await _count(store, "discoveries") == 0
     async with store._lock:
@@ -56,10 +63,482 @@ async def test_database_creation_and_versioned_schema(store: SQLiteMemoryStore) 
             "SELECT version FROM schema_migrations ORDER BY version"
         ) as cursor:
             rows = await cursor.fetchall()
-    assert [row[0] for row in rows] == [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+    assert [row[0] for row in rows] == list(range(1, CURRENT_SCHEMA_VERSION + 1))
     await store._migrate()
-    assert await store.schema_version() == 13
+    assert await store.schema_version() == CURRENT_SCHEMA_VERSION
     assert await _count(store, "biological_events") == 0
+    assert await _count(store, "world_checkpoints") == 0
+
+
+async def test_biology_v2_transition_and_event_payload_are_versioned_and_validated(
+    store: SQLiteMemoryStore,
+) -> None:
+    from app.memory.sqlite_store import _biological_transition
+
+    transition = apply_action_v2(
+        BiologyStateV2(), BiologyActionV2("v2-action", "wait"), 1_000_000,
+    )
+    restored = _biological_transition(transition.to_dict())
+    assert restored.model_dump(mode="json") == transition.to_dict()
+    event = EnvironmentEvent(
+        event_id="biology-v2", kind="biology.changed", tick=1,
+        data={"state": transition.state_after.to_dict(), "delta": transition.delta,
+              "action": "wait", "resource_units_consumed": 0.0},
+    )
+    safe = store._safe_biological_event_payload(event)
+    assert safe["state"] == transition.state_after.to_dict()
+    assert safe["delta"] == transition.delta
+    with pytest.raises(ValueError):
+        _biological_transition({**transition.to_dict(), "contract_version": 3})
+
+
+def _strategic_plan(plan_id: str = "plan-1", **updates) -> dict:
+    value = {
+        "plan_id": plan_id,
+        "objective": "Reach the water source",
+        "max_actions": 2,
+        "actions": [
+            {"index": 0, "action": "approach", "parameters": {"target": "water-01"}},
+            {"index": 1, "action": "drink"},
+        ],
+        "preconditions": ["water source is visible"],
+        "completion_criteria": ["thirst is below 25"],
+        "interruption_criteria": ["water source is unavailable"],
+        "provenance": {"source": "operator"},
+        "created_tick": 3,
+        "updated_tick": 3,
+    }
+    value.update(updates)
+    return value
+
+
+async def test_schema_17_and_18_migrations_are_additive_and_idempotent(tmp_path: Path, monkeypatch) -> None:
+    from app.memory import sqlite_store as sqlite_module
+
+    path = tmp_path / "schema-16.sqlite3"
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 16)
+    legacy = await SQLiteMemoryStore.open(path, agent_id="plan-agent", session_id="plan-session")
+    await legacy.add_hypothesis("legacy memory", 0.5)
+    await legacy.close()
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 18)
+    upgraded = await SQLiteMemoryStore.open(path, agent_id="plan-agent", session_id="new-session")
+    try:
+        assert await upgraded.schema_version() == 18
+        assert len(await upgraded.pending_hypotheses()) == 1
+        async with upgraded._lock:
+            async with upgraded._db.execute(
+                "SELECT count(*) FROM memories WHERE session_id='plan-session'"
+            ) as cursor:
+                assert (await cursor.fetchone())[0] == 1
+        await upgraded._migrate()
+        assert await upgraded.schema_version() == 18
+        assert await _count(upgraded, "strategic_plan_history") == 0
+    finally:
+        await upgraded.close()
+
+
+async def test_strategic_plan_persists_revisions_and_resumes_by_session(
+    store: SQLiteMemoryStore,
+) -> None:
+    saved = await store.save_strategic_plan(StrategicPlan.model_validate(_strategic_plan()))
+    assert saved["revision"] == 1
+    other = await SQLiteMemoryStore.open(
+        store.database_path, agent_id=store.agent_id, session_id="other-plan-session",
+    )
+    try:
+        assert await other.current_strategic_plan() is None
+        assert (await store.current_strategic_plan()) == saved
+    finally:
+        await other.close()
+    path, session_id = store.database_path, store.session_id
+    await store.save_world_checkpoint(create_biological_clearing(), revision=0)
+    await store.close()
+    resumed = await SQLiteMemoryStore.open(
+        path, agent_id="fox-01", session_id=session_id, resume_session=True,
+    )
+    try:
+        assert await resumed.current_strategic_plan() == saved
+        assert await _count(resumed, "strategic_plan_history") == 1
+    finally:
+        await resumed.close()
+
+
+async def test_strategic_plan_advancement_is_monotonic_and_terminal(store: SQLiteMemoryStore) -> None:
+    await store.save_strategic_plan(_strategic_plan())
+    advanced = await store.advance_strategic_plan(tick=4)
+    assert (advanced["index"], advanced["actions_executed"], advanced["status"]) == (1, 1, "active")
+    with pytest.raises(MemoryStoreError, match="cannot regress"):
+        await store.save_strategic_plan({**advanced, "index": 0, "revision": advanced["revision"]})
+    completed = await store.advance_strategic_plan(tick=5)
+    assert (completed["index"], completed["status"]) == (2, "completed")
+    assert [item["event"] for item in completed["history"]] == ["created", "advanced", "completed"]
+    with pytest.raises(MemoryStoreError, match="terminal"):
+        await store.save_strategic_plan({**completed, "status": "active"})
+
+
+async def test_strategic_plan_interruption_and_active_replacement_are_explicit(
+    store: SQLiteMemoryStore,
+) -> None:
+    await store.save_strategic_plan(_strategic_plan())
+    interrupted = await store.save_strategic_plan({
+        **_strategic_plan(), "status": "interrupted", "updated_tick": 4,
+    })
+    assert interrupted["status"] == "interrupted"
+    await store.save_strategic_plan(_strategic_plan("active-plan"))
+    with pytest.raises(MemoryStoreError, match="replace_active"):
+        await store.save_strategic_plan(_strategic_plan("silent-replacement"))
+    replaced = await store.replace_strategic_plan(_strategic_plan("explicit-replacement"))
+    assert replaced["plan_id"] == "explicit-replacement"
+    assert replaced["history"][-1]["event"] == "replaced"
+    assert await _count(store, "strategic_plan_history") == 4
+
+
+async def test_schema_18_migration_preserves_plan_and_supports_explicit_cancel(
+    tmp_path: Path, monkeypatch,
+) -> None:
+    from app.memory import sqlite_store as sqlite_module
+
+    path = tmp_path / "plan-terminal-states.sqlite3"
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 17)
+    legacy = await SQLiteMemoryStore.open(path, agent_id="plan-agent", session_id="plan-session")
+    saved = await legacy.save_strategic_plan(_strategic_plan())
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 18)
+    await legacy._migrate()
+    try:
+        assert await legacy.schema_version() == 18
+        assert await legacy.current_strategic_plan() == saved
+        cancelled = await legacy.cancel_strategic_plan(tick=4)
+        assert cancelled["status"] == "cancelled"
+        assert cancelled["history"][-1]["event"] == "cancelled"
+        with pytest.raises(MemoryStoreError, match="no active strategic plan"):
+            await legacy.cancel_strategic_plan(tick=5)
+    finally:
+        await legacy.close()
+
+
+async def test_strategic_plan_history_failure_rolls_back_current_snapshot(store: SQLiteMemoryStore) -> None:
+    result = _observe(create_experimental_clearing())
+    intent = CycleRecord(
+        agent_id=store.agent_id, session_id=store.session_id,
+        status="execution_started", action_id=result.action_id,
+        action_kind="observe", perception_tick=result.state.tick, perception=result.state,
+    )
+    await store.save_cognitive_cycle(intent)
+    final = intent.model_copy(update={
+        "status": "completed", "result_status": result.status.value,
+        "completed_at": result.completed_at, "result_perception": result.state,
+    })
+    async with store._lock:
+        await store._db.execute(
+            "CREATE TRIGGER fail_plan_history BEFORE INSERT ON strategic_plan_history "
+            "BEGIN SELECT RAISE(ABORT, 'injected plan failure'); END"
+        )
+    with pytest.raises(MemoryStoreError, match="rolled back"):
+        await store.record_action_result(
+            result, cycle_id=str(intent.cycle_id), cycle_record=final,
+            strategic_plan_after=_strategic_plan(),
+        )
+    assert await store.current_strategic_plan() is None
+    assert await _count(store, "strategic_plan_history") == 0
+    assert await _count(store, "action_events") == 0
+    assert (await store.cognitive_cycle(str(intent.cycle_id))).status == "execution_started"
+
+
+async def test_action_result_commits_plan_once_and_replay_is_idempotent(
+    store: SQLiteMemoryStore,
+) -> None:
+    result = _observe(create_experimental_clearing())
+    intent = CycleRecord(
+        agent_id=store.agent_id, session_id=store.session_id,
+        status="execution_started", action_id=result.action_id,
+        action_kind="observe", perception_tick=result.state.tick, perception=result.state,
+    )
+    await store.save_cognitive_cycle(intent)
+    final = intent.model_copy(update={
+        "status": "completed", "result_status": result.status.value,
+        "completed_at": result.completed_at, "result_perception": result.state,
+    })
+    committed = await store.record_action_result(
+        result, cycle_id=str(intent.cycle_id), cycle_record=final,
+        strategic_plan_after=_strategic_plan(),
+    )
+    assert committed == 1
+    snapshot = await store.current_strategic_plan()
+    assert snapshot["revision"] == 1
+    replayed = await store.record_action_result(
+        result, cycle_id=str(intent.cycle_id), cycle_record=final,
+        strategic_plan_after={**_strategic_plan(), "status": "interrupted", "updated_tick": 4},
+    )
+    assert replayed == 0
+    assert await store.current_strategic_plan() == snapshot
+    assert await _count(store, "strategic_plan_history") == 1
+
+
+async def test_persistent_execution_cycle_budget_is_monotonic_and_immutable(
+    store: SQLiteMemoryStore,
+) -> None:
+    assert await store.initialize_persistent_cycle_budget(2) == {
+        "max_cycles": 2, "cycles_reserved": 0,
+    }
+    assert await store.reserve_persistent_cycle()
+    assert await store.persistent_cycle_budget() == {"max_cycles": 2, "cycles_reserved": 1}
+    assert await store.reserve_persistent_cycle()
+    assert not await store.reserve_persistent_cycle()
+    assert await store.persistent_cycle_budget() == {"max_cycles": 2, "cycles_reserved": 2}
+    with pytest.raises(MemoryStoreError, match="cannot be changed"):
+        await store.initialize_persistent_cycle_budget(3)
+
+
+async def test_persistent_inference_budget_is_monotonic_immutable_and_persistent(
+    store: SQLiteMemoryStore,
+) -> None:
+    assert await store.initialize_persistent_inference_budget(2) == {
+        "max_inferences": 2, "reservations": 0,
+    }
+    assert await store.initialize_persistent_inference_budget(2) == {
+        "max_inferences": 2, "reservations": 0,
+    }
+    assert await store.reserve_persistent_inference()
+    assert await store.persistent_inference_budget() == {"max_inferences": 2, "reservations": 1}
+    assert await store.reserve_persistent_inference()
+    assert not await store.reserve_persistent_inference()
+    with pytest.raises(MemoryStoreError, match="cannot be changed"):
+        await store.initialize_persistent_inference_budget(3)
+    with pytest.raises(ValueError):
+        await store.initialize_persistent_inference_budget(0)
+    with pytest.raises(ValueError):
+        await store.initialize_persistent_inference_budget(1_000_001)
+
+    path, session_id = store.database_path, store.session_id
+    resumed = await SQLiteMemoryStore.open(
+        path, agent_id="fox-01", session_id=session_id, resume_session=True,
+    )
+    try:
+        assert await resumed.persistent_inference_budget() == {
+            "max_inferences": 2, "reservations": 2,
+        }
+        assert not await resumed.reserve_persistent_inference()
+    finally:
+        await resumed.close()
+
+
+async def test_schema_18_upgrade_adds_inference_budget_table(tmp_path: Path, monkeypatch) -> None:
+    from app.memory import sqlite_store as sqlite_module
+
+    path = tmp_path / "schema-18-inference.sqlite3"
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 18)
+    legacy = await SQLiteMemoryStore.open(path, agent_id="legacy-agent", session_id="legacy-session")
+    await legacy.add_hypothesis("preserved schema 18 memory", 0.5)
+    await legacy.save_world_checkpoint(create_biological_clearing(), revision=0)
+    await legacy.initialize_persistent_cycle_budget(20_000)
+    async with legacy._transaction():
+        await legacy._db.execute(
+            "UPDATE persistent_execution_budgets SET cycles_reserved=12345 WHERE session_id=?",
+            (legacy.session_id,),
+        )
+    no_checkpoint = await SQLiteMemoryStore.open(
+        path, agent_id="legacy-agent", session_id="legacy-no-checkpoint",
+    )
+    await no_checkpoint.initialize_persistent_cycle_budget(7)
+    await no_checkpoint.close()
+    await legacy.close()
+
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 19)
+    upgraded = await SQLiteMemoryStore.open(path, agent_id="legacy-agent", session_id="new-session")
+    try:
+        assert await upgraded.schema_version() == 19
+        async with upgraded._lock:
+            async with upgraded._db.execute(
+                "SELECT count(*) FROM memories WHERE session_id='legacy-session'"
+            ) as cursor:
+                assert (await cursor.fetchone())[0] == 1
+            async with upgraded._db.execute(
+                "SELECT max_inferences,reservations FROM persistent_inference_budgets "
+                "WHERE session_id='legacy-session' AND agent_id='legacy-agent'"
+            ) as cursor:
+                seeded_budget = await cursor.fetchone()
+            async with upgraded._db.execute(
+                "SELECT count(*) FROM persistent_inference_budgets "
+                "WHERE session_id='legacy-no-checkpoint'"
+            ) as cursor:
+                assert (await cursor.fetchone())[0] == 0
+            async with upgraded._db.execute(
+                "SELECT max_cycles,cycles_reserved FROM persistent_execution_budgets "
+                "WHERE session_id='legacy-session'"
+            ) as cursor:
+                historical_budget = await cursor.fetchone()
+            async with upgraded._db.execute(
+                "SELECT revision FROM world_checkpoints WHERE session_id='legacy-session'"
+            ) as cursor:
+                historical_checkpoint = await cursor.fetchone()
+        assert seeded_budget is not None
+        assert (seeded_budget["max_inferences"], seeded_budget["reservations"]) == (10_000, 10_000)
+        assert (historical_budget["max_cycles"], historical_budget["cycles_reserved"]) == (20_000, 12_345)
+        assert historical_checkpoint["revision"] == 0
+        await upgraded._migrate()
+        assert await upgraded.schema_version() == 19
+    finally:
+        await upgraded.close()
+
+
+async def test_persistent_existence_initialization_rolls_back_as_one_unit(
+    store: SQLiteMemoryStore, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    world = create_biological_clearing(environment_id="persistent-init-test")
+    clock = SimulationClock.from_hhmm(
+        session_id=store.session_id, environment_id=world.environment_id,
+    )
+
+    async def fail_checkpoint(*_args, **_kwargs):
+        raise RuntimeError("injected checkpoint failure")
+
+    monkeypatch.setattr(store, "_save_world_checkpoint_unlocked", fail_checkpoint)
+    with pytest.raises(MemoryStoreError, match="rolled back"):
+        await store.initialize_persistent_existence(world, clock, 7, 3)
+    for table in ("simulation_clocks", "world_checkpoints", "persistent_execution_budgets",
+                  "persistent_inference_budgets"):
+        row = await store._fetchone(f"SELECT 1 FROM {table} WHERE session_id=?", (store.session_id,))
+        assert row is None
+
+
+async def test_schema_15_upgrade_adds_budget_table_without_rewriting_history(tmp_path: Path) -> None:
+    path = tmp_path / "schema-15.sqlite3"
+    original = await SQLiteMemoryStore.open(path, agent_id="legacy-agent", session_id="legacy-session")
+    world = create_biological_clearing(environment_id="legacy-environment")
+    await original.save_world_checkpoint(world, revision=0)
+    async with original._transaction():
+        for index in range(2):
+            await original._db.execute(
+                "INSERT INTO cognitive_cycles(cycle_id,agent_id,session_id,started_at,completed_at,status,payload_json) "
+                "VALUES (?,?,?,?,NULL,'completed','{}')",
+                (f"legacy-cycle-{index}", original.agent_id, original.session_id, "2026-01-01T00:00:00+00:00"),
+            )
+    await original.close()
+    no_checkpoint = await SQLiteMemoryStore.open(
+        path, agent_id="no-checkpoint-agent", session_id="no-checkpoint-session",
+    )
+    await no_checkpoint.close()
+    connection = sqlite3.connect(path)
+    connection.execute("DROP TABLE strategic_plan_history")
+    connection.execute("DROP TABLE strategic_plans")
+    connection.execute("DROP TABLE persistent_inference_budgets")
+    connection.execute("DROP TABLE persistent_real_attempts")
+    connection.execute("DROP TABLE persistent_real_operations")
+    connection.execute("DROP TABLE existence_lifecycle_events")
+    connection.execute("DELETE FROM schema_migrations WHERE version=21")
+    connection.execute("DELETE FROM schema_migrations WHERE version=20")
+    connection.execute("DELETE FROM schema_migrations WHERE version=19")
+    connection.execute("DELETE FROM schema_migrations WHERE version=17")
+    connection.execute("DROP TABLE persistent_execution_budgets")
+    connection.execute("DELETE FROM schema_migrations WHERE version=16")
+    connection.execute("DELETE FROM schema_migrations WHERE version=18")
+    connection.execute("PRAGMA user_version=15")
+    connection.commit()
+    connection.close()
+
+    upgraded = await SQLiteMemoryStore.open(path, agent_id="legacy-agent", session_id="new-session")
+    try:
+        assert await upgraded.schema_version() == CURRENT_SCHEMA_VERSION
+        async with upgraded._lock:
+            async with upgraded._db.execute(
+                "SELECT session_id,metadata_json FROM simulation_sessions WHERE session_id='legacy-session'"
+            ) as cursor:
+                legacy_session = await cursor.fetchone()
+            async with upgraded._db.execute(
+                "SELECT max_cycles,cycles_reserved FROM persistent_execution_budgets WHERE session_id='legacy-session'"
+            ) as cursor:
+                migrated_budget = await cursor.fetchone()
+        assert legacy_session is not None
+        assert legacy_session["metadata_json"] == '{"source":"local-simulation"}'
+        assert migrated_budget is not None
+        assert (migrated_budget["max_cycles"], migrated_budget["cycles_reserved"]) == (100_000, 2)
+        async with upgraded._lock:
+            async with upgraded._db.execute(
+                "SELECT 1 FROM persistent_execution_budgets WHERE session_id='no-checkpoint-session'"
+            ) as cursor:
+                assert await cursor.fetchone() is None
+    finally:
+        await upgraded.close()
+
+
+async def test_world_checkpoint_is_session_scoped_revisioned_and_idempotent(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "world-checkpoint.sqlite3"
+    store = await SQLiteMemoryStore.open(path, agent_id="checkpoint-fox", session_id="checkpoint-session")
+    try:
+        world = create_biological_clearing(environment_id="checkpoint-environment")
+        initial = await store.save_world_checkpoint(world, revision=0)
+        assert initial["revision"] == 0
+        assert initial["payload"] == world.checkpoint_payload()
+        assert await store.save_world_checkpoint(world, revision=0) == initial
+        assert await store.load_world_checkpoint("checkpoint-environment") == initial
+        incompatible = create_biological_clearing(
+            environment_id="checkpoint-environment",
+            biology=BiologyConfig(resource_units_per_action=2),
+        )
+        with pytest.raises(MemoryStoreError, match="content"):
+            await store.load_world_checkpoint(
+                "checkpoint-environment", incompatible.content_fingerprint(),
+            )
+
+        world.execute({"kind": "wait", "parameters": {"ticks": 2}})
+        updated = await store.save_world_checkpoint(world, revision=1)
+        assert updated["revision"] == 1
+        with pytest.raises(MemoryStoreError, match="stale"):
+            await store.save_world_checkpoint(world, revision=0)
+        with pytest.raises(MemoryStoreError, match="environment"):
+            await store.load_world_checkpoint("other-environment")
+
+        other = await SQLiteMemoryStore.open(
+            path, agent_id="checkpoint-fox", session_id="history-without-checkpoint"
+        )
+        try:
+            assert await other.load_world_checkpoint("checkpoint-environment") is None
+        finally:
+            await other.close()
+    finally:
+        await store.close()
+
+
+async def test_world_checkpoint_rejects_same_revision_with_different_content(
+    store: SQLiteMemoryStore,
+) -> None:
+    world = create_biological_clearing()
+    await store.save_world_checkpoint(world, revision=4)
+    world.execute({"kind": "wait", "parameters": {"ticks": 1}})
+    with pytest.raises(MemoryStoreError, match="conflicts"):
+        await store.save_world_checkpoint(world, revision=4)
+
+
+async def test_v13_time_migration_preserves_history_without_assigning_clock(
+    tmp_path: Path, monkeypatch,
+) -> None:
+    from app.memory import sqlite_store as sqlite_module
+
+    path = tmp_path / "legacy-v13-time.sqlite3"
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 13)
+    historical = await SQLiteMemoryStore.open(path, agent_id="legacy-v13-fox", session_id="history-v13")
+    assert await historical.record_action_result(_observe(create_experimental_clearing())) == 1
+    await historical.close()
+
+    monkeypatch.setattr(sqlite_module, "CURRENT_SCHEMA_VERSION", 14)
+    current = await SQLiteMemoryStore.open(path, agent_id="legacy-v13-fox", session_id="new-v14-session")
+    try:
+        assert await current.schema_version() == 14
+        assert await _count(current, "action_events") == 1
+        assert await current.simulation_clock_state() is None
+        async with current._lock:
+            async with current._db.execute(
+                "SELECT session_id FROM simulation_sessions WHERE session_id='history-v13'"
+            ) as cursor:
+                assert await cursor.fetchone() is not None
+            async with current._db.execute(
+                "SELECT count(*) FROM simulation_clocks"
+            ) as cursor:
+                assert (await cursor.fetchone())[0] == 0
+    finally:
+        await current.close()
 
 
 async def test_v11_spatial_scope_migration_is_additive_idempotent_and_rolls_back(
@@ -494,7 +973,7 @@ async def test_independent_connections_do_not_replay_initial_migrations(tmp_path
         SQLiteMemoryStore.open(path, session_id="b" * 32),
     )
     try:
-        assert [await store.schema_version() for store in stores] == [13, 13]
+        assert [await store.schema_version() for store in stores] == [CURRENT_SCHEMA_VERSION, CURRENT_SCHEMA_VERSION]
     finally:
         await asyncio.gather(*(store.close() for store in stores))
 

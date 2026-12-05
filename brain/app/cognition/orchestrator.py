@@ -3,13 +3,19 @@
 import asyncio
 import json
 import logging
-from collections.abc import Callable
+import math
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime
 from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 from pydantic import ValidationError
 
 from app.cognition.models import CognitiveDecision, CycleRecord
+from app.cognition.plans import (
+    PLAN_ACTION_AVAILABLE, PLAN_ACTION_SUCCEEDED, PLAN_CRITICAL_GOAL_CHANGED,
+    PLAN_NEW_DISCOVERY, PLAN_TARGET_UNAVAILABLE, StrategicPlan,
+    StrategicPlanHistoryEntry, StrategicPlanStep,
+)
 from app.cognition.motivation import (
     Evidence, ExternalObjective, Goal, GoalKind, Lifecycle, MotivationConfig,
     motivation_goals, satisfied, select_goal,
@@ -17,33 +23,125 @@ from app.cognition.motivation import (
 from app.config import Settings
 from app.memory.sqlite_store import MemoryStoreError, SQLiteMemoryStore
 from app.memory.learning import build_learning_context
-from app.providers.base import AIProvider
+from app.providers.base import AIProvider, RealExecutionBlocked
 from app.providers.nvidia_nim import ProviderConfigurationError, ProviderRequestError
-from app.schemas.contracts import ActionErrorCode, ActionStatus, WaitActionRequest, WorldPosition
+from app.schemas.contracts import (
+    ACTION_REQUEST_ADAPTER, ActionErrorCode, ActionStatus, WaitActionRequest, WorldPosition,
+)
+from app.perception.sensor import bearing_from, distance_between, relative_bearing
 from app.simulation.biology import BiologyState
+from app.simulation.clock import SimulationClock
 from app.simulation.world import SimulationWorld
 
 logger = logging.getLogger(__name__)
 _ALLOWED_ACTIONS = {"observe", "inspect", "approach", "wait", "drink", "eat", "rest"}
+_INVALID_RESPONSE_MESSAGES = {
+    "ResponseTruncated": "Resposta truncada pelo limite de saída.",
+    "EmptyFinalResponse": "Resposta final vazia.",
+    "InvalidJSON": "JSON inválido.",
+    "InvalidJSONTopLevel": "Resposta JSON incompatível; esperado um objeto.",
+    "MissingRequiredDecisionFields": "Campos obrigatórios ausentes na decisão.",
+    "InvalidProviderEnvelope": "Envelope da resposta incompatível.",
+    "InvalidProviderResponse": "Resposta do provedor incompatível.",
+    "CognitiveDecisionValidationError": "Contrato da decisão incompatível.",
+    "InvalidCognitiveDecision": "Decisão cognitiva inválida.",
+    "InvalidDecisionType": "Tipo da decisão incompatível.",
+    "StrategicPlanValidationError": "Plano incompatível com as opções autorizadas.",
+}
+
+
+class StrategicPlanValidationError(ValueError):
+    """A model-proposed plan is not authorized by its current decision context."""
+
+
+def _action_parameter_errors(kind: str, parameters: object) -> list[str]:
+    try:
+        ACTION_REQUEST_ADAPTER.validate_python({"kind": kind, "parameters": parameters})
+    except ValidationError as exc:
+        return sorted({
+            ".".join(str(part) for part in item.get("loc", ()))[:120]
+            for item in exc.errors(include_url=False)
+        })[:16]
+    return []
 
 
 def _decision_action_is_available(
     kind: str, parameters: object, options: list[dict[str, object]]
 ) -> bool:
-    if not isinstance(parameters, dict):
+    if not isinstance(parameters, dict) or _action_parameter_errors(kind, parameters):
         return False
     target = parameters.get("target")
     target_id = target.get("object_id") if isinstance(target, dict) else None
     position = parameters.get("position")
     memory_object_id = parameters.get("memory_object_id")
+    heading_degrees = parameters.get("heading_degrees")
     return any(
         option.get("available") is True
         and option.get("kind") == kind
         and (option.get("target") or {}).get("object_id") == target_id
         and option.get("position") == position
         and option.get("memory_object_id") == memory_object_id
+        and option.get("heading_degrees") == heading_degrees
         for option in options
         if isinstance(option.get("target") or {}, dict)
+    )
+
+
+def _planned_action_matches_step(kind: str, parameters: dict[str, object],
+                                 options: list[dict[str, object]], *, future: bool) -> bool:
+    if _decision_action_is_available(kind, parameters, options):
+        return True
+    if not future or kind not in {"drink", "eat", "inspect"}:
+        return False
+    target = parameters.get("target")
+    target_id = target.get("object_id") if isinstance(target, dict) else None
+    return any(
+        item.get("kind") == kind
+        and (item.get("target") or {}).get("object_id") == target_id
+        and item.get("reason_code") == ActionErrorCode.OUT_OF_REACH.value
+        for item in options
+        if isinstance(item.get("target") or {}, dict)
+    )
+
+
+def _build_strategic_plan(decision: CognitiveDecision, *, tick: int,
+                          options: list[dict[str, object]], provider_id: str,
+                          cycle_id: UUID, goal_kind: str | None,
+                          visible_resources: list[dict[str, object]]) -> StrategicPlan | None:
+    if decision.plan is None:
+        return None
+    first = decision.plan[0].action
+    if first.kind != decision.action.kind or first.parameters != decision.action.parameters:
+        raise StrategicPlanValidationError("plan-first-step-mismatch")
+    resource_ids = {
+        item.get("object_id") for item in visible_resources
+        if isinstance(item, dict) and item.get("available") is True
+        and item.get("type") in {"water", "food"}
+    }
+    steps: list[StrategicPlanStep] = []
+    for index, proposal in enumerate(decision.plan):
+        action = proposal.action
+        target = action.parameters.get("target")
+        target_id = target.get("object_id") if isinstance(target, dict) else None
+        if not _planned_action_matches_step(
+            action.kind, action.parameters, options, future=index > 0
+        ):
+            raise StrategicPlanValidationError("plan-step-not-authorized")
+        if action.kind in {"drink", "eat"} and target_id not in resource_ids:
+            raise StrategicPlanValidationError("plan-resource-not-observed")
+        steps.append(StrategicPlanStep(
+            index=index, action=action.kind, parameters=action.parameters,
+            preconditions=[PLAN_ACTION_AVAILABLE],
+            completion_criteria=[PLAN_ACTION_SUCCEEDED],
+            interruption_criteria=[PLAN_TARGET_UNAVAILABLE, PLAN_NEW_DISCOVERY,
+                                    PLAN_CRITICAL_GOAL_CHANGED],
+        ))
+    return StrategicPlan(
+        plan_id=uuid4().hex, objective=decision.objective,
+        declared_intention=decision.declared_intention, max_actions=len(steps),
+        actions=steps, created_tick=tick, updated_tick=tick,
+        provenance={"provider_id": provider_id, "cycle_id": str(cycle_id),
+                    "goal_kind": goal_kind, "source": "cognitive_decision"},
     )
 
 
@@ -54,7 +152,9 @@ class CognitiveOrchestrator:
         execute_fallback_on_error: bool = True,
         event_publisher: Callable[[str, str, dict[str, object]], object] | None = None,
         persist_provider_context: bool = False,
+        inference_reserver: Callable[[], Awaitable[bool]] | None = None,
         context_guidance: str | None = None,
+        action_admission: Callable[[str, dict[str, object]], Awaitable[bool]] | None = None,
     ) -> None:
         self.world = world
         self.memory = memory
@@ -64,11 +164,71 @@ class CognitiveOrchestrator:
         self.execute_fallback_on_error = execute_fallback_on_error
         self.event_publisher = event_publisher
         self.persist_provider_context = persist_provider_context
+        self.inference_reserver = inference_reserver
         self.context_guidance = context_guidance
+        self.action_admission = action_admission
         self._model_calls = 0
         self._rejected_actions: set[str] = set()
         self._execution_lock = asyncio.Lock()
         self._recovery_required = False
+        self._simulation_clock: SimulationClock | None = None
+        self._clock_revision = 0
+        self._clock_last_action_id: str | None = None
+        self._clock_last_cycle_id: str | None = None
+        self._clock_last_duration_us = 0
+        self._clock_initialized = False
+
+    async def _ensure_simulation_clock(self) -> None:
+        if self._clock_initialized:
+            return
+        initial = SimulationClock.from_hhmm(
+            session_id=self.memory.session_id,
+            environment_id=self.world.environment_id,
+            **self.settings.simulation_clock_options(),
+        )
+        record = await self.memory.initialize_simulation_clock(initial)
+        if record is not None:
+            checkpoint = await self.memory.load_world_checkpoint(
+                self.world.environment_id, self.world.content_fingerprint()
+            )
+            if checkpoint is not None:
+                if not self.memory.is_new_session and not self.memory.resume_session:
+                    raise MemoryStoreError(
+                        "Existing session requires an explicit checkpoint resume request."
+                    )
+                self.world.restore_checkpoint(checkpoint["payload"])
+                if self.memory.resume_session:
+                    await self.memory.activate_resumed_session()
+            elif self.memory.is_new_session:
+                await self.memory.save_world_checkpoint(self.world, revision=0)
+            else:
+                raise MemoryStoreError(
+                    "This historical session has no world checkpoint and cannot be resumed safely."
+                )
+            self._simulation_clock = SimulationClock.from_dict(record)
+            self._clock_revision = int(record["revision"])
+            self._clock_last_action_id = record["last_action_id"]
+            self._clock_last_cycle_id = record["last_cycle_id"]
+            self._clock_last_duration_us = int(record["last_action_duration_us"])
+        elif self.memory.is_new_session:
+            await self.memory.save_world_checkpoint(self.world, revision=0)
+        elif self.memory.resume_session:
+            raise MemoryStoreError(
+                "This historical session has no authoritative clock and cannot be resumed."
+            )
+        self._clock_initialized = True
+
+    def _clock_snapshot(self, *, action_id: str | None = None, cycle_id: str | None = None,
+                        duration_us: int | None = None) -> dict[str, object] | None:
+        if self._simulation_clock is None:
+            return None
+        return self._simulation_clock.snapshot(
+            revision=self._clock_revision + (1 if duration_us is not None else 0),
+            last_action_id=action_id if duration_us is not None else self._clock_last_action_id,
+            last_cycle_id=cycle_id if duration_us is not None else self._clock_last_cycle_id,
+            last_action_duration_us=(duration_us if duration_us is not None
+                                     else self._clock_last_duration_us),
+        )
 
     def _publish(self, event_type: str, cycle: CycleRecord, payload: dict[str, object]) -> None:
         """Fan out audit-safe facts; transport failures never fail cognitive execution."""
@@ -142,6 +302,7 @@ class CognitiveOrchestrator:
                 "Session requires restart/recovery after an ambiguous action commit; no action was retried."
             )
         self._model_calls = 0
+        await self._ensure_simulation_clock()
         started = datetime.now(UTC)
         cycle_id = cycle_id or uuid4()
         state = self.world.perceive()
@@ -167,6 +328,10 @@ class CognitiveOrchestrator:
             episode_limit, session_id=self.memory.session_id, experiment_id=self.experiment_id,
             include_continuity=self.memory.learning_continuity_id is not None,
         )) if episode_limit else []
+        # Keep every movement in durable memory; routine position updates are not useful
+        # as independent strategic evidence in the next provider context.
+        episodes = [item for item in episodes
+                    if not ("from" in item.payload and "to" in item.payload)]
         episode_count = await self.memory.count_recent_experiences(
             session_id=self.memory.session_id, experiment_id=self.experiment_id,
             include_continuity=self.memory.learning_continuity_id is not None,
@@ -224,7 +389,7 @@ class CognitiveOrchestrator:
         availability_payload = [
             item.model_dump(
                 mode="json",
-                include={"kind", "target", "position", "memory_object_id", "available",
+                include={"kind", "target", "position", "memory_object_id", "heading_degrees", "available",
                          "distance_m", "required_reach_m", "reason_code"},
             )
             for item in action_availability
@@ -233,26 +398,117 @@ class CognitiveOrchestrator:
         for place in spatial_context["known_places"]:
             if place["object_id"] in currently_visible or place["object_id"] == "fox-01":
                 continue
-            dx, dy = place["x"] - state.fox_position.x, place["y"] - state.fox_position.y
-            distance = (dx * dx + dy * dy) ** 0.5
-            if distance <= 1e-6:
+            remembered_position = WorldPosition(x=place["x"], y=place["y"])
+            waypoint = self.world.remembered_approach_waypoint(
+                state.fox_position, remembered_position,
+            )
+            if waypoint is None:
                 continue
-            step = min(self.world.navigation_step_m, distance)
             availability_payload.append({
                 "kind": "approach", "target": None,
-                "position": {"x": state.fox_position.x + dx * step / distance,
-                             "y": state.fox_position.y + dy * step / distance},
+                "position": waypoint.model_dump(mode="json"),
                 "memory_object_id": place["object_id"], "available": True,
-                "distance_m": distance, "required_reach_m": None, "reason_code": None,
+                "memory_kind": place["kind"],
+                "distance_m": distance_between(state.fox_position, remembered_position),
+                "required_reach_m": self.world.interaction_reach_m, "reason_code": None,
                 "remembered": True, "stale": place["stale"],
             })
-        for waypoint in self.world.exploration_waypoints():
+        visited_positions = [
+            WorldPosition(x=place["x"], y=place["y"])
+            for place in spatial_context["visited_positions"]
+        ]
+        if any(item.kind == "observe" and item.available for item in action_availability):
+            for heading in range(-180, 180, 45):
+                observed = sum(
+                    distance_between(state.fox_position, place) <= self.world.sensor_max_distance_m
+                    and abs(relative_bearing(
+                        heading, bearing_from(state.fox_position, place)
+                    )) <= self.world.sensor_fov_degrees / 2
+                    for place in visited_positions
+                    if distance_between(state.fox_position, place) > 0.5
+                )
+                availability_payload.append({
+                    "kind": "observe", "target": None, "heading_degrees": heading,
+                    "available": True, "scan": True, "scan_rank": observed,
+                })
+        for rank, waypoint in enumerate(self.world.exploration_waypoints(visited_positions)):
             position = waypoint.model_dump(mode="json")
             availability_payload.append({
                 "kind": "approach", "target": None, "position": position,
                 "memory_object_id": None, "available": True, "distance_m": self.world.navigation_step_m,
                 "required_reach_m": None, "reason_code": None, "exploration": True,
+                "exploration_rank": rank,
             })
+        if (self.world.can_exert
+                and not any(item.get("exploration") is True for item in availability_payload)):
+            seen_visits: set[tuple[float, float]] = set()
+            for place in spatial_context["visited_positions"]:
+                x, y = round(float(place["x"]), 3), round(float(place["y"]), 3)
+                point_key = (x, y)
+                if point_key in seen_visits:
+                    continue
+                seen_visits.add(point_key)
+                if len(seen_visits) > 3:
+                    break
+                remembered = WorldPosition(x=x, y=y)
+                waypoint = self.world.remembered_approach_waypoint(state.fox_position, remembered)
+                if waypoint is None:
+                    continue
+                memory_id = f"visited-{int(place['tick'])}-{round(x * 1000)}-{round(y * 1000)}"
+                availability_payload.append({
+                    "kind": "approach", "target": None,
+                    "position": waypoint.model_dump(mode="json"),
+                    "memory_object_id": memory_id, "available": True,
+                    "distance_m": distance_between(state.fox_position, remembered),
+                    "required_reach_m": None, "reason_code": None,
+                    "remembered_visit": True,
+                })
+        active_plan_data = await self.memory.current_strategic_plan()
+        active_plan = StrategicPlan.model_validate(active_plan_data) if active_plan_data else None
+        planned_action: dict[str, object] | None = None
+        if active_plan is not None and active_plan.status == "active":
+            if active_plan.index >= len(active_plan.actions):
+                raise MemoryStoreError("Active strategic plan has no current step.")
+            previous_cycle = await self.memory.list_cognitive_cycles(limit=1, session_id=self.memory.session_id)
+            newly_discovered = bool(previous_cycle and previous_cycle[0].discoveries)
+            step = active_plan.actions[active_plan.index]
+            executable_criteria = {
+                PLAN_ACTION_AVAILABLE, PLAN_ACTION_SUCCEEDED, PLAN_TARGET_UNAVAILABLE,
+                PLAN_NEW_DISCOVERY, PLAN_CRITICAL_GOAL_CHANGED,
+            }
+            legacy_criteria = not (set(step.preconditions + step.completion_criteria
+                                       + step.interruption_criteria) & executable_criteria)
+            interrupt_on_discovery = legacy_criteria or PLAN_NEW_DISCOVERY in step.interruption_criteria
+            interrupt_on_goal_change = (legacy_criteria
+                                        or PLAN_CRITICAL_GOAL_CHANGED in step.interruption_criteria)
+            plan_goal = active_plan.provenance.get("goal_kind")
+            urgent_goal_changed = any(
+                item.get("critical") is True and item.get("kind") != plan_goal
+                for item in motivation_snapshot if isinstance(item, dict)
+            ) if interrupt_on_goal_change else False
+            action_available = _decision_action_is_available(
+                step.action, step.parameters, availability_payload,
+            )
+            should_interrupt = (
+                (interrupt_on_goal_change and urgent_goal_changed)
+                or (interrupt_on_discovery and newly_discovered)
+                or not action_available
+            )
+            if not should_interrupt:
+                planned_action = {"kind": step.action, "parameters": step.parameters}
+            else:
+                reason = ("Uma motivação crítica alterou o objetivo." if urgent_goal_changed and interrupt_on_goal_change else
+                          "Uma nova descoberta exige reavaliação." if newly_discovered and interrupt_on_discovery else
+                          "A etapa deixou de estar disponível na percepção atual.")
+                active_plan = StrategicPlan.model_validate(await self.memory.save_strategic_plan(
+                    active_plan.model_copy(update={
+                        "status": "interrupted", "updated_tick": state.tick,
+                        "history": [*active_plan.history, StrategicPlanHistoryEntry(
+                            tick=state.tick, event="interrupted", index=active_plan.index,
+                            details=reason,
+                        )][-100:],
+                    })
+                ))
         learning_topics: set[str] = set()
         if motivation_kind == "hydration":
             learning_topics.add("hydration")
@@ -301,23 +557,26 @@ class CognitiveOrchestrator:
             }
             for item in recent_cycles if item.status == "rejected"
         ][-action_history_limit:]
+        informative_cycles = [item for item in recent_cycles
+                              if item.status not in {"started", "execution_started"}
+                              and (item.action_kind != "approach"
+                                   or item.status == "rejected" or item.discoveries)]
+        if (recent_cycles and recent_cycles[-1].action_kind == "approach"
+                and recent_cycles[-1].status not in {"started", "execution_started"}
+                and recent_cycles[-1] not in informative_cycles):
+            informative_cycles.append(recent_cycles[-1])
         prior_action_results = [
             {
-                "cycle_id": str(item.cycle_id), "objective": item.objective,
-                "action": {"kind": item.action_kind, "parameters": item.action_parameters},
+                "action": {"kind": item.action_kind,
+                           "parameters": item.action_parameters},
                 "status": item.result_status or item.status,
                 "error_code": item.result_error_code, "result": item.result_error,
-                "biological_transition": item.biological_transition,
+                "simulation_time": item.simulation_time,
                 "result_perception": (
                     {
-                        "tick": item.result_perception.tick,
                         "fox_position": item.result_perception.fox_position.model_dump(mode="json"),
-                        "visible_objects": [
-                            {"object_id": obj.object_ref.object_id, "distance_m": obj.distance_m}
-                            for obj in item.result_perception.visible_objects
-                        ],
                     }
-                    if item.result_perception is not None else None
+                    if item.action_kind in {"observe", "approach"} and item.result_perception is not None else None
                 ),
                 "discoveries": [
                     {"object_id": discovery.get("object_ref", {}).get("object_id"),
@@ -325,12 +584,11 @@ class CognitiveOrchestrator:
                     for discovery in item.discoveries
                 ],
             }
-            for item in recent_cycles
-            if item.status not in {"started", "execution_started"}
+            for item in informative_cycles[-4:]
         ]
         remembered_places = []
         for place in spatial_context["known_places"]:
-            if place["object_id"] in currently_visible:
+            if not self.world.can_exert or place["object_id"] in currently_visible:
                 continue
             remembered = {**place, "source": "spatial_memory",
                           "availability_currently_known": not place["stale"]}
@@ -352,14 +610,20 @@ class CognitiveOrchestrator:
             "active_goal": active_goal,
             "motivations": motivation_snapshot,
             "recent_experiences": [x.content for x in episodes],
+            "memory_summaries": (
+                [f"Hipótese pendente: {item.statement}" for item in hypotheses]
+                + [f"Descoberta: {item.discovery.property.description}" for item in discoveries]
+            ),
             "recent_biological_events": biological_events,
             "related_discoveries": [x.discovery.model_dump(mode="json") for x in discoveries],
             "pending_hypotheses": [x.statement for x in hypotheses],
             "available_actions": availability_payload,
+            "navigation_step_m": self.world.navigation_step_m,
+            "active_plan": (active_plan.model_dump(mode="json")
+                            if active_plan is not None and active_plan.status == "active" else None),
             "previously_rejected_actions": rejected_action_history,
             "prior_action_results": prior_action_results,
             "memory_context": memory_context,
-            "memory_summaries": memory_summaries,
             "learning": learning_context,
             "spatial_memory": {
                 "environment_id": self.world.environment_id,
@@ -369,28 +633,26 @@ class CognitiveOrchestrator:
         if self.context_guidance:
             context["experiment_guidance"] = self.context_guidance
         instruction = (
-            "Retorne exatamente um objeto JSON, sem Markdown, com estes campos: "
-            '"objective" (string), "action" (objeto com "kind" e "parameters"), '
-            '"operational_rationale" (string) e "hypothesis" (null ou objeto com '
-            '"statement" string, "confidence" número de 0 a 1, "object_id" string ou null). '
-            "Não acrescente outros campos. Escolha somente uma opção de available_actions marcada "
-            '"available":true e use exatamente seu kind e target. Opções indisponíveis não podem '
-            "ser executadas. Se o objetivo exigir uma ação indisponível, escolha por conta própria "
-            "uma ação intermediária disponível, por exemplo approach a um alvo visível antes de "
-            "inspect. Considere distance_m e required_reach_m; não repita uma ação rejeitada sem "
-            "mudança observável. Considere prior_action_results. Não invente alvos. "
-            "kind deve corresponder exatamente às opções disponíveis, incluindo ações biológicas quando habilitadas. "
-            "inspect exige parameters.target.object_id de um objeto visível; approach exige "
-            "parameters.target.object_id visível, uma opção disponível de navegação lembrada "
-            "com position/memory_object_id correspondentes, ou uma opção disponível marcada "
-            "exploration; não invente coordenadas; "
-            "observe aceita target.object_id visível ou parâmetros vazios; wait aceita ticks "
-            "inteiro de 1 a 100. A percepção pode incluir estado fisiológico e recursos visíveis; "
-            "trate medidas fisiológicas como estados internos simulados, não emoções. Não invente "
-            "recursos ou localizações ocultas. Escolha um objetivo curto e uma única ação. Não afirme fatos "
-            "além da percepção/evidências; hipótese não é fato. Motivações e prioridades "
-            "descrevem necessidades e objetivos, mas não determinam a ação; escolha por conta "
-            "própria uma estratégia disponível e segura.\nCONTEXTO:\n"
+            "Retorne um único JSON compacto, sem Markdown. Campos obrigatórios: objective (objetivo/estratégia "
+            "em linguagem clara, não o nome de uma ação), action {kind, parameters} e operational_rationale "
+            "(justificativa declarada curta). Inclua declared_intention: um relato natural de até 180 caracteres "
+            "sobre o que pretende fazer; não inclua raciocínio interno. hypothesis é opcional. Quando a estratégia "
+            "se beneficiar de mais de uma operação, inclua plan com 2 a 4 etapas (máximo absoluto 8); a primeira "
+            "deve ser exatamente a action escolhida. Não crie etapas para preencher o limite. O backend persiste "
+            "o plano e revalida cada etapa antes de executá-la; descoberta, necessidade crítica, alvo indisponível "
+            "ou mudança de percepção podem interrompê-lo. "
+            'Exemplo estrutural de scan: {"objective":"Explorar o entorno perceptível",'
+            '"declared_intention":"Quero observar melhor esta área.","action":{"kind":"observe",'
+            '"parameters":{"heading_degrees":0}},"operational_rationale":"A área ainda não foi observada."}. '
+            "Para observe, heading_degrees é campo direto de parameters; nunca o coloque dentro de target. "
+            "Para alvo, use parameters.target.object_id. Use exatamente uma opção disponível em "
+            "available_actions e os nomes/valores de seus campos. Não invente alvos, posições, recursos "
+            "ou fatos ocultos. Se uma opção não estiver disponível, escolha outra ação segura que esteja. "
+            "Separe motivação (necessidade), objetivo ativo (resultado desejado), intenção (relato breve), "
+            "estratégia/plano (abordagem limitada), ação (operação atual) e resultado (somente confirmação do backend). "
+            "Preserve o objetivo ativo; não o substitua por instruções técnicas como escolher uma ação. Considere "
+            "distância, alcance, percepção, motivações, memórias e consequências anteriores. "
+            "A percepção global do operador não é conhecimento do agente.\nCONTEXTO:\n"
         )
         prompt = self._fit_context_prompt(context, instruction)
         without_behavior = dict(context)
@@ -444,6 +706,7 @@ class CognitiveOrchestrator:
         base = CycleRecord(
             cycle_id=cycle_id, agent_id=self.memory.agent_id, session_id=self.memory.session_id,
             started_at=started, status="started", perception_tick=state.tick, perception=state,
+            simulation_time=self._clock_snapshot(),
             provider_id=getattr(self.provider, "provider_id", type(self.provider).__name__),
             memories_used=memories_used, memory_summaries=memory_summaries,
             memory_context=memory_context,
@@ -452,6 +715,9 @@ class CognitiveOrchestrator:
             action_availability=availability_payload,
             rejected_action_history=rejected_action_history,
             active_goal=active_goal,
+            strategic_plan_id=(active_plan.plan_id if active_plan and active_plan.status == "active" else None),
+            strategic_plan_step=(active_plan.index if active_plan and active_plan.status == "active" else None),
+            strategic_plan_status=(active_plan.status if active_plan else None),
             motivation_snapshot=motivation_snapshot,
             goal_transitions=goal_transitions,
             learning_context=learning_context,
@@ -466,6 +732,7 @@ class CognitiveOrchestrator:
             "available_actions": availability_payload, "memories": memory_context,
             "objective": goal,
             "active_goal": active_goal,
+            "simulation_time": base.simulation_time,
             "motivations": motivation_snapshot,
             "behavior_profile": behavior_compact,
         })
@@ -480,14 +747,46 @@ class CognitiveOrchestrator:
         })
 
         decision: CognitiveDecision | None = None
+        proposed_plan: StrategicPlan | None = None
         status = "completed"
+        diagnostic_type = "ProviderFailure"
+        diagnostic_fields: list[str] = []
         try:
-            self._model_calls += 1
-            bind_cycle = getattr(self.provider, "bind_cycle", None)
-            if bind_cycle is not None:
-                bind_cycle(str(cycle_id))
-            completion = await self.provider.complete(prompt)
-            decision = CognitiveDecision.model_validate_json(completion.final_response)
+            if planned_action is not None and active_plan is not None:
+                decision = CognitiveDecision(
+                    objective=active_plan.objective,
+                    declared_intention=active_plan.declared_intention,
+                    action={"kind": planned_action["kind"],
+                            "parameters": planned_action["parameters"]},
+                    operational_rationale="Execução da próxima etapa persistida, revalidada pela percepção atual.",
+                )
+            else:
+                if self.inference_reserver is not None and not await self.inference_reserver():
+                    exhausted = base.model_copy(update={
+                        "completed_at": datetime.now(UTC),
+                        "status": "budget_exhausted",
+                        "result_error_code": "inference_budget_exhausted",
+                        "result_error": "Limite persistente de inferências atingido; nenhuma chamada foi feita.",
+                        "simulation_time": self._clock_snapshot(),
+                    })
+                    await self.memory.save_cognitive_cycle(exhausted)
+                    self._publish("cycle.completed", exhausted, {
+                        "cycle_id": str(cycle_id), "status": exhausted.status,
+                        "stop_reason": "inference_budget_exhausted",
+                    })
+                    return exhausted
+                self._model_calls += 1
+                bind_cycle = getattr(self.provider, "bind_cycle", None)
+                if bind_cycle is not None:
+                    bind_cycle(str(cycle_id))
+                completion = await self.provider.complete(prompt)
+                decision = CognitiveDecision.model_validate_json(completion.final_response)
+                proposed_plan = _build_strategic_plan(
+                    decision, tick=state.tick, options=availability_payload,
+                    provider_id=getattr(self.provider, "provider_id", type(self.provider).__name__),
+                    cycle_id=cycle_id, goal_kind=motivation_kind,
+                    visible_resources=state.resources,
+                )
         except asyncio.CancelledError:
             base.status = "interrupted"
             base.completed_at = datetime.now(UTC)
@@ -497,11 +796,31 @@ class CognitiveOrchestrator:
         except (ProviderRequestError, ProviderConfigurationError):
             status = "provider_error"
             logger.warning("Ciclo cognitivo: provedor indisponível; fallback wait.")
+        except RealExecutionBlocked:
+            decision = None
+            proposed_plan = None
+            if getattr(self.provider, "last_limit_reason", None):
+                status = "budget_exhausted"
+                diagnostic_type = "PersistentRealBudgetExceeded"
+                logger.info("Ciclo cognitivo encerrado pelo limite do orçamento antes do transporte.")
+            else:
+                status = "provider_error"
+                diagnostic_type = "RealExecutionBlocked"
+                logger.warning("Ciclo cognitivo bloqueado pela autorização; nenhuma ação será executada.")
         except (ValidationError, ValueError, TypeError) as exc:
+            decision = None
+            proposed_plan = None
             status = "invalid_response"
+            diagnostic_type = (
+                "StrategicPlanValidationError" if isinstance(exc, StrategicPlanValidationError)
+                else "CognitiveDecisionValidationError" if isinstance(exc, ValidationError)
+                else "InvalidDecisionType" if isinstance(exc, TypeError)
+                else "InvalidCognitiveDecision"
+            )
+            fields: list[str] = []
             if isinstance(exc, ValidationError):
                 if hasattr(self.provider, "last_validation_error_type") and self.provider.last_validation_error_type is None:
-                    self.provider.last_validation_error_type = type(exc).__name__
+                    self.provider.last_validation_error_type = diagnostic_type
                 if hasattr(self.provider, "last_validation_fields"):
                     fields = sorted({
                         ".".join(str(part) for part in item.get("loc", ()))[:120]
@@ -509,28 +828,57 @@ class CognitiveOrchestrator:
                     })[:16]
                     if not self.provider.last_validation_fields:
                         self.provider.last_validation_fields = fields
+            elif hasattr(self.provider, "last_validation_error_type") and self.provider.last_validation_error_type is None:
+                self.provider.last_validation_error_type = diagnostic_type
+            diagnostic_fields = fields
             mark_invalid = getattr(self.provider, "mark_decision_invalid", None)
             if mark_invalid is not None:
-                await mark_invalid()
-            logger.warning("Ciclo cognitivo: decisão inválida.")
+                await mark_invalid(error_type=diagnostic_type)
+            logger.warning("Ciclo cognitivo: resposta inválida (%s).", diagnostic_type)
         except Exception as exc:
+            decision = None
+            proposed_plan = None
             status = "provider_error"
             logger.warning("Ciclo cognitivo: falha no provedor (type=%s); fallback wait.", type(exc).__name__)
 
-        if decision is None and not self.execute_fallback_on_error:
+        if decision is None and (not self.execute_fallback_on_error or status == "budget_exhausted"):
             final = base.model_copy(update={
                 "completed_at": datetime.now(UTC), "status": status,
-                "provider_latency_ms": getattr(self.provider, "last_latency_ms", None),
-                "token_usage": getattr(self.provider, "last_token_usage", None),
-                "finish_reason": getattr(self.provider, "last_finish_reason", None),
-                "validation_error_type": getattr(self.provider, "last_validation_error_type", None),
-                "validation_fields": getattr(self.provider, "last_validation_fields", None) or [],
-                "response_length": getattr(self.provider, "last_response_length", None),
-                "provider_error_type": getattr(self.provider, "last_error_type", None),
+                "provider_latency_ms": (None if status == "budget_exhausted"
+                                        else getattr(self.provider, "last_latency_ms", None)),
+                "token_usage": (None if status == "budget_exhausted"
+                                else getattr(self.provider, "last_token_usage", None)),
+                "finish_reason": (None if status == "budget_exhausted"
+                                  else getattr(self.provider, "last_finish_reason", None)),
+                "validation_error_type": (
+                    None if status == "budget_exhausted" else
+                    getattr(self.provider, "last_validation_error_type", None) or diagnostic_type
+                ),
+                "validation_fields": ([] if status == "budget_exhausted" else
+                                      getattr(self.provider, "last_validation_fields", None) or diagnostic_fields),
+                "response_length": (None if status == "budget_exhausted"
+                                    else getattr(self.provider, "last_response_length", None)),
+                "provider_error_type": (None if status == "budget_exhausted"
+                                        else getattr(self.provider, "last_error_type", None)),
+                "reasoning_content_present": (None if status == "budget_exhausted"
+                                              else getattr(self.provider, "last_reasoning_content_present", None)),
+                "sanitized_final_response_excerpt": (
+                    None if status == "budget_exhausted" else
+                    getattr(self.provider, "last_sanitized_final_response_excerpt", None)
+                ),
                 "result_error": (
-                    "Provedor indisponível; nenhuma ação foi executada."
+                    "Limite de orçamento real atingido antes do transporte; nenhuma chamada ou ação foi executada."
+                    if status == "budget_exhausted"
+                    else "Provedor indisponível; nenhuma ação foi executada."
                     if status == "provider_error"
-                    else "Resposta inválida; nenhuma ação foi executada."
+                    else _INVALID_RESPONSE_MESSAGES.get(
+                        getattr(self.provider, "last_validation_error_type", None) or diagnostic_type,
+                        "Decisão inválida; nenhuma ação foi executada.",
+                    )
+                ),
+                "result_error_code": (
+                    "real_provider_budget_exhausted" if status == "budget_exhausted"
+                    else getattr(self.provider, "last_validation_error_type", None) or diagnostic_type
                 ),
             })
             await self.memory.save_cognitive_cycle(final)
@@ -539,7 +887,7 @@ class CognitiveOrchestrator:
                 "provider_latency_ms": final.provider_latency_ms,
                 "token_usage": final.token_usage,
             })
-            logger.warning("Ciclo E-001 encerrado sem ação status=%s", status)
+            logger.warning("Ciclo cognitivo encerrado sem ação status=%s", status)
             return final
 
         action_request: dict[str, object]
@@ -552,6 +900,9 @@ class CognitiveOrchestrator:
                 "parameters": decision.action.parameters,
             }
             signature = json.dumps(action_request | {"id": None}, sort_keys=True, separators=(",", ":"))
+            parameter_fields = _action_parameter_errors(
+                decision.action.kind, decision.action.parameters,
+            ) if decision.action.kind in _ALLOWED_ACTIONS else []
             action_available = _decision_action_is_available(
                 decision.action.kind, decision.action.parameters, availability_payload
             )
@@ -560,15 +911,22 @@ class CognitiveOrchestrator:
                 if decision.action.kind not in _ALLOWED_ACTIONS:
                     reason = "Ação desconhecida. Nenhuma ação foi executada."
                     error_code = ActionErrorCode.UNKNOWN_ACTION.value
+                    diagnostic_type = "UnknownAction"
                 elif signature in self._rejected_actions:
                     reason = "Ação repetida anteriormente rejeitada. Nenhuma ação foi executada."
                     error_code = "previously_rejected"
+                    diagnostic_type = "PreviouslyRejectedAction"
+                elif parameter_fields:
+                    reason = "Parâmetros da ação incompatíveis com o contrato. Nenhuma ação foi executada."
+                    error_code = ActionErrorCode.INVALID_PARAMETERS.value
+                    diagnostic_type = "ActionParametersValidationError"
                 else:
                     reason = "Ação indisponível no estado perceptível atual. Nenhuma ação foi executada."
                     error_code = ActionErrorCode.ACTION_NOT_AVAILABLE.value
+                    diagnostic_type = "ActionNotAvailable"
                 mark_invalid = getattr(self.provider, "mark_decision_invalid", None)
                 if mark_invalid is not None:
-                    await mark_invalid(error_type="ActionNotAllowed")
+                    await mark_invalid(error_type=diagnostic_type)
                 rejected = base.model_copy(update={
                     "completed_at": datetime.now(UTC), "status": "rejected",
                     "objective": decision.objective, "action_kind": decision.action.kind,
@@ -584,23 +942,62 @@ class CognitiveOrchestrator:
                     "provider_latency_ms": getattr(self.provider, "last_latency_ms", None),
                     "token_usage": getattr(self.provider, "last_token_usage", None),
                     "finish_reason": getattr(self.provider, "last_finish_reason", None),
-                    "validation_error_type": "ActionNotAllowed",
+                    "validation_error_type": diagnostic_type,
+                    "validation_fields": parameter_fields,
                     "response_length": getattr(self.provider, "last_response_length", None),
+                    "reasoning_content_present": getattr(self.provider, "last_reasoning_content_present", None),
+                    "sanitized_final_response_excerpt": getattr(
+                        self.provider, "last_sanitized_final_response_excerpt", None
+                    ),
+                    "simulation_time": self._clock_snapshot(),
                 })
                 await self.memory.save_cognitive_cycle(rejected)
                 await self._consolidate_cycle(rejected)
                 self._publish("action.rejected", rejected, {
                     "cycle_id": str(cycle_id), "objective": decision.objective,
                     "action": action_request, "reason": reason, "error_code": error_code,
+                    "simulation_time": self._clock_snapshot(),
                 })
                 self._publish("cycle.completed", rejected, {
                     "cycle_id": str(cycle_id), "status": rejected.status,
                 })
                 return rejected
 
+        if self.action_admission is not None and not await self.action_admission(
+            str(action_request["kind"]), dict(action_request.get("parameters", {})),
+        ):
+            limited = base.model_copy(update={
+                "completed_at": datetime.now(UTC), "status": "budget_exhausted",
+                "objective": decision.objective if decision else active_plan.objective,
+                "action_kind": str(action_request["kind"]),
+                "action_parameters": action_request.get("parameters", {}),
+                "action_available_at_decision": True,
+                "operational_rationale": (
+                    decision.operational_rationale if decision else
+                    "Etapa persistida bloqueada pelo limite temporal da operação."
+                ),
+                "result_error_code": "simulation_time_limit",
+                "result_error": "Limite de tempo simulado atingido; a ação não foi iniciada.",
+                "simulation_time": self._clock_snapshot(),
+            })
+            await self.memory.save_cognitive_cycle(limited)
+            self._publish("cycle.completed", limited, {
+                "cycle_id": str(cycle_id), "status": limited.status,
+                "stop_reason": "simulation_time_limit",
+            })
+            return limited
+
         intent = base.model_copy(update={
             "action_id": action_id, "status": "execution_started",
             "objective": decision.objective if decision else goal,
+            "declared_intention": (
+                decision.declared_intention if decision and planned_action is None
+                else active_plan.declared_intention if active_plan else None
+            ),
+            "declared_intention_source": (
+                "provider" if decision and planned_action is None and decision.declared_intention
+                else "active_plan" if active_plan and active_plan.declared_intention else None
+            ),
             "action_kind": str(action_request["kind"]),
             "action_parameters": action_request.get("parameters", {}),
             "action_available_at_decision": _decision_action_is_available(
@@ -611,18 +1008,35 @@ class CognitiveOrchestrator:
                                       "Fallback seguro após falha/decisão inválida."),
             "hypothesis_statement": (decision.hypothesis.statement
                                      if decision and decision.hypothesis else None),
+            "strategic_plan_id": (active_plan.plan_id if planned_action is not None and active_plan
+                                  else proposed_plan.plan_id if proposed_plan else None),
+            "strategic_plan_step": (active_plan.index if planned_action is not None and active_plan
+                                    else proposed_plan.index if proposed_plan else None),
+            "strategic_plan_status": "active" if (planned_action is not None or proposed_plan) else None,
             "provider_latency_ms": getattr(self.provider, "last_latency_ms", None),
             "token_usage": getattr(self.provider, "last_token_usage", None),
             "finish_reason": getattr(self.provider, "last_finish_reason", None),
-            "validation_error_type": getattr(self.provider, "last_validation_error_type", None),
-            "validation_fields": getattr(self.provider, "last_validation_fields", None) or [],
+            "validation_error_type": (
+                getattr(self.provider, "last_validation_error_type", None)
+                or (diagnostic_type if status == "invalid_response" else None)
+            ),
+            "validation_fields": getattr(self.provider, "last_validation_fields", None) or diagnostic_fields,
             "response_length": getattr(self.provider, "last_response_length", None),
+            "reasoning_content_present": getattr(self.provider, "last_reasoning_content_present", None),
             "provider_error_type": getattr(self.provider, "last_error_type", None),
         })
+        if proposed_plan is not None:
+            proposed_plan = StrategicPlan.model_validate(await self.memory.save_strategic_plan(
+                proposed_plan, replace_active=active_plan is not None and active_plan.status == "active"
+            ))
         # If this commit fails, no world mutation has happened.
         await self.memory.save_cognitive_cycle(intent)
         self._publish("decision.accepted", intent, {
             "cycle_id": str(cycle_id), "objective": intent.objective,
+            "active_goal": intent.active_goal,
+            "declared_intention": intent.declared_intention,
+            "declared_intention_source": intent.declared_intention_source,
+            "simulation_time": intent.simulation_time,
             "action": {"id": str(action_id), "kind": intent.action_kind,
                        "parameters": intent.action_parameters},
             "operational_rationale": intent.operational_rationale,
@@ -633,6 +1047,7 @@ class CognitiveOrchestrator:
         self._publish("action.started", intent, {
             "cycle_id": str(cycle_id), "action_id": str(action_id),
             "kind": intent.action_kind, "parameters": intent.action_parameters,
+            "simulation_time": self._clock_snapshot(),
         })
 
         try:
@@ -640,6 +1055,11 @@ class CognitiveOrchestrator:
                 place["object_id"]: WorldPosition(x=place["x"], y=place["y"])
                 for place in spatial_context["known_places"]
             }
+            known_destinations.update({
+                f"visited-{int(place['tick'])}-{round(float(place['x']) * 1000)}-{round(float(place['y']) * 1000)}":
+                    WorldPosition(x=place["x"], y=place["y"])
+                for place in spatial_context["visited_positions"]
+            })
             result = self.world.execute(action_request, known_destinations=known_destinations)
         except Exception:
             self._recovery_required = True
@@ -654,6 +1074,43 @@ class CognitiveOrchestrator:
             "result_perception": result.state,
             "biological_transition": result.biological_transition,
         })
+        temporal_commit: dict[str, object] | None = None
+        temporal_duration_us: int | None = None
+        if result.status in {ActionStatus.SUCCEEDED, ActionStatus.FAILED} and self._simulation_clock is not None:
+            temporal_parameters = dict(action_request.get("parameters", {}))
+            if final.action_kind == "approach" and result.state is not None:
+                temporal_parameters = {"distance_m": math.hypot(
+                    result.state.fox_position.x - state.fox_position.x,
+                    result.state.fox_position.y - state.fox_position.y,
+                )}
+            temporal_duration_us = self._simulation_clock.duration_policy.duration_for(
+                str(final.action_kind), temporal_parameters,
+            )
+            next_clock = self._simulation_clock.advance(temporal_duration_us)
+            temporal_commit = next_clock.to_dict()
+            final.simulation_time = next_clock.snapshot(
+                revision=self._clock_revision + 1, last_action_id=str(action_id),
+                last_cycle_id=str(cycle_id), last_action_duration_us=temporal_duration_us,
+            )
+            if self.world.physiology_contract_version in {2, 3}:
+                distance_m = 0.0
+                if final.action_kind == "approach" and result.state is not None:
+                    distance_m = math.hypot(
+                        result.state.fox_position.x - state.fox_position.x,
+                        result.state.fox_position.y - state.fox_position.y,
+                    )
+                result = self.world.apply_authoritative_biology_result(
+                    result,
+                    kind=str(final.action_kind),
+                    action_id=str(action_id),
+                    sequence=self._clock_revision + 1,
+                    duration_us=temporal_duration_us,
+                    distance_m=distance_m,
+                )
+                final.result_perception = result.state
+                final.biological_transition = result.biological_transition
+        elif self._simulation_clock is not None:
+            final.simulation_time = self._clock_snapshot()
         if status == "completed" and result.status == ActionStatus.REJECTED:
             final.status = "rejected"
         if result.status == ActionStatus.REJECTED and decision:
@@ -661,14 +1118,62 @@ class CognitiveOrchestrator:
                 {"kind": decision.action.kind, "parameters": decision.action.parameters},
                 sort_keys=True, separators=(",", ":"),
             ))
-        try:
+        plan_after: StrategicPlan | None = None
+        plan_being_executed = active_plan if planned_action is not None else proposed_plan
+        if plan_being_executed is not None and plan_being_executed.status == "active":
+            updated_at_tick = result.state.tick if result.state is not None else state.tick
             if result.status == ActionStatus.SUCCEEDED:
+                next_index = plan_being_executed.index + 1
+                next_status = ("completed" if next_index == len(plan_being_executed.actions)
+                               else "active")
+                event = "completed" if next_status == "completed" else "advanced"
+                details = None
+            elif result.status == ActionStatus.FAILED:
+                next_index = plan_being_executed.index
+                next_status = "failed"
+                event = "failed"
+                details = "Uma etapa terminou como falha autoritativa."
+            else:
+                next_index = plan_being_executed.index
+                next_status = "interrupted"
+                event = "interrupted"
+                details = f"A etapa terminou com resultado {result.status.value}."
+            plan_after = StrategicPlan.model_validate(plan_being_executed.model_copy(update={
+                "index": next_index,
+                "actions_executed": (plan_being_executed.actions_executed + 1
+                                     if result.status == ActionStatus.SUCCEEDED
+                                     else plan_being_executed.actions_executed),
+                "status": next_status, "updated_tick": updated_at_tick,
+                "history": [*plan_being_executed.history, StrategicPlanHistoryEntry(
+                    tick=updated_at_tick, event=event, index=next_index, details=details,
+                )][-100:],
+            }))
+            final.strategic_plan_id = plan_after.plan_id
+            final.strategic_plan_step = plan_after.index
+            final.strategic_plan_status = plan_after.status
+        try:
+            if (result.status == ActionStatus.SUCCEEDED
+                    or (result.status == ActionStatus.FAILED and temporal_commit is not None)):
                 # Event/discovery/memory rows and final cycle payload share one SQLite transaction.
                 await self.memory.record_action_result(
-                    result, cycle_id=str(cycle_id), cycle_record=final
+                    result, cycle_id=str(cycle_id), cycle_record=final,
+                    simulation_time_after=temporal_commit,
+                    simulation_time_before_us=(self._simulation_clock.elapsed_us
+                                               if temporal_commit is not None else None),
+                    simulation_time_duration_us=temporal_duration_us,
+                    simulation_time_revision=(self._clock_revision if temporal_commit is not None else None),
+                    world_checkpoint=(self.world.checkpoint_payload()
+                                     if temporal_commit is not None else None),
+                    world_checkpoint_revision=(self._clock_revision + 1
+                                               if temporal_commit is not None else None),
+                    world_content_hash=(self.world.content_fingerprint()
+                                        if temporal_commit is not None else None),
+                    strategic_plan_after=(plan_after if result.status != ActionStatus.REJECTED else None),
                 )
             else:
                 await self.memory.save_cognitive_cycle(final)
+                if plan_after is not None:
+                    await self.memory.save_strategic_plan(plan_after)
         except asyncio.CancelledError:
             self._recovery_required = True
             logger.error("Ciclo cancelado durante o commit; execução não será repetida nesta sessão.")
@@ -677,6 +1182,13 @@ class CognitiveOrchestrator:
             self._recovery_required = True
             logger.error("Falha de commit após ação; sessão bloqueada para evitar repetição.")
             raise
+
+        if temporal_commit is not None:
+            self._simulation_clock = SimulationClock.from_dict(temporal_commit)
+            self._clock_revision += 1
+            self._clock_last_action_id = str(action_id)
+            self._clock_last_cycle_id = str(cycle_id)
+            self._clock_last_duration_us = int(temporal_duration_us or 0)
 
         if decision and decision.hypothesis:
             evidence_event = next((
@@ -710,6 +1222,7 @@ class CognitiveOrchestrator:
                 "cycle_id": str(cycle_id), "action_id": str(action_id),
                 "kind": final.action_kind, "parameters": final.action_parameters,
                 "reason": final.result_error, "error_code": final.result_error_code,
+                "simulation_time": final.simulation_time,
             })
         else:
             self._publish("action.completed", final, {
@@ -717,6 +1230,7 @@ class CognitiveOrchestrator:
                 "kind": final.action_kind, "status": final.result_status,
                 "result_perception": (final.result_perception.model_dump(mode="json")
                                       if final.result_perception else None),
+                "simulation_time": final.simulation_time,
             })
             for environment_event in result.events:
                 self._publish("environment." + environment_event.kind, final, {
@@ -990,6 +1504,7 @@ class CognitiveOrchestrator:
         limit = self.settings.cognition_context_max_chars
         trim_order = (
             "memory_summaries",
+            "available_actions",
             "recent_experiences",
             "memory_context",
             "related_discoveries",
@@ -1006,6 +1521,33 @@ class CognitiveOrchestrator:
                 return prompt
             for key in trim_order:
                 values = context.get(key)
+                if key == "available_actions" and isinstance(values, list):
+                    unavailable = next((index for index in range(len(values) - 1, -1, -1)
+                                        if values[index].get("available") is False), None)
+                    if unavailable is not None:
+                        values.pop(unavailable)
+                        break
+                    scans = [(index, value) for index, value in enumerate(values)
+                             if value.get("scan") is True]
+                    if len(scans) > 4:
+                        values.pop(scans[-1][0])
+                        break
+                    exploration = [(index, value) for index, value in enumerate(values)
+                                   if value.get("exploration") is True]
+                    if len(exploration) > 1:
+                        values.pop(exploration[-1][0])
+                        break
+                    continue
+                if key == "recent_biological_events" and isinstance(values, list):
+                    event = next((item for item in values
+                                  if item.get("kind") == "resource.consumed"
+                                  and item.get("payload", {}).get("transition")), None)
+                    event = event or next((item for item in values
+                                           if item.get("payload", {}).get("transition")), None)
+                    transition = (event or {}).get("payload", {}).get("transition")
+                    if transition:
+                        event["payload"].pop("transition", None)
+                        break
                 if key == "learning" and isinstance(values, dict):
                     changed = False
                     for kind in ("procedural", "semantic"):
@@ -1044,7 +1586,12 @@ class CognitiveOrchestrator:
                         values.pop(0)
                     break
             else:
+                required_chars = len(instruction) + len(json.dumps(
+                    {key: context.get(key) for key in ("perception", "available_actions")},
+                    ensure_ascii=False, separators=(",", ":"),
+                ))
                 raise ValueError(
                     "Current perception and available-action context exceed "
-                    "cognition_context_max_chars; refusing to send truncated JSON."
+                    "cognition_context_max_chars; refusing to send truncated JSON "
+                    f"(minimum core {required_chars}, current {len(prompt)}, configured {limit})."
                 )

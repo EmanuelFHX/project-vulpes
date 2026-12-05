@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://cre84nb1owj8"]
+
+[ext_resource type="PackedScene" path="res://scenes/WaterContactDiagnostic3D.tscn" id="1_bench"]
+[ext_resource type="Script" uid="uid://bn14mjvepn2mh" path="res://scripts/WaterContactSearchRunner3D.gd" id="2_runner"]
+
+[node name="WaterContactSearchRunner3D" type="Node3D"]
+script = ExtResource("2_runner")
+
+[node name="Bench" parent="." instance=ExtResource("1_bench")]

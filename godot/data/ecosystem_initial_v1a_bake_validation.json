@@ -1,0 +1,61 @@
+{
+	"method": "authored root name/asset/transform fingerprint from the 007D.1 inventory, matched to optimized MultiMesh asset and serialized instance translation",
+	"results": [
+		{
+			"asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+			"association": "asset path plus exact position; no MultiMesh index used",
+			"authored_node_name": "rock_1_467001",
+			"headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+			"id": "rock-01",
+			"match": true,
+			"position_error_m": 0.0
+		},
+		{
+			"asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+			"association": "asset path plus exact position; no MultiMesh index used",
+			"authored_node_name": "rock_1_529026",
+			"headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+			"id": "rock-02",
+			"match": true,
+			"position_error_m": 0.0
+		},
+		{
+			"asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+			"association": "asset path plus exact position; no MultiMesh index used",
+			"authored_node_name": "woodlog_699025",
+			"headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+			"id": "fallen-log-01",
+			"match": true,
+			"position_error_m": 0.0
+		},
+		{
+			"asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+			"association": "asset path plus exact position; no MultiMesh index used",
+			"authored_node_name": "woodlog_674012",
+			"headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+			"id": "fallen-log-02",
+			"match": true,
+			"position_error_m": 0.0
+		},
+		{
+			"asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+			"association": "asset path plus exact position; no MultiMesh index used",
+			"authored_node_name": "pinetree_1_08128",
+			"headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+			"id": "tree-01",
+			"match": true,
+			"position_error_m": 0.0
+		},
+		{
+			"asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+			"association": "asset path plus exact position; no MultiMesh index used",
+			"authored_node_name": "birchtree_1_83001",
+			"headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+			"id": "tree-02",
+			"match": true,
+			"position_error_m": 0.0
+		}
+	],
+	"source_inventory": "docs/assets/rap-world-007d1/inventory-after.json",
+	"world_scene": "res://scenes/WorldGeography3DDecoratedOptimized.tscn"
+}

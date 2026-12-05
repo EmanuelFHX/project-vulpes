@@ -21,7 +21,9 @@ from app.simulation.world import (
     SimulationWorld, create_biological_clearing, create_experimental_clearing,
     create_world_from_3d_manifest,
 )
-from app.simulation.world3d import World3DManifest, load_world3d_manifest
+from app.simulation.world3d import World3DManifest
+from app.simulation.ecosystem import load_world3d_scenario
+from app.simulation.clock import SimulationClock
 from app.experiments.supervised import SupervisedExecutionService
 
 
@@ -84,6 +86,7 @@ class LiveDemoService:
         self.database_path = database_path
         self.world3d_manifest_path = world3d_manifest_path
         self._world3d_water_id: str | None = None
+        self._functional_ecosystem = False
         self.memory: SQLiteMemoryStore | None = None
         self.world: SimulationWorld | None = None
         self.execution: SupervisedExecutionService | None = None
@@ -96,16 +99,18 @@ class LiveDemoService:
     def session_id(self) -> str | None:
         return self.memory.session_id if self.memory is not None else None
 
-    async def create_session(self, scenario: str = "clearing") -> ExperimentSession:
+    async def create_session(self, scenario: str = "clearing", start_time: str | None = None) -> ExperimentSession:
         if scenario not in {"clearing", "biology", "world3d"}:
             raise ValueError("Scenario must be clearing, biology, or world3d.")
         if scenario == "world3d" and self.world3d_manifest_path is None:
             raise ValueError("world3d scenario requires a manifest configured by the local CLI.")
         world3d_manifest: World3DManifest | None = None
         water_id: str | None = None
+        ecosystem_enabled = False
         if scenario == "world3d":
             assert self.world3d_manifest_path is not None
-            world3d_manifest = load_world3d_manifest(self.world3d_manifest_path)
+            world3d_manifest, ecosystem = load_world3d_scenario(self.world3d_manifest_path)
+            ecosystem_enabled = ecosystem is not None
             water = next((item for item in world3d_manifest.objects
                           if item.simulation_enabled and item.resource_type == "water"), None)
             if water is None:
@@ -124,11 +129,17 @@ class LiveDemoService:
         )
         self.scenario = scenario
         self._world3d_water_id = water_id
+        self._functional_ecosystem = ecosystem_enabled
         if world3d_manifest is not None:
             self.world = create_world_from_3d_manifest(world3d_manifest, biology=BiologyConfig())
         else:
             self.world = (create_biological_clearing() if scenario == "biology"
                           else create_experimental_clearing())
+        initial_clock = SimulationClock.from_hhmm(
+            session_id=session_id, environment_id=self.world.environment_id,
+            **self.settings.simulation_clock_options(start_time),
+        )
+        await self.memory.initialize_simulation_clock(initial_clock)
         self.execution = None
         self.provider = None
         self._job = None
@@ -165,9 +176,10 @@ class LiveDemoService:
         cycles = await self.memory.list_cognitive_cycles(limit=1, session_id=session_id)
         last_cycle = cycles[0] if cycles else None
         operation_status = self._job.status if self._job is not None else "not_started"
-        return {
+        payload = {
             # ``status`` describes session availability for existing Godot clients.
             "status": "active",
+            "simulation_time": await self.memory.simulation_clock_state(),
             "operation_status": operation_status,
             "scenario": self.scenario,
             "agent_id": state.agent_id,
@@ -214,6 +226,10 @@ class LiveDemoService:
             } if last_cycle else None),
             "last_sequence": self.events.last_sequence(session_id),
         }
+        if self._functional_ecosystem:
+            # Operator/viewer inventory is not part of ExperimentSession/perception.
+            payload["functional_entities"] = self.world.functional_entities_snapshot()
+        return payload
 
     async def start_run(self, session_id: str, cycles: int = 3) -> ExperimentJob:
         if session_id != self.session_id or self.memory is None or self.world is None:

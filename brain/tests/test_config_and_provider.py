@@ -26,10 +26,10 @@ def test_settings_load_nvidia_environment(monkeypatch: pytest.MonkeyPatch) -> No
     assert settings.nvidia_api_key.get_secret_value() not in repr(settings)
 
 
-def test_settings_default_to_nemotron_model_and_short_limit() -> None:
+def test_settings_default_to_nemotron_model_and_strategic_output_limit() -> None:
     settings = Settings(_env_file=None)
     assert settings.nvidia_model == "nvidia/nemotron-3-ultra-550b-a55b"
-    assert settings.nvidia_max_tokens == 384
+    assert settings.nvidia_max_tokens == 768
 
 
 def test_nvidia_adapter_requires_key_and_model() -> None:

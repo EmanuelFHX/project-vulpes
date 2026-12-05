@@ -21,7 +21,7 @@ def settings(limit: int = 384) -> Settings:
     )
 
 
-def reply(content: str, finish_reason: str = "stop") -> httpx.Response:
+def reply(content: str | None, finish_reason: str = "stop") -> httpx.Response:
     return httpx.Response(200, json={
         "id": "mock", "object": "chat.completion", "created": 1, "model": "mock/model",
         "choices": [{"index": 0, "finish_reason": finish_reason, "message": {
@@ -100,10 +100,55 @@ async def test_unknown_action_remains_a_decision_for_environmental_rejection():
 
 
 @pytest.mark.asyncio
-async def test_finish_reason_length_is_recorded_without_claiming_truncation():
+async def test_finish_reason_length_is_classified_as_truncation():
     provider, result, _ = await invoke(json.dumps(DECISION), finish="length", limit=128)
     assert provider.last_finish_reason == "length"
-    assert CognitiveDecision.model_validate_json(result.final_response)
+    assert provider.last_validation_error_type == "ResponseTruncated"
+    with pytest.raises(ValidationError):
+        CognitiveDecision.model_validate_json(result.final_response)
+
+
+@pytest.mark.asyncio
+async def test_reasoning_only_message_is_empty_final_and_never_exposed():
+    calls = []
+    provider = NvidiaNimProvider(
+        settings(), transport=httpx.MockTransport(
+            lambda request: (calls.append(request), reply(None))[1],
+        ),
+    )
+    result = await provider.complete("offline diagnostic")
+    assert provider.last_validation_error_type == "EmptyFinalResponse"
+    assert provider.last_reasoning_content_present is True
+    assert "DO NOT STORE" not in result.model_dump_json()
+
+
+@pytest.mark.asyncio
+async def test_provider_diagnostics_distinguish_json_and_missing_fields():
+    for content, expected in [
+        ("{", "InvalidJSON"),
+        (json.dumps({"objective": "x"}), "MissingRequiredDecisionFields"),
+    ]:
+        provider, _, _ = await invoke(content)
+        assert provider.last_validation_error_type == expected
+
+
+@pytest.mark.asyncio
+async def test_invalid_final_excerpt_is_capped_and_redacts_secrets_and_private_fields():
+    content = json.dumps({
+        "objective": "unfinished", "api_key": "mock-key",
+        "metadata": {"reasoning_content": "private reasoning must not persist"},
+    })
+    provider, _, _ = await invoke(content)
+    excerpt = provider.last_sanitized_final_response_excerpt
+    assert excerpt is not None and len(excerpt) <= 256
+    assert "mock-key" not in excerpt
+    assert "private reasoning" not in excerpt
+    assert "reasoning_content" not in excerpt
+
+    provider, _, _ = await invoke('{"reasoning_content":"private truncated secret')
+    excerpt = provider.last_sanitized_final_response_excerpt
+    assert excerpt is not None
+    assert "private truncated secret" not in excerpt
 
 
 @pytest.mark.asyncio
@@ -157,7 +202,7 @@ async def test_validation_metadata_is_persisted_without_raw_text_or_reasoning(tm
         assert attempt["finish_reason"] == "length"
         assert attempt["completion_tokens"] == 34
         assert attempt["response_length"] == len('{"objective":"unfinished"')
-        assert attempt["validation_error_type"] == "JSONDecodeError"
+        assert attempt["validation_error_type"] == "ResponseTruncated"
         assert "raw" not in json.dumps(attempt).lower()
         assert "DO NOT STORE" not in json.dumps(attempt)
     finally:

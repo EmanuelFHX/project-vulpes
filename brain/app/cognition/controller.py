@@ -73,7 +73,9 @@ class ExperimentController:
             learning_continuity_id=settings.cognition_learning_continuity_id,
         )
         await memory.recover_interrupted_cycles()
-        return cls(settings, memory, event_publisher=event_publisher)
+        controller = cls(settings, memory, event_publisher=event_publisher)
+        await controller.runtime._ensure_simulation_clock()
+        return controller
 
     async def start_session(self) -> ExperimentSession:
         if self._job_task is not None and not self._job_task.done():
@@ -91,6 +93,34 @@ class ExperimentController:
             create_experimental_clearing(), new_memory, self._provider, self.settings,
             event_publisher=self._event_publisher,
         )
+        await self.runtime._ensure_simulation_clock()
+        return await self.session_state()
+
+    async def resume_session(self, session_id: str) -> ExperimentSession:
+        if self._job_task is not None and not self._job_task.done():
+            raise RuntimeBusy("Stop the active bounded run before resuming a session.")
+        if self.runtime.is_running:
+            raise RuntimeBusy("A cognitive cycle is currently executing.")
+        if not session_id or len(session_id) > 128:
+            raise ValueError("session_id must contain 1 to 128 characters")
+        old_memory = self.runtime.memory
+        memory = await SQLiteMemoryStore.open(
+            old_memory.database_path, agent_id=old_memory.agent_id,
+            session_id=session_id, learning_continuity_id=self.settings.cognition_learning_continuity_id,
+            resume_session=True,
+        )
+        try:
+            await memory.recover_interrupted_cycles()
+            runtime = CognitiveOrchestrator(
+                create_experimental_clearing(), memory, self._provider, self.settings,
+                event_publisher=self._event_publisher,
+            )
+            await runtime._ensure_simulation_clock()
+        except Exception:
+            await memory.close()
+            raise
+        self.runtime = runtime
+        await old_memory.close()
         return await self.session_state()
 
     async def session_state(self) -> ExperimentSession:

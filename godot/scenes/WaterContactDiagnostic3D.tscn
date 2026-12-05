@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/WaterContactDiagnostic3D.gd" id="1_diagnostic"]
+[ext_resource type="PackedScene" path="res://scenes/SimulationWorld3D.tscn" id="2_world"]
+
+[node name="WaterContactDiagnostic3D" type="Node3D"]
+script = ExtResource("1_diagnostic")
+
+[node name="SimulationWorld" parent="." instance=ExtResource("2_world")]

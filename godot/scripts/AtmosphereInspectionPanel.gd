@@ -10,6 +10,10 @@ var _time_label: Label
 var _preview_toggle: CheckButton
 var _fps_label: Label
 var _fps_visible := false
+var _integrated_mode := false
+var _authority_note: Label
+var _title: Label
+var _manual_controls: Array[Control] = []
 
 
 func _ready() -> void:
@@ -35,6 +39,28 @@ func set_inspection_visible(visible: bool) -> void:
 
 func is_inspection_visible() -> bool:
 	return _details != null and _details.visible
+
+func set_integrated_mode(enabled: bool) -> void:
+	_integrated_mode = enabled
+	if is_instance_valid(_atmosphere):
+		_atmosphere.set_integrated_mode(enabled)
+	if is_instance_valid(_authority_note):
+		_authority_note.text = "Aguardando relógio autoritativo; controles locais bloqueados." if enabled else "Prévia visual local; não avança nem sincroniza o tempo lógico da simulação."
+	if is_instance_valid(_title):
+		_title.text = "Atmosfera — INTEGRADA" if enabled else "Atmosfera — PRÉVIA VISUAL"
+	for control in _manual_controls:
+		if control is BaseButton:
+			(control as BaseButton).disabled = enabled
+		elif control is Range:
+			(control as Range).editable = not enabled
+
+func set_temporal_status(status: String, time_label: String) -> void:
+	if not _integrated_mode or not is_instance_valid(_authority_note):
+		return
+	if status.begins_with("sincronizado"):
+		_authority_note.text = "Horário autoritativo %s; controles locais bloqueados." % time_label
+	else:
+		_authority_note.text = "Relógio autoritativo %s; horário visual sem sincronização." % status
 
 
 func _process(_delta: float) -> void:
@@ -68,14 +94,14 @@ func _build_interface() -> void:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 8)
 	_details.add_child(content)
-	var title := Label.new()
-	title.text = "Atmosfera — PRÉVIA VISUAL"
-	title.add_theme_font_size_override("font_size", 18)
-	content.add_child(title)
-	var authority_note := Label.new()
-	authority_note.text = "Ferramenta de inspeção; não avança o tempo da simulação."
-	authority_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	content.add_child(authority_note)
+	_title = Label.new()
+	_title.text = "Atmosfera — PRÉVIA VISUAL"
+	_title.add_theme_font_size_override("font_size", 18)
+	content.add_child(_title)
+	_authority_note = Label.new()
+	_authority_note.text = "Prévia visual local; não avança nem sincroniza o tempo lógico da simulação."
+	_authority_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(_authority_note)
 	_time_label = Label.new()
 	content.add_child(_time_label)
 	_time_slider = HSlider.new()
@@ -86,17 +112,20 @@ func _build_interface() -> void:
 	_time_slider.value = _atmosphere.day_fraction * 1439.0
 	_time_slider.value_changed.connect(_on_time_changed)
 	content.add_child(_time_slider)
+	_manual_controls.append(_time_slider)
 	var presets := HBoxContainer.new()
 	content.add_child(presets)
 	_add_preset(presets, "Amanhecer", 0.25)
 	_add_preset(presets, "Meio-dia", 0.5)
 	_add_preset(presets, "Entardecer", 0.75)
 	_add_preset(presets, "Noite", 0.875)
+	_manual_controls.append(presets)
 	_preview_toggle = CheckButton.new()
 	_preview_toggle.text = "Reproduzir ciclo de prévia"
 	_preview_toggle.button_pressed = _atmosphere.is_preview_playing()
 	_preview_toggle.toggled.connect(_on_preview_toggled)
 	content.add_child(_preview_toggle)
+	_manual_controls.append(_preview_toggle)
 	var speed_row := HBoxContainer.new()
 	content.add_child(speed_row)
 	var speed_label := Label.new()
@@ -111,6 +140,7 @@ func _build_interface() -> void:
 	speed.suffix = " h/s"
 	speed.value_changed.connect(_atmosphere.set_preview_speed)
 	speed_row.add_child(speed)
+	_manual_controls.append(speed)
 	var options := HBoxContainer.new()
 	content.add_child(options)
 	var fog := CheckButton.new()
@@ -123,6 +153,7 @@ func _build_interface() -> void:
 	clouds.button_pressed = _atmosphere.clouds_enabled
 	clouds.toggled.connect(_atmosphere.set_clouds_enabled)
 	options.add_child(clouds)
+	_manual_controls.append(options)
 	var diagnostics := HBoxContainer.new()
 	content.add_child(diagnostics)
 	var fps_toggle := CheckButton.new()
@@ -136,6 +167,7 @@ func _build_interface() -> void:
 	restore.text = "Restaurar padrão"
 	restore.pressed.connect(_restore_defaults.bind(fog, clouds, speed))
 	content.add_child(restore)
+	_manual_controls.append(restore)
 
 
 func _add_preset(container: HBoxContainer, title: String, fraction: float) -> void:
@@ -144,6 +176,7 @@ func _add_preset(container: HBoxContainer, title: String, fraction: float) -> vo
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.pressed.connect(_set_preset.bind(fraction))
 	container.add_child(button)
+	_manual_controls.append(button)
 
 
 func _toggle_details() -> void:
@@ -151,15 +184,22 @@ func _toggle_details() -> void:
 
 
 func _set_preset(fraction: float) -> void:
+	if _integrated_mode:
+		return
 	_atmosphere.set_day_fraction(fraction)
 	_preview_toggle.button_pressed = false
 
 
 func _on_time_changed(minutes: float) -> void:
+	if _integrated_mode:
+		return
 	_atmosphere.set_day_fraction(minutes / 1439.0)
 
 
 func _on_preview_toggled(playing: bool) -> void:
+	if _integrated_mode:
+		_preview_toggle.set_pressed_no_signal(false)
+		return
 	_atmosphere.set_preview_playing(playing)
 
 
@@ -181,6 +221,8 @@ func _sync_time(fraction: float) -> void:
 
 
 func _restore_defaults(fog: CheckButton, clouds: CheckButton, speed: SpinBox) -> void:
+	if _integrated_mode:
+		return
 	_atmosphere.restore_atmosphere_defaults()
 	fog.set_pressed_no_signal(true)
 	clouds.set_pressed_no_signal(false)

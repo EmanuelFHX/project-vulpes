@@ -2,6 +2,7 @@
 
 import json
 import logging
+import re
 from time import perf_counter
 
 import httpx
@@ -17,9 +18,9 @@ logger = logging.getLogger(__name__)
 
 SAFE_FALLBACK = "Resposta indisponível ou inválida; nenhuma ação deve ser executada."
 _OUTPUT_INSTRUCTIONS = (
-    "Responda somente com um objeto JSON válido, sem bloco Markdown, seguindo exatamente o "
-    "contrato indicado pelo usuário. Não inclua texto antes/depois do JSON, raciocínio interno "
-    "ou reasoning_content."
+    "Responda somente com um objeto JSON compacto, sem Markdown ou texto externo. Não inclua "
+    "raciocínio interno nem reasoning_content. Use apenas os campos obrigatórios do contrato "
+    "quando campos opcionais puderem ser omitidos."
 )
 
 
@@ -54,6 +55,8 @@ class NvidiaNimProvider:
         self.last_validation_error_type: str | None = None
         self.last_validation_fields: list[str] = []
         self.last_response_length: int | None = None
+        self.last_reasoning_content_present: bool | None = None
+        self.last_sanitized_final_response_excerpt: str | None = None
         self.last_error_type: str | None = None
         self.used_fallback = False
 
@@ -67,6 +70,8 @@ class NvidiaNimProvider:
         self.last_validation_error_type = None
         self.last_validation_fields = []
         self.last_response_length = None
+        self.last_reasoning_content_present = None
+        self.last_sanitized_final_response_excerpt = None
         self.last_error_type = None
         self.used_fallback = False
         api_key = self._settings.nvidia_api_key
@@ -115,14 +120,25 @@ class NvidiaNimProvider:
                 }
 
             try:
-                content = completion.choices[0].message.content
-                if not isinstance(content, str):
-                    self.last_validation_error_type = "empty_or_non_text_response"
+                message = completion.choices[0].message
+                reasoning = getattr(message, "reasoning_content", None)
+                self.last_reasoning_content_present = bool(reasoning.strip()) if isinstance(reasoning, str) else False
+                content = message.content
+                self.last_response_length = len(content) if isinstance(content, str) else None
+                self.last_sanitized_final_response_excerpt = _sanitize_final_excerpt(
+                    content, self._settings.nvidia_api_key.get_secret_value()
+                    if self._settings.nvidia_api_key is not None else None,
+                ) if isinstance(content, str) else None
+                if self.last_finish_reason == "length":
+                    self.last_validation_error_type = "ResponseTruncated"
                     return self._fallback()
-                self.last_response_length = len(content)
+                if not isinstance(content, str):
+                    self.last_validation_error_type = "EmptyFinalResponse"
+                    return self._fallback()
                 parsed = json.loads(content)
                 if not isinstance(parsed, dict):
-                    raise ValueError("top_level_json_must_be_object")
+                    self.last_validation_error_type = "InvalidJSONTopLevel"
+                    return self._fallback()
                 # Accept the legacy envelope and the direct cognitive-decision object.
                 if "final_response" in parsed:
                     value = parsed["final_response"]
@@ -132,14 +148,18 @@ class NvidiaNimProvider:
                 elif {"objective", "action", "operational_rationale"}.issubset(parsed):
                     final_text = json.dumps(parsed, ensure_ascii=False, separators=(",", ":"))
                 else:
-                    self.last_validation_error_type = "MissingDecisionFields"
+                    self.last_validation_error_type = "MissingRequiredDecisionFields"
                     self.last_validation_fields = sorted(
                         {"objective", "action", "operational_rationale"} - parsed.keys()
                     )
                     return self._fallback()
                 return ModelFinalResponse(final_response=final_text)
             except (IndexError, TypeError, ValidationError, json.JSONDecodeError, ValueError) as exc:
-                self.last_validation_error_type = type(exc).__name__
+                self.last_validation_error_type = (
+                    "InvalidJSON" if isinstance(exc, json.JSONDecodeError)
+                    else "InvalidProviderEnvelope" if isinstance(exc, ValueError)
+                    else "InvalidProviderResponse"
+                )
                 if isinstance(exc, ValidationError):
                     self.last_validation_fields = sorted({
                         ".".join(str(part) for part in item.get("loc", ()))[:120]
@@ -172,3 +192,38 @@ class NvidiaNimProvider:
         # Não registra nem inclui em erros a resposta inválida do modelo.
         self.used_fallback = True
         return ModelFinalResponse(final_response=SAFE_FALLBACK)
+
+
+def _sanitize_final_excerpt(content: str, api_key: str | None) -> str:
+    """Keep a small final-channel excerpt for invalid-response diagnosis only."""
+    try:
+        value = json.loads(content)
+        if isinstance(value, dict):
+            private_fields = {"reasoning_content", "analysis", "chain_of_thought", "private_reasoning"}
+
+            def strip_private(item: object) -> object:
+                if isinstance(item, dict):
+                    return {key: strip_private(child) for key, child in item.items()
+                            if key.lower() not in private_fields}
+                if isinstance(item, list):
+                    return [strip_private(child) for child in item]
+                return item
+
+            value = strip_private(value)
+            content = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    except (json.JSONDecodeError, TypeError):
+        pass
+    content = re.sub(
+        r"(?is)([\"']?(?:reasoning_content|reasoning|analysis|chain_of_thought|private_reasoning)[\"']?\s*:\s*)"
+        r"(?:\"(?:\\.|[^\"])*\"?|'(?:\\.|[^'])*'?|[^,}]+)",
+        r"\1[redacted]", content,
+    )
+    content = re.sub(
+        r"(?i)((?:authorization|api[_ -]?key)\s*[:=]\s*[\"']?)[^,\s\"'}]+",
+        r"\1[redacted]", content,
+    )
+    content = re.sub(r"(?i)bearer\s+[^\s,\"']+", "Bearer [redacted]", content)
+    content = re.sub(r"nvapi-[A-Za-z0-9_-]+", "[redacted]", content)
+    if api_key:
+        content = content.replace(api_key, "[redacted]")
+    return content[:256]

@@ -1,0 +1,1395 @@
+{
+  "entities": [
+    {
+      "altitude_m": 0.338014364242554,
+      "asset_reference": "res://scripts/GeographyWaterPreview3D.gd",
+      "category": "water",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 67.5429306030273,
+      "godot_position_xyz": [
+        65.8562622070313,
+        0.338014364242554,
+        -15.0
+      ],
+      "id": "water-river-01",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        64.3562622070313,
+        -0.7536728027280435,
+        -15.0
+      ],
+      "interaction_position_python_xy": [
+        64.3562622070313,
+        15.0
+      ],
+      "limitations": [
+        "Fonte lógica proposta na borda gerada do rio; não cria recurso funcional."
+      ],
+      "logical_type_candidate": "water",
+      "python_position_xy": [
+        65.8562622070313,
+        15.0
+      ],
+      "quantity_candidate": 8.0,
+      "quantity_unit_candidate": "unidade experimental",
+      "sector": "D3",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "water-surface-derived",
+        "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=-15.0",
+        "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo."
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "vertical_delta_water_to_interaction_m": 1.09168717965794,
+      "fox_root_height_at_interaction_m": -0.7536728027280435,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "surface_y_m": 0.338014376929894,
+      "interaction_ground_y_m": -0.753672802728043
+    },
+    {
+      "altitude_m": 0.402116745710373,
+      "asset_reference": "res://scripts/GeographyWaterPreview3D.gd",
+      "category": "water",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 82.846923828125,
+      "godot_position_xyz": [
+        78.9848937988281,
+        0.402116745710373,
+        25.0
+      ],
+      "id": "water-river-02",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        77.4848937988281,
+        -0.5776043949326767,
+        25.0
+      ],
+      "interaction_position_python_xy": [
+        77.4848937988281,
+        -25.0
+      ],
+      "limitations": [
+        "Fonte lógica proposta na borda gerada do rio; não cria recurso funcional."
+      ],
+      "logical_type_candidate": "water",
+      "python_position_xy": [
+        78.9848937988281,
+        -25.0
+      ],
+      "quantity_candidate": 8.0,
+      "quantity_unit_candidate": "unidade experimental",
+      "sector": "E4",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "water-surface-derived",
+        "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=25.0",
+        "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo."
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "vertical_delta_water_to_interaction_m": 0.97972112813698,
+      "fox_root_height_at_interaction_m": -0.5776043949326767,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "surface_y_m": 0.402116733204303,
+      "interaction_ground_y_m": -0.577604394932677
+    },
+    {
+      "altitude_m": 0.449999988079071,
+      "asset_reference": "res://scripts/GeographyWaterPreview3D.gd",
+      "category": "water",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 106.842781066895,
+      "godot_position_xyz": [
+        48.8802871704102,
+        0.449999988079071,
+        95.0057754516602
+      ],
+      "id": "water-lake-01",
+      "interaction_distance_m": 1.49999845027924,
+      "interaction_position_godot_xyz": [
+        47.4448776245117,
+        0.6774963799721584,
+        95.4412002563477
+      ],
+      "interaction_position_python_xy": [
+        47.4448776245117,
+        -95.4412002563477
+      ],
+      "limitations": [
+        "Ponto de margem derivado da borda; candidato escolhido entre amostras da geometria."
+      ],
+      "logical_type_candidate": "water",
+      "python_position_xy": [
+        48.8802871704102,
+        -95.0057754516602
+      ],
+      "quantity_candidate": 8.0,
+      "quantity_unit_candidate": "unidade experimental",
+      "sector": "D5",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "water-surface-derived",
+        "reference": "GeographyTerrain3D.lake_edge_point(angle); angle_rad=2.84706834231575",
+        "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo."
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "vertical_delta_water_to_interaction_m": -0.227496379972158,
+      "fox_root_height_at_interaction_m": 0.6774963799721584,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "surface_y_m": 0.45,
+      "interaction_ground_y_m": 0.677496379972158
+    },
+    {
+      "altitude_m": 1.17342722415924,
+      "asset_reference": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+      "category": "food",
+      "decorative_obstacle_clearance": "unknown",
+      "distance_from_spawn_m": 16.1245154965971,
+      "godot_position_xyz": [
+        16.0,
+        1.17342722415924,
+        -2.0
+      ],
+      "id": "food-berries-01",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        17.35,
+        1.171130990982059,
+        -2.0
+      ],
+      "interaction_position_python_xy": [
+        17.35,
+        2.0
+      ],
+      "limitations": [
+        "Instância temporária existe apenas na bancada; não foi adicionada ao bake nem à cena de autoria.",
+        "Quantidade de 5 unidades é provisória e não está cadastrada no backend."
+      ],
+      "logical_type_candidate": "food",
+      "python_position_xy": [
+        16.0,
+        2.0
+      ],
+      "quantity_candidate": 5.0,
+      "quantity_unit_candidate": "unidade experimental provisória",
+      "sector": "C3",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+        "candidate_id": "food-berries-01"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "candidate_scale": 1.0,
+      "candidate_scale_range": [
+        0.8,
+        1.25
+      ],
+      "planning_only_instance": true,
+      "planning_region": "periferia da clareira",
+      "nearest_authored_root_clearance_m": 8.538822443176812,
+      "nearest_authored_root_name": "bush_1_303000",
+      "depletion_visual_note": "Mesh tem superfícies separadas Green/Berry; uma futura variação pode ocultar a superfície de frutos, mas requer material/mesh-state aprovado.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "asset_inspection": {
+        "asset_id": "bushes_bushberries_1",
+        "unscaled_bounds_m": [
+          1.39238500595093,
+          1.27599656581879,
+          1.71888852119446
+        ],
+        "triangles": 892,
+        "materials": [
+          "Berry",
+          "Green"
+        ],
+        "scene": "res://scenes/natures/library/bushes/bushberries_1.tscn"
+      }
+    },
+    {
+      "altitude_m": 2.41838192939758,
+      "asset_reference": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+      "category": "food",
+      "decorative_obstacle_clearance": "unknown",
+      "distance_from_spawn_m": 47.92702786528704,
+      "godot_position_xyz": [
+        19.0,
+        2.41838192939758,
+        -44.0
+      ],
+      "id": "food-berries-02",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        20.35,
+        2.526873314380644,
+        -44.0
+      ],
+      "interaction_position_python_xy": [
+        20.35,
+        44.0
+      ],
+      "limitations": [
+        "Instância temporária existe apenas na bancada; não foi adicionada ao bake nem à cena de autoria.",
+        "Quantidade de 5 unidades é provisória e não está cadastrada no backend."
+      ],
+      "logical_type_candidate": "food",
+      "python_position_xy": [
+        19.0,
+        44.0
+      ],
+      "quantity_candidate": 5.0,
+      "quantity_unit_candidate": "unidade experimental provisória",
+      "sector": "C2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+        "candidate_id": "food-berries-02"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "candidate_scale": 1.0,
+      "candidate_scale_range": [
+        0.8,
+        1.25
+      ],
+      "planning_only_instance": true,
+      "planning_region": "interior da floresta",
+      "nearest_authored_root_clearance_m": 3.3195417906693088,
+      "nearest_authored_root_name": "bush_1_375006",
+      "depletion_visual_note": "Mesh tem superfícies separadas Green/Berry; uma futura variação pode ocultar a superfície de frutos, mas requer material/mesh-state aprovado.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "asset_inspection": {
+        "asset_id": "bushes_bushberries_2",
+        "unscaled_bounds_m": [
+          1.33873319625854,
+          1.12979602813721,
+          1.33448100090027
+        ],
+        "triangles": 796,
+        "materials": [
+          "Berry",
+          "Green"
+        ],
+        "scene": "res://scenes/natures/library/bushes/bushberries_2.tscn"
+      }
+    },
+    {
+      "altitude_m": 5.0069637298584,
+      "asset_reference": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+      "category": "food",
+      "decorative_obstacle_clearance": "unknown",
+      "distance_from_spawn_m": 74.24957912338628,
+      "godot_position_xyz": [
+        -32.0,
+        5.0069637298584,
+        -67.0
+      ],
+      "id": "food-berries-03",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        -30.65,
+        5.041563785076138,
+        -67.0
+      ],
+      "interaction_position_python_xy": [
+        -30.65,
+        67.0
+      ],
+      "limitations": [
+        "Instância temporária existe apenas na bancada; não foi adicionada ao bake nem à cena de autoria.",
+        "Quantidade de 5 unidades é provisória e não está cadastrada no backend."
+      ],
+      "logical_type_candidate": "food",
+      "python_position_xy": [
+        -32.0,
+        67.0
+      ],
+      "quantity_candidate": 5.0,
+      "quantity_unit_candidate": "unidade experimental provisória",
+      "sector": "B2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+        "candidate_id": "food-berries-03"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "candidate_scale": 1.0,
+      "candidate_scale_range": [
+        0.8,
+        1.25
+      ],
+      "planning_only_instance": true,
+      "planning_region": "sopé montanhoso",
+      "nearest_authored_root_clearance_m": 3.8340756708755763,
+      "nearest_authored_root_name": "bush_1_382001",
+      "depletion_visual_note": "Mesh tem superfícies separadas Green/Berry; uma futura variação pode ocultar a superfície de frutos, mas requer material/mesh-state aprovado.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "asset_inspection": {
+        "asset_id": "bushes_bushberries_1",
+        "unscaled_bounds_m": [
+          1.39238500595093,
+          1.27599656581879,
+          1.71888852119446
+        ],
+        "triangles": 892,
+        "materials": [
+          "Berry",
+          "Green"
+        ],
+        "scene": "res://scenes/natures/library/bushes/bushberries_1.tscn"
+      }
+    },
+    {
+      "altitude_m": 4.5303750038147,
+      "asset_reference": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+      "category": "food",
+      "decorative_obstacle_clearance": "unknown",
+      "distance_from_spawn_m": 112.71202242884297,
+      "godot_position_xyz": [
+        52.0,
+        4.5303750038147,
+        -100.0
+      ],
+      "id": "food-berries-04",
+      "interaction_distance_m": 1.349999999999999,
+      "interaction_position_godot_xyz": [
+        52.349405710888405,
+        4.897280229818954,
+        -98.69600013450976
+      ],
+      "interaction_position_python_xy": [
+        52.349405710888405,
+        98.69600013450976
+      ],
+      "limitations": [
+        "Instância temporária existe apenas na bancada; não foi adicionada ao bake nem à cena de autoria.",
+        "Quantidade de 5 unidades é provisória e não está cadastrada no backend."
+      ],
+      "logical_type_candidate": "food",
+      "python_position_xy": [
+        52.0,
+        100.0
+      ],
+      "quantity_candidate": 5.0,
+      "quantity_unit_candidate": "unidade experimental provisória",
+      "sector": "D1",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+        "candidate_id": "food-berries-04"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "candidate_scale": 1.0,
+      "candidate_scale_range": [
+        0.8,
+        1.25
+      ],
+      "planning_only_instance": true,
+      "planning_region": "região distante do spawn",
+      "nearest_authored_root_clearance_m": 27.059070813684635,
+      "nearest_authored_root_name": "rock_1_474029",
+      "depletion_visual_note": "Mesh tem superfícies separadas Green/Berry; uma futura variação pode ocultar a superfície de frutos, mas requer material/mesh-state aprovado.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "asset_inspection": {
+        "asset_id": "bushes_bushberries_2",
+        "unscaled_bounds_m": [
+          1.33873319625854,
+          1.12979602813721,
+          1.33448100090027
+        ],
+        "triangles": 796,
+        "materials": [
+          "Berry",
+          "Green"
+        ],
+        "scene": "res://scenes/natures/library/bushes/bushberries_2.tscn"
+      }
+    },
+    {
+      "altitude_m": 4.00523,
+      "asset_reference": "res://scenes/natures/library/rocks/rock_1.tscn",
+      "category": "investigable",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 58.19925350251496,
+      "godot_position_xyz": [
+        17.7292,
+        4.00523,
+        -55.4331
+      ],
+      "id": "rock-01",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        19.0792,
+        4.1231210406007754,
+        -55.4331
+      ],
+      "interaction_position_python_xy": [
+        19.0792,
+        55.4331
+      ],
+      "limitations": [
+        "Referência a raiz decorativa independente; sem propriedade lógica investigável atribuída."
+      ],
+      "logical_type_candidate": "rock",
+      "properties_candidate": [],
+      "property_note": "Nenhuma propriedade nova proposta; estado e revelações permanecem sob contratos existentes.",
+      "python_position_xy": [
+        17.7292,
+        55.4331
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "C2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "rock_1_467001",
+        "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+        "authored_transform": {
+          "position": [
+            17.7292,
+            4.00523,
+            -55.4331
+          ],
+          "scale": [
+            1.1477450275130796,
+            1.14775,
+            1.1477450275130796
+          ],
+          "rotation_basis": [
+            [
+              0.9864995908136025,
+              0.0,
+              0.16376372408013593
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.16376372408013593,
+              0.0,
+              0.9864995908136025
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "d89812b786c7c17a05a3ddd224d888ea63c0f2ab1061a804dd1d5d210313778b",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "rock_1_467001",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "rock-01",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "authoring_position_clearance_note": "Inventário de raízes; não certifica colisão física.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 2.21403,
+      "asset_reference": "res://scenes/natures/library/rocks/rock_1.tscn",
+      "category": "investigable",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 56.919370167281365,
+      "godot_position_xyz": [
+        53.375,
+        2.21403,
+        -19.7718
+      ],
+      "id": "rock-02",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        54.725,
+        2.026648618710043,
+        -19.7718
+      ],
+      "interaction_position_python_xy": [
+        54.725,
+        19.7718
+      ],
+      "limitations": [
+        "Referência a raiz decorativa independente; sem propriedade lógica investigável atribuída."
+      ],
+      "logical_type_candidate": "rock",
+      "properties_candidate": [],
+      "property_note": "Nenhuma propriedade nova proposta; estado e revelações permanecem sob contratos existentes.",
+      "python_position_xy": [
+        53.375,
+        19.7718
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "D3",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "rock_1_529026",
+        "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+        "authored_transform": {
+          "position": [
+            53.375,
+            2.21403,
+            -19.7718
+          ],
+          "scale": [
+            0.7903241674654774,
+            0.790325,
+            0.7903241674654774
+          ],
+          "rotation_basis": [
+            [
+              -0.878889990454887,
+              0.0,
+              0.4770245116115194
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.4770245116115194,
+              0.0,
+              -0.878889990454887
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "0d722103c0e4c3e7bc7d4bf9bea28988df6b4f997920426e73f61cf234b845cf",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "rock_1_529026",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "rock-02",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "authoring_position_clearance_note": "Inventário de raízes; não certifica colisão física.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 2.09649,
+      "asset_reference": "res://scenes/natures/library/logs/woodlog.tscn",
+      "category": "investigable",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 40.41055351377904,
+      "godot_position_xyz": [
+        29.336,
+        2.09649,
+        -27.7923
+      ],
+      "id": "fallen-log-01",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        30.686,
+        2.2188445688605305,
+        -27.7923
+      ],
+      "interaction_position_python_xy": [
+        30.686,
+        27.7923
+      ],
+      "limitations": [
+        "Referência a raiz decorativa independente; sem propriedade lógica investigável atribuída."
+      ],
+      "logical_type_candidate": "fallen_log",
+      "properties_candidate": [],
+      "property_note": "Nenhuma propriedade nova proposta; estado e revelações permanecem sob contratos existentes.",
+      "python_position_xy": [
+        29.336,
+        27.7923
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "D2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "woodlog_699025",
+        "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+        "authored_transform": {
+          "position": [
+            29.336,
+            2.09649,
+            -27.7923
+          ],
+          "scale": [
+            1.1266664448868617,
+            1.12667,
+            1.1266664448868617
+          ],
+          "rotation_basis": [
+            [
+              -0.8675726559852909,
+              0.0,
+              0.4973104529231496
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.4973104529231496,
+              0.0,
+              -0.8675726559852909
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "c8e2e3e11061d94839497f4d3398eb7c802874796999a92741a90bee778e2b25",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "woodlog_699025",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "fallen-log-01",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "authoring_position_clearance_note": "Inventário de raízes; não certifica colisão física.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 1.37697,
+      "asset_reference": "res://scenes/natures/library/logs/woodlog.tscn",
+      "category": "investigable",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 41.038817967383025,
+      "godot_position_xyz": [
+        -24.954,
+        1.37697,
+        -32.5804
+      ],
+      "id": "fallen-log-02",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        -23.604,
+        1.2927234097024907,
+        -32.5804
+      ],
+      "interaction_position_python_xy": [
+        -23.604,
+        32.5804
+      ],
+      "limitations": [
+        "Referência a raiz decorativa independente; sem propriedade lógica investigável atribuída."
+      ],
+      "logical_type_candidate": "fallen_log",
+      "properties_candidate": [],
+      "property_note": "Nenhuma propriedade nova proposta; estado e revelações permanecem sob contratos existentes.",
+      "python_position_xy": [
+        -24.954,
+        32.5804
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "C2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "woodlog_674012",
+        "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+        "authored_transform": {
+          "position": [
+            -24.954,
+            1.37697,
+            -32.5804
+          ],
+          "scale": [
+            1.0728132637602874,
+            1.07281,
+            1.0728132637602874
+          ],
+          "rotation_basis": [
+            [
+              0.9440878801684071,
+              0.0,
+              0.3296939103458286
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.3296939103458286,
+              0.0,
+              0.9440878801684071
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "06821bf9c8a18dbbe263d516b45fe01fd4f7d100ada5844eb4b6c358d314d50f",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "woodlog_674012",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "fallen-log-02",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "authoring_position_clearance_note": "Inventário de raízes; não certifica colisão física.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 3.2787,
+      "asset_reference": "res://scenes/natures/library/trees/pinetree_1.tscn",
+      "category": "investigable",
+      "decorative_obstacle_clearance": "unknown",
+      "distance_from_spawn_m": 50.37362624479203,
+      "godot_position_xyz": [
+        -22.2909,
+        3.2787,
+        45.1732
+      ],
+      "id": "tree-01",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        -20.9409,
+        3.2820889876007997,
+        45.1732
+      ],
+      "interaction_position_python_xy": [
+        -20.9409,
+        -45.1732
+      ],
+      "limitations": [
+        "Referência a raiz decorativa independente; sem propriedade lógica investigável atribuída."
+      ],
+      "logical_type_candidate": "tree",
+      "python_position_xy": [
+        -22.2909,
+        -45.1732
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "C4",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "pinetree_1_08128",
+        "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+        "authored_transform": {
+          "position": [
+            -22.2909,
+            3.2787,
+            45.1732
+          ],
+          "scale": [
+            2.2761817328368137,
+            2.27618,
+            2.2761817328368137
+          ],
+          "rotation_basis": [
+            [
+              0.1464206461162624,
+              0.0,
+              0.9892224190700979
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.9892224190700979,
+              0.0,
+              0.1464206461162624
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "04bc735ffcd2cc59ee80a4f565870473b73dd014e399fe658afaf2cb2f8c8b62",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "pinetree_1_08128",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "tree-01",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "authoring_position_clearance_note": "Inventário de raízes; não certifica colisão física.",
+      "properties_candidate": [],
+      "property_note": "Nenhuma propriedade nova proposta; estado e revelações permanecem sob contratos existentes.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "asset_inspection": {
+        "asset_id": "tree_pinetree_1",
+        "unscaled_bounds_m": [
+          1.95616126060486,
+          2.70002675056458,
+          1.81536281108856
+        ],
+        "triangles": 1920,
+        "materials": [
+          "Green",
+          "Wood"
+        ],
+        "scene": "res://scenes/natures/library/trees/pinetree_1.tscn"
+      }
+    },
+    {
+      "altitude_m": 6.07063,
+      "asset_reference": "res://scenes/natures/library/trees/birchtree_1.tscn",
+      "category": "investigable",
+      "decorative_obstacle_clearance": "unknown",
+      "distance_from_spawn_m": 66.72124595217029,
+      "godot_position_xyz": [
+        37.2171,
+        6.07063,
+        -55.377
+      ],
+      "id": "tree-02",
+      "interaction_distance_m": 1.3500000000000014,
+      "interaction_position_godot_xyz": [
+        38.5671,
+        6.131030818557744,
+        -55.377
+      ],
+      "interaction_position_python_xy": [
+        38.5671,
+        55.377
+      ],
+      "limitations": [
+        "Referência a raiz decorativa independente; sem propriedade lógica investigável atribuída."
+      ],
+      "logical_type_candidate": "tree",
+      "python_position_xy": [
+        37.2171,
+        55.377
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "D2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "birchtree_1_83001",
+        "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+        "authored_transform": {
+          "position": [
+            37.2171,
+            6.07063,
+            -55.377
+          ],
+          "scale": [
+            2.3947537764872613,
+            2.39475,
+            2.3947537764872613
+          ],
+          "rotation_basis": [
+            [
+              -0.816476424089022,
+              0.0,
+              0.5773787742087543
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.5773787742087543,
+              0.0,
+              -0.816476424089022
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "b3f6bcb840cf28346087b0146543a51e28a122fb59f85d32626ddbf0da97957a",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "birchtree_1_83001",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "tree-02",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "authoring_position_clearance_note": "Inventário de raízes; não certifica colisão física.",
+      "properties_candidate": [],
+      "property_note": "Nenhuma propriedade nova proposta; estado e revelações permanecem sob contratos existentes.",
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "asset_inspection": {
+        "asset_id": "tree_birchtree_1",
+        "unscaled_bounds_m": [
+          1.70186030864716,
+          3.57379984855652,
+          2.47973012924194
+        ],
+        "triangles": 1704,
+        "materials": [
+          "Black",
+          "DarkGreen",
+          "Green",
+          "White"
+        ],
+        "scene": "res://scenes/natures/library/trees/birchtree_1.tscn"
+      }
+    },
+    {
+      "altitude_m": 5.16385936737061,
+      "asset_reference": "res://scenes/natures/structures/caves/cave_entrance_trellis_optimized.tscn",
+      "category": "structure",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 110.682609558105,
+      "entrance_godot_xyz": [
+        -89.0,
+        5.16385936737061,
+        -65.8000030517578
+      ],
+      "godot_position_xyz": [
+        -89.0,
+        5.16385936737061,
+        -65.8000030517578
+      ],
+      "id": "cave-01",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        -89.0,
+        5.52149486541748,
+        -64.3000030517578
+      ],
+      "interaction_position_python_xy": [
+        -89.0,
+        64.3000030517578
+      ],
+      "limitations": [
+        "Estrutura é visual; não cria abrigo, colisão, navegação nem benefício biológico.",
+        "Acesso por marcador Entrance; cave-01 é somente entrada, sem interior transitável."
+      ],
+      "logical_type_candidate": "cave",
+      "orientation_yaw_rad": 0.0,
+      "python_position_xy": [
+        -89.0,
+        65.8000030517578
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "A2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "structure_root_godot_xyz": [
+        -89.0,
+        4.60756731033325,
+        -69.0
+      ],
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/Cave01/Entrance"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 2.20446252822876,
+      "asset_reference": "res://scenes/natures/structures/burrows/burrow.tscn",
+      "category": "structure",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 82.8228378295898,
+      "entrance_godot_xyz": [
+        -78.0,
+        2.20446252822876,
+        27.8500003814697
+      ],
+      "godot_position_xyz": [
+        -78.0,
+        2.20446252822876,
+        27.8500003814697
+      ],
+      "id": "burrow-01",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        -78.0,
+        2.11260318756104,
+        26.3500003814697
+      ],
+      "interaction_position_python_xy": [
+        -78.0,
+        -26.3500003814697
+      ],
+      "limitations": [
+        "Estrutura é visual; não cria abrigo, colisão, navegação nem benefício biológico.",
+        "Acesso por marcador Entrance; cave-01 é somente entrada, sem interior transitável."
+      ],
+      "logical_type_candidate": "burrow",
+      "orientation_yaw_rad": 0.0,
+      "python_position_xy": [
+        -78.0,
+        -27.8500003814697
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "A4",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "structure_root_godot_xyz": [
+        -78.0,
+        2.20446252822876,
+        28.0
+      ],
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/Burrow01/Entrance"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 3.22475051879883,
+      "asset_reference": "res://scenes/natures/structures/burrows/burrow.tscn",
+      "category": "structure",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 138.740127563477,
+      "entrance_godot_xyz": [
+        -92.0,
+        3.22475051879883,
+        103.849998474121
+      ],
+      "godot_position_xyz": [
+        -92.0,
+        3.22475051879883,
+        103.849998474121
+      ],
+      "id": "burrow-02",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        -92.0,
+        3.12580823898315,
+        102.349998474121
+      ],
+      "interaction_position_python_xy": [
+        -92.0,
+        -102.349998474121
+      ],
+      "limitations": [
+        "Estrutura é visual; não cria abrigo, colisão, navegação nem benefício biológico.",
+        "Acesso por marcador Entrance; cave-01 é somente entrada, sem interior transitável."
+      ],
+      "logical_type_candidate": "burrow",
+      "orientation_yaw_rad": 0.0,
+      "python_position_xy": [
+        -92.0,
+        -103.849998474121
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "A5",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "structure_root_godot_xyz": [
+        -92.0,
+        3.22475051879883,
+        104.0
+      ],
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/Burrow02/Entrance"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 2.27328968048096,
+      "asset_reference": "res://scenes/natures/structures/hollow_logs/hollow_log.tscn",
+      "category": "structure",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 101.334213256836,
+      "entrance_godot_xyz": [
+        -94.0,
+        2.27328968048096,
+        37.8499984741211
+      ],
+      "godot_position_xyz": [
+        -94.0,
+        2.27328968048096,
+        37.8499984741211
+      ],
+      "id": "hollow-log-01",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        -94.0,
+        2.18873572349548,
+        36.3499984741211
+      ],
+      "interaction_position_python_xy": [
+        -94.0,
+        -36.3499984741211
+      ],
+      "limitations": [
+        "Estrutura é visual; não cria abrigo, colisão, navegação nem benefício biológico.",
+        "Acesso por marcador Entrance; cave-01 é somente entrada, sem interior transitável."
+      ],
+      "logical_type_candidate": "hollow_log",
+      "orientation_yaw_rad": 0.0,
+      "python_position_xy": [
+        -94.0,
+        -37.8499984741211
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "A4",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "structure_root_godot_xyz": [
+        -94.0,
+        2.27328968048096,
+        38.0
+      ],
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/HollowLog01/Entrance"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 2.62663054466248,
+      "asset_reference": "res://scenes/natures/structures/hollow_logs/hollow_log.tscn",
+      "category": "structure",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 86.9472351074219,
+      "entrance_godot_xyz": [
+        23.0,
+        2.62663054466248,
+        83.8499984741211
+      ],
+      "godot_position_xyz": [
+        23.0,
+        2.62663054466248,
+        83.8499984741211
+      ],
+      "id": "hollow-log-02",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        23.0,
+        2.54547333717346,
+        82.3499984741211
+      ],
+      "interaction_position_python_xy": [
+        23.0,
+        -82.3499984741211
+      ],
+      "limitations": [
+        "Estrutura é visual; não cria abrigo, colisão, navegação nem benefício biológico.",
+        "Acesso por marcador Entrance; cave-01 é somente entrada, sem interior transitável."
+      ],
+      "logical_type_candidate": "hollow_log",
+      "orientation_yaw_rad": 0.0,
+      "python_position_xy": [
+        23.0,
+        -83.8499984741211
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "C5",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "structure_root_godot_xyz": [
+        23.0,
+        2.62663054466248,
+        84.0
+      ],
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/HollowLog02/Entrance"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 2.58295917510986,
+      "asset_reference": "res://scenes/natures/structures/rock_shelters/rock_shelter.tscn",
+      "category": "structure",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 68.9798736572266,
+      "entrance_godot_xyz": [
+        -53.0,
+        2.58295917510986,
+        -44.1500015258789
+      ],
+      "godot_position_xyz": [
+        -53.0,
+        2.58295917510986,
+        -44.1500015258789
+      ],
+      "id": "rock-shelter-01",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        -53.0,
+        2.47410178184509,
+        -45.6500015258789
+      ],
+      "interaction_position_python_xy": [
+        -53.0,
+        45.6500015258789
+      ],
+      "limitations": [
+        "Estrutura é visual; não cria abrigo, colisão, navegação nem benefício biológico.",
+        "Acesso por marcador Entrance; cave-01 é somente entrada, sem interior transitável."
+      ],
+      "logical_type_candidate": "rock_shelter",
+      "orientation_yaw_rad": 0.0,
+      "python_position_xy": [
+        -53.0,
+        44.1500015258789
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "B2",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "structure_root_godot_xyz": [
+        -53.0,
+        2.58295917510986,
+        -44.0
+      ],
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/RockShelter01/Entrance"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": true
+    },
+    {
+      "altitude_m": 2.62155294418335,
+      "asset_reference": "res://scenes/natures/structures/rock_shelters/rock_shelter.tscn",
+      "category": "structure",
+      "decorative_obstacle_clearance": "not_certified_by_geography_mask",
+      "distance_from_spawn_m": 117.843208312988,
+      "entrance_godot_xyz": [
+        114.0,
+        2.62155294418335,
+        29.8500003814697
+      ],
+      "godot_position_xyz": [
+        114.0,
+        2.62155294418335,
+        29.8500003814697
+      ],
+      "id": "rock-shelter-02",
+      "interaction_distance_m": 1.5,
+      "interaction_position_godot_xyz": [
+        114.0,
+        2.50753712654114,
+        28.3500003814697
+      ],
+      "interaction_position_python_xy": [
+        114.0,
+        -28.3500003814697
+      ],
+      "limitations": [
+        "Estrutura é visual; não cria abrigo, colisão, navegação nem benefício biológico.",
+        "Acesso por marcador Entrance; cave-01 é somente entrada, sem interior transitável."
+      ],
+      "logical_type_candidate": "rock_shelter",
+      "orientation_yaw_rad": 0.0,
+      "python_position_xy": [
+        114.0,
+        -29.8500003814697
+      ],
+      "quantity_candidate": null,
+      "quantity_unit_candidate": "não aplicável",
+      "sector": "E4",
+      "selection_status": "spatial_candidate_requires_engineering_approval",
+      "structure_root_godot_xyz": [
+        114.0,
+        2.62155294418335,
+        30.0
+      ],
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/RockShelter02/Entrance"
+      },
+      "walkable_by_godot_sampler": true,
+      "within_backend_interaction_reach": true,
+      "local_walkable": true,
+      "reachable_from_spawn_by_validated_grid_segments": false
+    }
+  ],
+  "geography": {
+    "bounds_m": {
+      "max_x": 125.0,
+      "max_z": 125.0,
+      "min_x": -125.0,
+      "min_z": -125.0
+    },
+    "coordinate_convention": "godot_xz_to_python_xy_v2",
+    "environment_id": "rap-world-001-geography-v2",
+    "source_manifest": "res://data/world3d_vulpes_v2.json",
+    "source_scene": "res://scenes/WorldGeography3DDecoratedOptimized.tscn",
+    "spawn_godot_xyz": [
+      0.0,
+      1.244684278965,
+      0.0
+    ]
+  },
+  "interaction_reach_m_reference": 1.5,
+  "proposal_id": "RAP-WORLD-009E.1",
+  "proposal_revision": "ecosystem-initial-v1-spatial-refinement-1a",
+  "proposed_content_identity": {
+    "final_session_environment_identity": "pending_engineering_decision",
+    "functional_content_revision_candidate": "ecosystem-initial-v1-candidate",
+    "geography_environment_id_preserved": "rap-world-001-geography-v2"
+  },
+  "quantity_note": "Valores de água/alimento são provisórios de experimento; não são cadastro nem contrato aprovado.",
+  "status": "proposal_only_not_for_backend",
+  "content_note": "Proposta experimental apenas; não carregar no backend. Posições alimentares são instâncias temporárias da bancada, quantidades são provisórias."
+}

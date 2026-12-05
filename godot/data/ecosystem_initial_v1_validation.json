@@ -1,0 +1,230 @@
+{
+  "environment_id": "rap-world-001-geography-v2",
+  "coordinate_system": "godot_xz_to_python_xy_v2",
+  "manifest_objects": 0,
+  "manifest_obstacles": 0,
+  "mask_shape": [
+    251,
+    251
+  ],
+  "reachable_cells_from_spawn": 40400,
+  "fox_radius_m": 0.35,
+  "results": [
+    {
+      "id": "water-river-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": -0.7536728027280435,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "water-river-02",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": -0.5776043949326767,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "water-lake-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 0.6774963799721584,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "food-berries-01",
+      "status": "not_testable_no_position",
+      "reachable_from_spawn": null
+    },
+    {
+      "id": "food-berries-02",
+      "status": "not_testable_no_position",
+      "reachable_from_spawn": null
+    },
+    {
+      "id": "food-berries-03",
+      "status": "not_testable_no_position",
+      "reachable_from_spawn": null
+    },
+    {
+      "id": "food-berries-04",
+      "status": "not_testable_no_position",
+      "reachable_from_spawn": null
+    },
+    {
+      "id": "rock-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.0917230663567334,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "rock-02",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 3.13153251672996,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "fallen-log-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.17636376619339,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "fallen-log-02",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.526040077209475,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "tree-01",
+      "status": "not_testable_no_position",
+      "reachable_from_spawn": null
+    },
+    {
+      "id": "tree-02",
+      "status": "not_testable_no_position",
+      "reachable_from_spawn": null
+    },
+    {
+      "id": "cave-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 5.521494996977715,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "burrow-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.1126032699617108,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "burrow-02",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 3.12580825046825,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "hollow-log-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.188735821845512,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "hollow-log-02",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.5454733012338684,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "rock-shelter-01",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.4741018678914815,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": true,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    },
+    {
+      "id": "rock-shelter-02",
+      "status": "spatial_candidate",
+      "backend_mask_walkable": true,
+      "height_from_manifest_m": 2.5075371529580903,
+      "godot_sampler_walkable": true,
+      "within_action_reach": true,
+      "reachable_from_spawn_by_validated_grid_segments": false,
+      "path_method": "8-neighbor walkable-cell BFS; each edge checked by World3DManifest.segment_is_walkable; diagonal corner cutting blocked"
+    }
+  ],
+  "accessible_river_alternatives": [
+    {
+      "source_godot_xyz": [
+        65.8562591968626,
+        0.338014376929894,
+        -15.0
+      ],
+      "interaction_godot_xyz": [
+        64.3562591968626,
+        -0.753672262917644,
+        -15.0
+      ],
+      "python_xy": [
+        65.8562591968626,
+        15.0
+      ],
+      "interaction_python_xy": [
+        64.3562591968626,
+        15.0
+      ],
+      "z_section_m": -15.0,
+      "distance_from_spawn_m": 67.54292616850671
+    },
+    {
+      "source_godot_xyz": [
+        78.9848958047817,
+        0.402116733204303,
+        25.0
+      ],
+      "interaction_godot_xyz": [
+        77.4848958047817,
+        -0.577604491518691,
+        25.0
+      ],
+      "python_xy": [
+        78.9848958047817,
+        -25.0
+      ],
+      "interaction_python_xy": [
+        77.4848958047817,
+        -25.0
+      ],
+      "z_section_m": 25.0,
+      "distance_from_spawn_m": 82.84692972761405
+    }
+  ]
+}

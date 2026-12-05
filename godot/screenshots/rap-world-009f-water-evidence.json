@@ -1,0 +1,3489 @@
+{
+  "benchmark": {
+    "events_received": 42,
+    "fps_at_capture": 57.0,
+    "frame_process_ms_at_capture": 76.275,
+    "memory_static_bytes_at_capture": 70637583.0,
+    "metrics_ms": {
+      "bounded_run_ms": 475,
+      "initial_sync_ms": 34,
+      "reconnect_sync_ms": 76
+    },
+    "provider_latency_ms": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "renderer": "gl_compatibility",
+    "resolution": "(1280, 720)"
+  },
+  "coordinate_system": "godot_xz_to_python_xy_v2",
+  "cycles": [
+    {
+      "action_availability": [
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "wait",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "inspect",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": 1.5,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "approach",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "drink",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": 1.5,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "rest",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        }
+      ],
+      "action_available_at_decision": true,
+      "action_id": "339508f0-46e2-484f-a6e9-f2a4b53dd064",
+      "action_kind": "observe",
+      "action_parameters": {
+
+      },
+      "active_goal": {
+        "agent_id": "fox-live-demo",
+        "goal_id": "exploration",
+        "goal_type": "exploration",
+        "intensity": 20.0,
+        "last_evidence": {
+
+        },
+        "lifecycle": "active",
+        "objective": "Explorar o ambiente perceptível e obter informações novas.",
+        "origin": "internal",
+        "priority": 20.0,
+        "satisfaction": {
+          "discovery_recorded": true
+        },
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "updated_at": "2026-12-01T14:36:59.683210+00:00",
+        "updated_tick": 2.0
+      },
+      "agent_id": "fox-live-demo",
+      "behavior_profile": {
+        "caution": 50.0,
+        "curiosity": 50.0,
+        "familiarity": 50.0,
+        "flexibility": 50.0,
+        "persistence": 50.0
+      },
+      "behavior_updates": [],
+      "biological_transition": {
+        "action_delta": {
+          "energy": -1.0,
+          "health": 0.0,
+          "hunger": 0.0,
+          "thirst": 0.0
+        },
+        "delta": {
+          "energy": -1.5,
+          "health": 0.0,
+          "hunger": 1.0,
+          "thirst": 1.25
+        },
+        "metabolic_delta": {
+          "energy": -0.5,
+          "health": 0.0,
+          "hunger": 1.0,
+          "thirst": 1.25
+        },
+        "resource_units_consumed": 0.0,
+        "state_after": {
+          "critical_need_ticks": 0.0,
+          "energy": 97.5,
+          "health": 100.0,
+          "hunger": 23.0,
+          "thirst": 3.75
+        },
+        "state_before": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.0,
+          "health": 100.0,
+          "hunger": 22.0,
+          "thirst": 2.5
+        },
+        "ticks_advanced": 1.0
+      },
+      "completed_at": "2026-12-01T14:36:59.703518Z",
+      "context_metrics": {
+        "behavior_context_delta_chars": 213.0,
+        "behavior_profile_chars": 80.0,
+        "context_active_goal_chars": 400.0,
+        "context_available_actions_chars": 1149.0,
+        "context_behavior_profile_chars": 80.0,
+        "context_behavior_profile_note_chars": 88.0,
+        "context_chars": 11778.0,
+        "context_chars_without_behavior_profile": 11565.0,
+        "context_goal_chars": 60.0,
+        "context_learning_chars": 1209.0,
+        "context_limit_chars": 12000.0,
+        "context_memory_context_chars": 520.0,
+        "context_memory_summaries_chars": 280.0,
+        "context_motivations_chars": 100.0,
+        "context_pending_hypotheses_chars": 2.0,
+        "context_perception_chars": 844.0,
+        "context_previously_rejected_actions_chars": 2.0,
+        "context_prior_action_results_chars": 1742.0,
+        "context_recent_biological_events_chars": 3041.0,
+        "context_recent_experiences_chars": 102.0,
+        "context_related_discoveries_chars": 2.0,
+        "context_spatial_memory_chars": 110.0,
+        "evidence_candidates": 1.0,
+        "evidence_details_omitted": 0.0,
+        "evidence_details_selected": 1.0,
+        "experiences_candidates": 2.0,
+        "experiences_omitted": 0.0,
+        "experiences_selected": 2.0,
+        "knowledge_candidates": 1.0,
+        "knowledge_context_chars": 1209.0,
+        "learning_context_chars": 1209.0,
+        "learning_records_selected": 1.0,
+        "procedural_candidates": 0.0,
+        "procedural_omitted": 0.0,
+        "procedural_selected": 0.0,
+        "semantic_candidates": 1.0,
+        "semantic_omitted": 0.0,
+        "semantic_selected": 1.0,
+        "spatial_candidates": 1.0,
+        "spatial_context_chars": 110.0,
+        "spatial_omitted": 1.0,
+        "spatial_selected": 0.0
+      },
+      "cycle_id": "b962c029-efd6-5cac-95b0-db8c66a46040",
+      "discoveries": [],
+      "experiment_id": "live-aa472a16e8334f3f85c04a127a05e128",
+      "finish_reason": "mock",
+      "goal_transitions": [],
+      "hypothesis_id": null,
+      "hypothesis_statement": null,
+      "learning_classification": "not_applicable",
+      "learning_context": {
+        "procedural": [],
+        "semantic": [
+          {
+            "applicability": {
+              "action": "drink",
+              "resource_available": true,
+              "resource_type": "water",
+              "resource_units_consumed": 1.0
+            },
+            "confidence_label": "insufficient",
+            "confidence_score": 0.666666666666667,
+            "contradiction_count": 0.0,
+            "evidence_details": [
+              {
+                "action_effects": {
+                  "energy": 0.0,
+                  "health": 0.0,
+                  "hunger": 0.0,
+                  "thirst": -25.0
+                },
+                "cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+                "metabolic_effects": {
+                  "energy": -0.5,
+                  "health": 0.0,
+                  "hunger": 1.0,
+                  "thirst": 1.25
+                },
+                "polarity": "support",
+                "source_cycle_ids": [
+                  "f6d826eb-2e9d-5115-af24-2306167d209a"
+                ],
+                "state_after": {
+                  "critical_need_ticks": 0.0,
+                  "energy": 99.0,
+                  "health": 100.0,
+                  "hunger": 22.0,
+                  "thirst": 2.5
+                },
+                "state_before": {
+                  "critical_need_ticks": 0.0,
+                  "energy": 99.5,
+                  "health": 100.0,
+                  "hunger": 21.0,
+                  "thirst": 26.25
+                }
+              }
+            ],
+            "expected_result": {
+              "biology.thirst": "decreases"
+            },
+            "fingerprint": "semantic:drink:reduces:biology.thirst",
+            "first_cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+            "knowledge_id": "04271d2c6aae512f8679ef7519dc1635",
+            "last_cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+            "object_value": "biology.thirst",
+            "predicate": "reduces",
+            "statement": "drinking water reduces thirst",
+            "subject": "drink",
+            "support_count": 1.0,
+            "topic": "hydration",
+            "type": "semantic",
+            "validity_state": "insufficient"
+          }
+        ]
+      },
+      "learning_updates": [],
+      "memories_used": [
+        "episodic:cycle:f6d826eb-2e9d-5115-af24-2306167d209a",
+        "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+        "04271d2c6aae512f8679ef7519dc1635"
+      ],
+      "memory_context": [
+        {
+          "memory_id": "episodic:cycle:f6d826eb-2e9d-5115-af24-2306167d209a",
+          "memory_type": "episodic",
+          "relation": "recent experience",
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "source_discovery_id": null,
+          "source_event_id": null
+        },
+        {
+          "memory_id": "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+          "memory_type": "episodic",
+          "relation": "recent experience",
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "source_discovery_id": null,
+          "source_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0001"
+        }
+      ],
+      "memory_summaries": [
+        "Experiência: Tick 1: drink succeeded on water-river-01",
+        "Experiência: Raposa se aproximou de um alvo ou posição perceptível.",
+        "Registro fisiológico: biology.changed no tick 2",
+        "Registro fisiológico: resource.consumed no tick 2",
+        "Registro fisiológico: biology.changed no tick 1"
+      ],
+      "motivation_snapshot": [
+        {
+          "active": true,
+          "critical": false,
+          "intensity": 20.0,
+          "kind": "exploration",
+          "priority": 20.0,
+          "score": 4.0
+        }
+      ],
+      "objective": "RAP-WORLD-009F mock water",
+      "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+      "perception": {
+        "biology": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.0,
+          "health": 100.0,
+          "hunger": 22.0,
+          "incapacitated": false,
+          "levels": {
+            "energy": "normal",
+            "health": "normal",
+            "hunger": "normal",
+            "incapacitated": false,
+            "thirst": "normal"
+          },
+          "thirst": 2.5
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "fox_heading_degrees": 0.0,
+        "fox_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "resources": [
+          {
+            "available": true,
+            "interaction_reach_m": 1.5,
+            "object_id": "water-river-01",
+            "position": {
+              "x": 64.3562622070313,
+              "y": 15.0
+            },
+            "quantity": 7.0,
+            "type": "water",
+            "unit_size": 1.0
+          }
+        ],
+        "tick": 2.0,
+        "visible_objects": [
+          {
+            "apparent_properties": {
+              "local": "margem",
+              "tipo": "água"
+            },
+            "apparent_state": {
+
+            },
+            "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+            "bearing_degrees": 0.0,
+            "discovered_properties": [],
+            "distance_m": 0.0,
+            "object_ref": {
+              "object_id": "water-river-01"
+            }
+          }
+        ]
+      },
+      "perception_tick": 2.0,
+      "post_action_evaluated": true,
+      "post_action_goal": {
+        "agent_id": "fox-live-demo",
+        "goal_id": "exploration",
+        "goal_type": "exploration",
+        "intensity": 20.0,
+        "last_evidence": {
+
+        },
+        "lifecycle": "active",
+        "objective": "Explorar o ambiente perceptível e obter informações novas.",
+        "origin": "internal",
+        "priority": 20.0,
+        "satisfaction": {
+          "discovery_recorded": true
+        },
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "updated_at": "2026-12-01T14:36:59.713144+00:00",
+        "updated_tick": 3.0
+      },
+      "post_action_motivations": [
+        {
+          "active": true,
+          "critical": false,
+          "intensity": 20.0,
+          "kind": "exploration",
+          "priority": 20.0,
+          "score": 4.0
+        }
+      ],
+      "provider_context": null,
+      "provider_error_type": null,
+      "provider_id": "mock.scripted",
+      "provider_latency_ms": 0.0,
+      "rejected_action_history": [],
+      "replanning_required": false,
+      "response_length": 206.0,
+      "result_error": null,
+      "result_error_code": null,
+      "result_perception": {
+        "biology": {
+          "critical_need_ticks": 0.0,
+          "energy": 97.5,
+          "health": 100.0,
+          "hunger": 23.0,
+          "incapacitated": false,
+          "levels": {
+            "energy": "normal",
+            "health": "normal",
+            "hunger": "normal",
+            "incapacitated": false,
+            "thirst": "normal"
+          },
+          "thirst": 3.75
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "fox_heading_degrees": 0.0,
+        "fox_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "resources": [
+          {
+            "available": true,
+            "interaction_reach_m": 1.5,
+            "object_id": "water-river-01",
+            "position": {
+              "x": 64.3562622070313,
+              "y": 15.0
+            },
+            "quantity": 7.0,
+            "type": "water",
+            "unit_size": 1.0
+          }
+        ],
+        "tick": 3.0,
+        "visible_objects": [
+          {
+            "apparent_properties": {
+              "local": "margem",
+              "tipo": "água"
+            },
+            "apparent_state": {
+
+            },
+            "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+            "bearing_degrees": 0.0,
+            "discovered_properties": [],
+            "distance_m": 0.0,
+            "object_ref": {
+              "object_id": "water-river-01"
+            }
+          }
+        ]
+      },
+      "result_status": "succeeded",
+      "session_id": "aa472a16e8334f3f85c04a127a05e128",
+      "simulation_time": {
+        "contract_id": "simulation_time",
+        "contract_version": 1.0,
+        "day": 1.0,
+        "day_fraction": 0.250694444444444,
+        "day_length_microseconds": 86400000000.0,
+        "elapsed_simulation_microseconds": 60000000.0,
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "last_action_duration_microseconds": 30000000.0,
+        "last_action_id": "339508f0-46e2-484f-a6e9-f2a4b53dd064",
+        "last_cycle_id": "b962c029-efd6-5cac-95b0-db8c66a46040",
+        "origin": "backend_action_commit",
+        "revision": 3.0,
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "solar_boundaries": {
+          "amanhecer_end_hour": 7.0,
+          "entardecer_end_hour": 19.0,
+          "madrugada_end_hour": 5.0,
+          "manha_end_hour": 12.0,
+          "tarde_end_hour": 17.0
+        },
+        "solar_period": "amanhecer",
+        "start_day": 1.0,
+        "start_time_microseconds": 21600000000.0,
+        "time_of_day_microseconds": 21660000000.0
+      },
+      "spatial_context": {
+        "current_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "known_places": [
+          {
+            "age_ticks": 0.0,
+            "availability": true,
+            "availability_currently_known": true,
+            "distance_estimate_m": 0.0,
+            "evidence_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0005",
+            "first_observed_tick": 0.0,
+            "kind": "water",
+            "known_state": {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "resource": {
+                "quantity": 7.0,
+                "unit_size": 1.0
+              }
+            },
+            "last_observed_availability": true,
+            "last_observed_tick": 3.0,
+            "object_id": "water-river-01",
+            "observation_count": 5.0,
+            "stale": false,
+            "uncertainty_m": 0.25,
+            "x": 64.3562622070313,
+            "y": 15.0
+          }
+        ],
+        "visited_positions": [
+          {
+            "tick": 3.0,
+            "x": 64.356,
+            "y": 15.0
+          },
+          {
+            "tick": 2.0,
+            "x": 64.356,
+            "y": 15.0
+          },
+          {
+            "tick": 1.0,
+            "x": 64.356,
+            "y": 15.0
+          },
+          {
+            "tick": 0.0,
+            "x": 64.356,
+            "y": 15.0
+          }
+        ]
+      },
+      "started_at": "2026-12-01T14:36:59.676300Z",
+      "status": "completed",
+      "token_usage": null,
+      "validation_error_type": null,
+      "validation_fields": []
+    },
+    {
+      "action_availability": [
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "wait",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "inspect",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": 1.5,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "approach",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "drink",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": 1.5,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "rest",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        }
+      ],
+      "action_available_at_decision": true,
+      "action_id": "db56f31d-9239-49ac-b4f2-ec99f54c6788",
+      "action_kind": "drink",
+      "action_parameters": {
+        "target": {
+          "object_id": "water-river-01"
+        }
+      },
+      "active_goal": {
+        "agent_id": "fox-live-demo",
+        "goal_id": "exploration",
+        "goal_type": "exploration",
+        "intensity": 20.0,
+        "last_evidence": {
+
+        },
+        "lifecycle": "active",
+        "objective": "Explorar o ambiente perceptível e obter informações novas.",
+        "origin": "internal",
+        "priority": 20.0,
+        "satisfaction": {
+          "discovery_recorded": true
+        },
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "updated_at": "2026-12-01T14:36:59.623598+00:00",
+        "updated_tick": 1.0
+      },
+      "agent_id": "fox-live-demo",
+      "behavior_profile": {
+        "caution": 50.0,
+        "curiosity": 50.0,
+        "familiarity": 50.0,
+        "flexibility": 50.0,
+        "persistence": 50.0
+      },
+      "behavior_updates": [],
+      "biological_transition": {
+        "action_delta": {
+          "energy": 0.0,
+          "health": 0.0,
+          "hunger": 0.0,
+          "thirst": -25.0
+        },
+        "delta": {
+          "energy": -0.5,
+          "health": 0.0,
+          "hunger": 1.0,
+          "thirst": -23.75
+        },
+        "metabolic_delta": {
+          "energy": -0.5,
+          "health": 0.0,
+          "hunger": 1.0,
+          "thirst": 1.25
+        },
+        "resource_units_consumed": 1.0,
+        "state_after": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.0,
+          "health": 100.0,
+          "hunger": 22.0,
+          "thirst": 2.5
+        },
+        "state_before": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.5,
+          "health": 100.0,
+          "hunger": 21.0,
+          "thirst": 26.25
+        },
+        "ticks_advanced": 1.0
+      },
+      "completed_at": "2026-12-01T14:36:59.644825Z",
+      "context_metrics": {
+        "behavior_context_delta_chars": 213.0,
+        "behavior_profile_chars": 80.0,
+        "context_active_goal_chars": 400.0,
+        "context_available_actions_chars": 1149.0,
+        "context_behavior_profile_chars": 80.0,
+        "context_behavior_profile_note_chars": 88.0,
+        "context_chars": 7325.0,
+        "context_chars_without_behavior_profile": 7112.0,
+        "context_goal_chars": 60.0,
+        "context_learning_chars": 31.0,
+        "context_limit_chars": 12000.0,
+        "context_memory_context_chars": 298.0,
+        "context_memory_summaries_chars": 121.0,
+        "context_motivations_chars": 100.0,
+        "context_pending_hypotheses_chars": 2.0,
+        "context_perception_chars": 848.0,
+        "context_previously_rejected_actions_chars": 2.0,
+        "context_prior_action_results_chars": 872.0,
+        "context_recent_biological_events_chars": 1057.0,
+        "context_recent_experiences_chars": 58.0,
+        "context_related_discoveries_chars": 2.0,
+        "context_spatial_memory_chars": 110.0,
+        "evidence_candidates": 0.0,
+        "evidence_details_omitted": 0.0,
+        "evidence_details_selected": 0.0,
+        "experiences_candidates": 1.0,
+        "experiences_omitted": 0.0,
+        "experiences_selected": 1.0,
+        "knowledge_candidates": 0.0,
+        "knowledge_context_chars": 31.0,
+        "learning_context_chars": 31.0,
+        "learning_records_selected": 0.0,
+        "procedural_candidates": 0.0,
+        "procedural_omitted": 0.0,
+        "procedural_selected": 0.0,
+        "semantic_candidates": 0.0,
+        "semantic_omitted": 0.0,
+        "semantic_selected": 0.0,
+        "spatial_candidates": 1.0,
+        "spatial_context_chars": 110.0,
+        "spatial_omitted": 1.0,
+        "spatial_selected": 0.0
+      },
+      "cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+      "discoveries": [],
+      "experiment_id": "live-aa472a16e8334f3f85c04a127a05e128",
+      "finish_reason": "mock",
+      "goal_transitions": [],
+      "hypothesis_id": null,
+      "hypothesis_statement": null,
+      "learning_classification": "supported",
+      "learning_context": {
+        "procedural": [],
+        "semantic": []
+      },
+      "learning_updates": [
+        {
+          "confidence_label": "insufficient",
+          "confidence_score": 0.666666666666667,
+          "contradiction_count": 0.0,
+          "knowledge_id": "04271d2c6aae512f8679ef7519dc1635",
+          "source_cycle_ids": [
+            "f6d826eb-2e9d-5115-af24-2306167d209a"
+          ],
+          "statement": "drinking water reduces thirst",
+          "support_count": 1.0,
+          "topic": "hydration",
+          "transition": "created",
+          "type": "semantic",
+          "validity_state": "insufficient"
+        }
+      ],
+      "memories_used": [
+        "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001"
+      ],
+      "memory_context": [
+        {
+          "memory_id": "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+          "memory_type": "episodic",
+          "relation": "recent experience",
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "source_discovery_id": null,
+          "source_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0001"
+        }
+      ],
+      "memory_summaries": [
+        "Experiência: Raposa se aproximou de um alvo ou posição perceptível.",
+        "Registro fisiológico: biology.changed no tick 1"
+      ],
+      "motivation_snapshot": [
+        {
+          "active": true,
+          "critical": false,
+          "intensity": 20.0,
+          "kind": "exploration",
+          "priority": 20.0,
+          "score": 4.0
+        }
+      ],
+      "objective": "RAP-WORLD-009F mock water",
+      "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+      "perception": {
+        "biology": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.5,
+          "health": 100.0,
+          "hunger": 21.0,
+          "incapacitated": false,
+          "levels": {
+            "energy": "normal",
+            "health": "normal",
+            "hunger": "normal",
+            "incapacitated": false,
+            "thirst": "moderado"
+          },
+          "thirst": 26.25
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "fox_heading_degrees": 0.0,
+        "fox_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "resources": [
+          {
+            "available": true,
+            "interaction_reach_m": 1.5,
+            "object_id": "water-river-01",
+            "position": {
+              "x": 64.3562622070313,
+              "y": 15.0
+            },
+            "quantity": 8.0,
+            "type": "water",
+            "unit_size": 1.0
+          }
+        ],
+        "tick": 1.0,
+        "visible_objects": [
+          {
+            "apparent_properties": {
+              "local": "margem",
+              "tipo": "água"
+            },
+            "apparent_state": {
+
+            },
+            "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+            "bearing_degrees": 0.0,
+            "discovered_properties": [],
+            "distance_m": 0.0,
+            "object_ref": {
+              "object_id": "water-river-01"
+            }
+          }
+        ]
+      },
+      "perception_tick": 1.0,
+      "post_action_evaluated": true,
+      "post_action_goal": {
+        "agent_id": "fox-live-demo",
+        "goal_id": "exploration",
+        "goal_type": "exploration",
+        "intensity": 20.0,
+        "last_evidence": {
+
+        },
+        "lifecycle": "active",
+        "objective": "Explorar o ambiente perceptível e obter informações novas.",
+        "origin": "internal",
+        "priority": 20.0,
+        "satisfaction": {
+          "discovery_recorded": true
+        },
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "updated_at": "2026-12-01T14:36:59.654296+00:00",
+        "updated_tick": 2.0
+      },
+      "post_action_motivations": [
+        {
+          "active": true,
+          "critical": false,
+          "intensity": 20.0,
+          "kind": "exploration",
+          "priority": 20.0,
+          "score": 4.0
+        }
+      ],
+      "provider_context": null,
+      "provider_error_type": null,
+      "provider_id": "mock.scripted",
+      "provider_latency_ms": 0.0,
+      "rejected_action_history": [],
+      "replanning_required": false,
+      "response_length": 243.0,
+      "result_error": null,
+      "result_error_code": null,
+      "result_perception": {
+        "biology": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.0,
+          "health": 100.0,
+          "hunger": 22.0,
+          "incapacitated": false,
+          "levels": {
+            "energy": "normal",
+            "health": "normal",
+            "hunger": "normal",
+            "incapacitated": false,
+            "thirst": "normal"
+          },
+          "thirst": 2.5
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "fox_heading_degrees": 0.0,
+        "fox_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "resources": [
+          {
+            "available": true,
+            "interaction_reach_m": 1.5,
+            "object_id": "water-river-01",
+            "position": {
+              "x": 64.3562622070313,
+              "y": 15.0
+            },
+            "quantity": 7.0,
+            "type": "water",
+            "unit_size": 1.0
+          }
+        ],
+        "tick": 2.0,
+        "visible_objects": [
+          {
+            "apparent_properties": {
+              "local": "margem",
+              "tipo": "água"
+            },
+            "apparent_state": {
+
+            },
+            "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+            "bearing_degrees": 0.0,
+            "discovered_properties": [],
+            "distance_m": 0.0,
+            "object_ref": {
+              "object_id": "water-river-01"
+            }
+          }
+        ]
+      },
+      "result_status": "succeeded",
+      "session_id": "aa472a16e8334f3f85c04a127a05e128",
+      "simulation_time": {
+        "contract_id": "simulation_time",
+        "contract_version": 1.0,
+        "day": 1.0,
+        "day_fraction": 0.250347222222222,
+        "day_length_microseconds": 86400000000.0,
+        "elapsed_simulation_microseconds": 30000000.0,
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "last_action_duration_microseconds": 30000000.0,
+        "last_action_id": "db56f31d-9239-49ac-b4f2-ec99f54c6788",
+        "last_cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+        "origin": "backend_action_commit",
+        "revision": 2.0,
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "solar_boundaries": {
+          "amanhecer_end_hour": 7.0,
+          "entardecer_end_hour": 19.0,
+          "madrugada_end_hour": 5.0,
+          "manha_end_hour": 12.0,
+          "tarde_end_hour": 17.0
+        },
+        "solar_period": "amanhecer",
+        "start_day": 1.0,
+        "start_time_microseconds": 21600000000.0,
+        "time_of_day_microseconds": 21630000000.0
+      },
+      "spatial_context": {
+        "current_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "known_places": [
+          {
+            "age_ticks": 1.0,
+            "availability": true,
+            "availability_currently_known": true,
+            "distance_estimate_m": 0.0,
+            "evidence_event_id": null,
+            "first_observed_tick": 0.0,
+            "kind": "water",
+            "known_state": {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "resource": {
+                "quantity": 8.0,
+                "unit_size": 1.0
+              }
+            },
+            "last_observed_availability": true,
+            "last_observed_tick": 1.0,
+            "object_id": "water-river-01",
+            "observation_count": 3.0,
+            "stale": false,
+            "uncertainty_m": 0.25,
+            "x": 64.3562622070313,
+            "y": 15.0
+          }
+        ],
+        "visited_positions": [
+          {
+            "tick": 1.0,
+            "x": 64.356,
+            "y": 15.0
+          },
+          {
+            "tick": 0.0,
+            "x": 64.356,
+            "y": 15.0
+          }
+        ]
+      },
+      "started_at": "2026-12-01T14:36:59.616889Z",
+      "status": "completed",
+      "token_usage": null,
+      "validation_error_type": null,
+      "validation_fields": []
+    },
+    {
+      "action_availability": [
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "wait",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "inspect",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": 1.5,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "approach",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 0.0,
+          "kind": "drink",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": 1.5,
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        {
+          "available": false,
+          "distance_m": null,
+          "kind": "rest",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": "action_not_available",
+          "required_reach_m": null,
+          "target": null
+        }
+      ],
+      "action_available_at_decision": true,
+      "action_id": "60d4b9d5-8d24-405e-98e9-23e6784d670a",
+      "action_kind": "approach",
+      "action_parameters": {
+        "target": {
+          "object_id": "water-river-01"
+        }
+      },
+      "active_goal": {
+        "agent_id": "fox-live-demo",
+        "goal_id": "exploration",
+        "goal_type": "exploration",
+        "intensity": 20.0,
+        "last_evidence": {
+
+        },
+        "lifecycle": "active",
+        "objective": "Explorar o ambiente perceptível e obter informações novas.",
+        "origin": "internal",
+        "priority": 20.0,
+        "satisfaction": {
+          "discovery_recorded": true
+        },
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "updated_at": "2026-12-01T14:36:59.563500+00:00",
+        "updated_tick": 0.0
+      },
+      "agent_id": "fox-live-demo",
+      "behavior_profile": {
+        "caution": 50.0,
+        "curiosity": 50.0,
+        "familiarity": 50.0,
+        "flexibility": 50.0,
+        "persistence": 50.0
+      },
+      "behavior_updates": [],
+      "biological_transition": {
+        "action_delta": {
+          "energy": 0.0,
+          "health": 0.0,
+          "hunger": 0.0,
+          "thirst": 0.0
+        },
+        "delta": {
+          "energy": -0.5,
+          "health": 0.0,
+          "hunger": 1.0,
+          "thirst": 1.25
+        },
+        "metabolic_delta": {
+          "energy": -0.5,
+          "health": 0.0,
+          "hunger": 1.0,
+          "thirst": 1.25
+        },
+        "resource_units_consumed": 0.0,
+        "state_after": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.5,
+          "health": 100.0,
+          "hunger": 21.0,
+          "thirst": 26.25
+        },
+        "state_before": {
+          "critical_need_ticks": 0.0,
+          "energy": 100.0,
+          "health": 100.0,
+          "hunger": 20.0,
+          "thirst": 25.0
+        },
+        "ticks_advanced": 1.0
+      },
+      "completed_at": "2026-12-01T14:36:59.586824Z",
+      "context_metrics": {
+        "behavior_context_delta_chars": 213.0,
+        "behavior_profile_chars": 80.0,
+        "context_active_goal_chars": 400.0,
+        "context_available_actions_chars": 1168.0,
+        "context_behavior_profile_chars": 80.0,
+        "context_behavior_profile_note_chars": 88.0,
+        "context_chars": 4948.0,
+        "context_chars_without_behavior_profile": 4735.0,
+        "context_goal_chars": 60.0,
+        "context_learning_chars": 31.0,
+        "context_limit_chars": 12000.0,
+        "context_memory_context_chars": 2.0,
+        "context_memory_summaries_chars": 2.0,
+        "context_motivations_chars": 100.0,
+        "context_pending_hypotheses_chars": 2.0,
+        "context_perception_chars": 848.0,
+        "context_previously_rejected_actions_chars": 2.0,
+        "context_prior_action_results_chars": 2.0,
+        "context_recent_biological_events_chars": 2.0,
+        "context_recent_experiences_chars": 2.0,
+        "context_related_discoveries_chars": 2.0,
+        "context_spatial_memory_chars": 110.0,
+        "evidence_candidates": 0.0,
+        "evidence_details_omitted": 0.0,
+        "evidence_details_selected": 0.0,
+        "experiences_candidates": 0.0,
+        "experiences_omitted": 0.0,
+        "experiences_selected": 0.0,
+        "knowledge_candidates": 0.0,
+        "knowledge_context_chars": 31.0,
+        "learning_context_chars": 31.0,
+        "learning_records_selected": 0.0,
+        "procedural_candidates": 0.0,
+        "procedural_omitted": 0.0,
+        "procedural_selected": 0.0,
+        "semantic_candidates": 0.0,
+        "semantic_omitted": 0.0,
+        "semantic_selected": 0.0,
+        "spatial_candidates": 0.0,
+        "spatial_context_chars": 110.0,
+        "spatial_omitted": 0.0,
+        "spatial_selected": 0.0
+      },
+      "cycle_id": "c54d7e6d-320a-5746-b7e2-850321c45982",
+      "discoveries": [],
+      "experiment_id": "live-aa472a16e8334f3f85c04a127a05e128",
+      "finish_reason": "mock",
+      "goal_transitions": [
+        {
+          "agent_id": "fox-live-demo",
+          "evidence": {
+
+          },
+          "from_lifecycle": "candidate",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "occurred_at": "2026-12-01T14:36:59.564359+00:00",
+          "origin": "internal",
+          "priority": 20.0,
+          "reason": "deterministic motivation selection",
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "tick": 0.0,
+          "to_lifecycle": "active",
+          "transition_id": "b0b9f0d499fb4e879a1317ccd4490cd4"
+        }
+      ],
+      "hypothesis_id": null,
+      "hypothesis_statement": null,
+      "learning_classification": "not_applicable",
+      "learning_context": {
+        "procedural": [],
+        "semantic": []
+      },
+      "learning_updates": [],
+      "memories_used": [],
+      "memory_context": [],
+      "memory_summaries": [],
+      "motivation_snapshot": [
+        {
+          "active": true,
+          "critical": false,
+          "intensity": 20.0,
+          "kind": "exploration",
+          "priority": 20.0,
+          "score": 4.0
+        }
+      ],
+      "objective": "RAP-WORLD-009F mock water",
+      "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+      "perception": {
+        "biology": {
+          "critical_need_ticks": 0.0,
+          "energy": 100.0,
+          "health": 100.0,
+          "hunger": 20.0,
+          "incapacitated": false,
+          "levels": {
+            "energy": "normal",
+            "health": "normal",
+            "hunger": "normal",
+            "incapacitated": false,
+            "thirst": "moderado"
+          },
+          "thirst": 25.0
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "fox_heading_degrees": 0.0,
+        "fox_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "resources": [
+          {
+            "available": true,
+            "interaction_reach_m": 1.5,
+            "object_id": "water-river-01",
+            "position": {
+              "x": 64.3562622070313,
+              "y": 15.0
+            },
+            "quantity": 8.0,
+            "type": "water",
+            "unit_size": 1.0
+          }
+        ],
+        "tick": 0.0,
+        "visible_objects": [
+          {
+            "apparent_properties": {
+              "local": "margem",
+              "tipo": "água"
+            },
+            "apparent_state": {
+
+            },
+            "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+            "bearing_degrees": 0.0,
+            "discovered_properties": [],
+            "distance_m": 0.0,
+            "object_ref": {
+              "object_id": "water-river-01"
+            }
+          }
+        ]
+      },
+      "perception_tick": 0.0,
+      "post_action_evaluated": true,
+      "post_action_goal": {
+        "agent_id": "fox-live-demo",
+        "goal_id": "exploration",
+        "goal_type": "exploration",
+        "intensity": 20.0,
+        "last_evidence": {
+
+        },
+        "lifecycle": "active",
+        "objective": "Explorar o ambiente perceptível e obter informações novas.",
+        "origin": "internal",
+        "priority": 20.0,
+        "satisfaction": {
+          "discovery_recorded": true
+        },
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "updated_at": "2026-12-01T14:36:59.598430+00:00",
+        "updated_tick": 1.0
+      },
+      "post_action_motivations": [
+        {
+          "active": true,
+          "critical": false,
+          "intensity": 20.0,
+          "kind": "exploration",
+          "priority": 20.0,
+          "score": 4.0
+        }
+      ],
+      "provider_context": null,
+      "provider_error_type": null,
+      "provider_id": "mock.scripted",
+      "provider_latency_ms": 0.0,
+      "rejected_action_history": [],
+      "replanning_required": false,
+      "response_length": 246.0,
+      "result_error": null,
+      "result_error_code": null,
+      "result_perception": {
+        "biology": {
+          "critical_need_ticks": 0.0,
+          "energy": 99.5,
+          "health": 100.0,
+          "hunger": 21.0,
+          "incapacitated": false,
+          "levels": {
+            "energy": "normal",
+            "health": "normal",
+            "hunger": "normal",
+            "incapacitated": false,
+            "thirst": "moderado"
+          },
+          "thirst": 26.25
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "fox_heading_degrees": 0.0,
+        "fox_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "resources": [
+          {
+            "available": true,
+            "interaction_reach_m": 1.5,
+            "object_id": "water-river-01",
+            "position": {
+              "x": 64.3562622070313,
+              "y": 15.0
+            },
+            "quantity": 8.0,
+            "type": "water",
+            "unit_size": 1.0
+          }
+        ],
+        "tick": 1.0,
+        "visible_objects": [
+          {
+            "apparent_properties": {
+              "local": "margem",
+              "tipo": "água"
+            },
+            "apparent_state": {
+
+            },
+            "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+            "bearing_degrees": 0.0,
+            "discovered_properties": [],
+            "distance_m": 0.0,
+            "object_ref": {
+              "object_id": "water-river-01"
+            }
+          }
+        ]
+      },
+      "result_status": "succeeded",
+      "session_id": "aa472a16e8334f3f85c04a127a05e128",
+      "simulation_time": {
+        "contract_id": "simulation_time",
+        "contract_version": 1.0,
+        "day": 1.0,
+        "day_fraction": 0.25,
+        "day_length_microseconds": 86400000000.0,
+        "elapsed_simulation_microseconds": 0.0,
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "last_action_duration_microseconds": 0.0,
+        "last_action_id": "60d4b9d5-8d24-405e-98e9-23e6784d670a",
+        "last_cycle_id": "c54d7e6d-320a-5746-b7e2-850321c45982",
+        "origin": "backend_action_commit",
+        "revision": 1.0,
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "solar_boundaries": {
+          "amanhecer_end_hour": 7.0,
+          "entardecer_end_hour": 19.0,
+          "madrugada_end_hour": 5.0,
+          "manha_end_hour": 12.0,
+          "tarde_end_hour": 17.0
+        },
+        "solar_period": "amanhecer",
+        "start_day": 1.0,
+        "start_time_microseconds": 21600000000.0,
+        "time_of_day_microseconds": 21600000000.0
+      },
+      "spatial_context": {
+        "current_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "known_places": [
+          {
+            "age_ticks": 0.0,
+            "availability": true,
+            "availability_currently_known": true,
+            "distance_estimate_m": 0.0,
+            "evidence_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+            "first_observed_tick": 0.0,
+            "kind": "water",
+            "known_state": {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "resource": {
+                "quantity": 8.0,
+                "unit_size": 1.0
+              }
+            },
+            "last_observed_availability": true,
+            "last_observed_tick": 1.0,
+            "object_id": "water-river-01",
+            "observation_count": 2.0,
+            "stale": false,
+            "uncertainty_m": 0.25,
+            "x": 64.3562622070313,
+            "y": 15.0
+          }
+        ],
+        "visited_positions": [
+          {
+            "tick": 1.0,
+            "x": 64.356,
+            "y": 15.0
+          },
+          {
+            "tick": 0.0,
+            "x": 64.356,
+            "y": 15.0
+          }
+        ]
+      },
+      "started_at": "2026-12-01T14:36:59.554232Z",
+      "status": "completed",
+      "token_usage": null,
+      "validation_error_type": null,
+      "validation_fields": []
+    }
+  ],
+  "diagnostics_after_reconnect": {
+    "action_visual": {
+      "action": "",
+      "action_id": "",
+      "animation": "Idle",
+      "provisional": false,
+      "reason": "snapshot reset; history not replayed",
+      "result": "",
+      "state": "unknown"
+    },
+    "authoritative_godot": {
+      "x": 64.3562622070313,
+      "y": 0.0,
+      "z": -15.0
+    },
+    "authoritative_heading": 0.0,
+    "authoritative_python": {
+      "x": 64.3562622070313,
+      "y": 15.0
+    },
+    "connection": "sincronizado",
+    "coordinate_system": "godot_xz_to_python_xy_v2",
+    "entities": {
+      "convention": "godot_xz_to_python_xy_v2",
+      "entities": 1,
+      "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+      "markers_visible": false,
+      "positioned_resources": 1,
+      "rejected": 0,
+      "resources": 1,
+      "session_id": "aa472a16e8334f3f85c04a127a05e128",
+      "stale": 0
+    },
+    "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+    "error": "",
+    "interpolated_godot": {
+      "x": 64.3562545776367,
+      "y": -0.753663539886475,
+      "z": -14.9999990463257
+    },
+    "last_sequence": 40,
+    "last_snapshot": "2026-12-01T14:37:00.349875Z",
+    "protocol_version": 1,
+    "session_id": "aa472a16e8334f3f85c04a127a05e128",
+    "simulation_time": {
+      "age_milliseconds": 237,
+      "contract_version": 1.0,
+      "day": 1.0,
+      "divergence_fraction": 0.0,
+      "elapsed_simulation_microseconds": 60000000,
+      "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+      "last_action_duration_microseconds": 30000000.0,
+      "presentation_fraction": 0.250694444444444,
+      "revision": 3.0,
+      "session_id": "aa472a16e8334f3f85c04a127a05e128",
+      "solar_period": "amanhecer",
+      "source": "snapshot",
+      "status": "sincronizado por snapshot",
+      "time": "06:01"
+    },
+    "spatial_divergence": "",
+    "sync_state": "sincronizado",
+    "visual_yaw": 1.55463548334941
+  },
+  "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+  "events_received": [
+    {
+      "action": "",
+      "event_type": "session.snapshot",
+      "result": "active",
+      "sequence": 0.0
+    },
+    {
+      "action": "",
+      "event_type": "operation.started",
+      "result": "",
+      "sequence": 1.0
+    },
+    {
+      "action": "",
+      "event_type": "goal.transitioned",
+      "result": "",
+      "sequence": 2.0
+    },
+    {
+      "action": "",
+      "event_type": "motivation.assessed",
+      "result": "",
+      "sequence": 3.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.started",
+      "result": "",
+      "sequence": 4.0
+    },
+    {
+      "action": "",
+      "event_type": "spatial.observed",
+      "result": "",
+      "sequence": 5.0
+    },
+    {
+      "action": {
+        "id": "60d4b9d5-8d24-405e-98e9-23e6784d670a",
+        "kind": "approach",
+        "parameters": {
+          "target": {
+            "object_id": "water-river-01"
+          }
+        }
+      },
+      "event_type": "decision.accepted",
+      "result": "",
+      "sequence": 6.0
+    },
+    {
+      "action": "",
+      "event_type": "action.started",
+      "result": "",
+      "sequence": 7.0
+    },
+    {
+      "action": "",
+      "event_type": "action.completed",
+      "result": "succeeded",
+      "sequence": 8.0
+    },
+    {
+      "action": "",
+      "event_type": "environment.approach",
+      "result": "",
+      "sequence": 9.0
+    },
+    {
+      "action": "",
+      "event_type": "environment.biology.changed",
+      "result": "",
+      "sequence": 10.0
+    },
+    {
+      "action": "",
+      "event_type": "spatial.updated",
+      "result": "",
+      "sequence": 11.0
+    },
+    {
+      "action": "",
+      "event_type": "motivation.assessed",
+      "result": "",
+      "sequence": 12.0
+    },
+    {
+      "action": "",
+      "event_type": "learning.experience.recorded",
+      "result": "",
+      "sequence": 13.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.completed",
+      "result": "completed",
+      "sequence": 14.0
+    },
+    {
+      "action": "",
+      "event_type": "motivation.assessed",
+      "result": "",
+      "sequence": 15.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.started",
+      "result": "",
+      "sequence": 16.0
+    },
+    {
+      "action": "",
+      "event_type": "spatial.observed",
+      "result": "",
+      "sequence": 17.0
+    },
+    {
+      "action": {
+        "id": "db56f31d-9239-49ac-b4f2-ec99f54c6788",
+        "kind": "drink",
+        "parameters": {
+          "target": {
+            "object_id": "water-river-01"
+          }
+        }
+      },
+      "event_type": "decision.accepted",
+      "result": "",
+      "sequence": 18.0
+    },
+    {
+      "action": "",
+      "event_type": "action.started",
+      "result": "",
+      "sequence": 19.0
+    },
+    {
+      "action": "",
+      "event_type": "action.completed",
+      "result": "succeeded",
+      "sequence": 20.0
+    },
+    {
+      "action": "",
+      "event_type": "environment.resource.consumed",
+      "result": "",
+      "sequence": 21.0
+    },
+    {
+      "action": "",
+      "event_type": "environment.biology.changed",
+      "result": "",
+      "sequence": 22.0
+    },
+    {
+      "action": "",
+      "event_type": "spatial.updated",
+      "result": "",
+      "sequence": 23.0
+    },
+    {
+      "action": "",
+      "event_type": "motivation.assessed",
+      "result": "",
+      "sequence": 24.0
+    },
+    {
+      "action": "",
+      "event_type": "learning.experience.recorded",
+      "result": "",
+      "sequence": 25.0
+    },
+    {
+      "action": "",
+      "event_type": "learning.knowledge.created",
+      "result": "",
+      "sequence": 26.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.completed",
+      "result": "completed",
+      "sequence": 27.0
+    },
+    {
+      "action": "",
+      "event_type": "motivation.assessed",
+      "result": "",
+      "sequence": 28.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.started",
+      "result": "",
+      "sequence": 29.0
+    },
+    {
+      "action": "",
+      "event_type": "spatial.observed",
+      "result": "",
+      "sequence": 30.0
+    },
+    {
+      "action": {
+        "id": "339508f0-46e2-484f-a6e9-f2a4b53dd064",
+        "kind": "observe",
+        "parameters": {
+
+        }
+      },
+      "event_type": "decision.accepted",
+      "result": "",
+      "sequence": 31.0
+    },
+    {
+      "action": "",
+      "event_type": "action.started",
+      "result": "",
+      "sequence": 32.0
+    },
+    {
+      "action": "",
+      "event_type": "action.completed",
+      "result": "succeeded",
+      "sequence": 33.0
+    },
+    {
+      "action": "",
+      "event_type": "environment.observation",
+      "result": "",
+      "sequence": 34.0
+    },
+    {
+      "action": "",
+      "event_type": "environment.biology.changed",
+      "result": "",
+      "sequence": 35.0
+    },
+    {
+      "action": "",
+      "event_type": "spatial.updated",
+      "result": "",
+      "sequence": 36.0
+    },
+    {
+      "action": "",
+      "event_type": "motivation.assessed",
+      "result": "",
+      "sequence": 37.0
+    },
+    {
+      "action": "",
+      "event_type": "learning.experience.recorded",
+      "result": "",
+      "sequence": 38.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.completed",
+      "result": "completed",
+      "sequence": 39.0
+    },
+    {
+      "action": "",
+      "event_type": "operation.completed",
+      "result": "completed",
+      "sequence": 40.0
+    },
+    {
+      "action": "",
+      "event_type": "session.snapshot",
+      "result": "active",
+      "sequence": 40.0
+    }
+  ],
+  "functional_quantities_after_reconnect": {
+    "food-berries-01": {
+      "available": true,
+      "quantity": 5.0
+    },
+    "food-berries-02": {
+      "available": true,
+      "quantity": 5.0
+    },
+    "food-berries-03": {
+      "available": true,
+      "quantity": 5.0
+    },
+    "food-berries-04": {
+      "available": true,
+      "quantity": 5.0
+    },
+    "water-lake-01": {
+      "available": true,
+      "quantity": 8.0
+    },
+    "water-river-01": {
+      "available": true,
+      "quantity": 7.0
+    },
+    "water-river-02": {
+      "available": true,
+      "quantity": 8.0
+    }
+  },
+  "job": {
+    "completed_at": "2026-12-01T14:36:59.733764Z",
+    "completed_cycles": 3.0,
+    "error": null,
+    "job_id": "4b77e2b8-2fd8-4723-87c9-b9d0cff7dcb3",
+    "requested_cycles": 3.0,
+    "results": [
+      {
+        "action_availability": [
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "wait",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "inspect",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": 1.5,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "approach",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "drink",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": 1.5,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": false,
+            "distance_m": null,
+            "kind": "rest",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": "action_not_available",
+            "required_reach_m": null,
+            "target": null
+          }
+        ],
+        "action_available_at_decision": true,
+        "action_id": "60d4b9d5-8d24-405e-98e9-23e6784d670a",
+        "action_kind": "approach",
+        "action_parameters": {
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        "active_goal": {
+          "agent_id": "fox-live-demo",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "last_evidence": {
+
+          },
+          "lifecycle": "active",
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "origin": "internal",
+          "priority": 20.0,
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "updated_at": "2026-12-01T14:36:59.563500+00:00",
+          "updated_tick": 0.0
+        },
+        "agent_id": "fox-live-demo",
+        "behavior_profile": {
+          "caution": 50.0,
+          "curiosity": 50.0,
+          "familiarity": 50.0,
+          "flexibility": 50.0,
+          "persistence": 50.0
+        },
+        "behavior_updates": [],
+        "biological_transition": {
+          "action_delta": {
+            "energy": 0.0,
+            "health": 0.0,
+            "hunger": 0.0,
+            "thirst": 0.0
+          },
+          "delta": {
+            "energy": -0.5,
+            "health": 0.0,
+            "hunger": 1.0,
+            "thirst": 1.25
+          },
+          "metabolic_delta": {
+            "energy": -0.5,
+            "health": 0.0,
+            "hunger": 1.0,
+            "thirst": 1.25
+          },
+          "resource_units_consumed": 0.0,
+          "state_after": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.5,
+            "health": 100.0,
+            "hunger": 21.0,
+            "thirst": 26.25
+          },
+          "state_before": {
+            "critical_need_ticks": 0.0,
+            "energy": 100.0,
+            "health": 100.0,
+            "hunger": 20.0,
+            "thirst": 25.0
+          },
+          "ticks_advanced": 1.0
+        },
+        "completed_at": "2026-12-01T14:36:59.586824Z",
+        "context_metrics": {
+          "behavior_context_delta_chars": 213.0,
+          "behavior_profile_chars": 80.0,
+          "context_active_goal_chars": 400.0,
+          "context_available_actions_chars": 1168.0,
+          "context_behavior_profile_chars": 80.0,
+          "context_behavior_profile_note_chars": 88.0,
+          "context_chars": 4948.0,
+          "context_chars_without_behavior_profile": 4735.0,
+          "context_goal_chars": 60.0,
+          "context_learning_chars": 31.0,
+          "context_limit_chars": 12000.0,
+          "context_memory_context_chars": 2.0,
+          "context_memory_summaries_chars": 2.0,
+          "context_motivations_chars": 100.0,
+          "context_pending_hypotheses_chars": 2.0,
+          "context_perception_chars": 848.0,
+          "context_previously_rejected_actions_chars": 2.0,
+          "context_prior_action_results_chars": 2.0,
+          "context_recent_biological_events_chars": 2.0,
+          "context_recent_experiences_chars": 2.0,
+          "context_related_discoveries_chars": 2.0,
+          "context_spatial_memory_chars": 110.0,
+          "evidence_candidates": 0.0,
+          "evidence_details_omitted": 0.0,
+          "evidence_details_selected": 0.0,
+          "experiences_candidates": 0.0,
+          "experiences_omitted": 0.0,
+          "experiences_selected": 0.0,
+          "knowledge_candidates": 0.0,
+          "knowledge_context_chars": 31.0,
+          "learning_context_chars": 31.0,
+          "learning_records_selected": 0.0,
+          "procedural_candidates": 0.0,
+          "procedural_omitted": 0.0,
+          "procedural_selected": 0.0,
+          "semantic_candidates": 0.0,
+          "semantic_omitted": 0.0,
+          "semantic_selected": 0.0,
+          "spatial_candidates": 0.0,
+          "spatial_context_chars": 110.0,
+          "spatial_omitted": 0.0,
+          "spatial_selected": 0.0
+        },
+        "cycle_id": "c54d7e6d-320a-5746-b7e2-850321c45982",
+        "discoveries": [],
+        "experiment_id": "live-aa472a16e8334f3f85c04a127a05e128",
+        "finish_reason": "mock",
+        "goal_transitions": [
+          {
+            "agent_id": "fox-live-demo",
+            "evidence": {
+
+            },
+            "from_lifecycle": "candidate",
+            "goal_id": "exploration",
+            "goal_type": "exploration",
+            "intensity": 20.0,
+            "objective": "Explorar o ambiente perceptível e obter informações novas.",
+            "occurred_at": "2026-12-01T14:36:59.564359+00:00",
+            "origin": "internal",
+            "priority": 20.0,
+            "reason": "deterministic motivation selection",
+            "satisfaction": {
+              "discovery_recorded": true
+            },
+            "session_id": "aa472a16e8334f3f85c04a127a05e128",
+            "tick": 0.0,
+            "to_lifecycle": "active",
+            "transition_id": "b0b9f0d499fb4e879a1317ccd4490cd4"
+          }
+        ],
+        "hypothesis_id": null,
+        "hypothesis_statement": null,
+        "learning_classification": "not_applicable",
+        "learning_context": {
+          "procedural": [],
+          "semantic": []
+        },
+        "learning_updates": [],
+        "memories_used": [],
+        "memory_context": [],
+        "memory_summaries": [],
+        "motivation_snapshot": [
+          {
+            "active": true,
+            "critical": false,
+            "intensity": 20.0,
+            "kind": "exploration",
+            "priority": 20.0,
+            "score": 4.0
+          }
+        ],
+        "objective": "RAP-WORLD-009F mock water",
+        "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+        "perception": {
+          "biology": {
+            "critical_need_ticks": 0.0,
+            "energy": 100.0,
+            "health": 100.0,
+            "hunger": 20.0,
+            "incapacitated": false,
+            "levels": {
+              "energy": "normal",
+              "health": "normal",
+              "hunger": "normal",
+              "incapacitated": false,
+              "thirst": "moderado"
+            },
+            "thirst": 25.0
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "fox_heading_degrees": 0.0,
+          "fox_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "resources": [
+            {
+              "available": true,
+              "interaction_reach_m": 1.5,
+              "object_id": "water-river-01",
+              "position": {
+                "x": 64.3562622070313,
+                "y": 15.0
+              },
+              "quantity": 8.0,
+              "type": "water",
+              "unit_size": 1.0
+            }
+          ],
+          "tick": 0.0,
+          "visible_objects": [
+            {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+              "bearing_degrees": 0.0,
+              "discovered_properties": [],
+              "distance_m": 0.0,
+              "object_ref": {
+                "object_id": "water-river-01"
+              }
+            }
+          ]
+        },
+        "perception_tick": 0.0,
+        "post_action_evaluated": true,
+        "post_action_goal": {
+          "agent_id": "fox-live-demo",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "last_evidence": {
+
+          },
+          "lifecycle": "active",
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "origin": "internal",
+          "priority": 20.0,
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "updated_at": "2026-12-01T14:36:59.598430+00:00",
+          "updated_tick": 1.0
+        },
+        "post_action_motivations": [
+          {
+            "active": true,
+            "critical": false,
+            "intensity": 20.0,
+            "kind": "exploration",
+            "priority": 20.0,
+            "score": 4.0
+          }
+        ],
+        "provider_context": null,
+        "provider_error_type": null,
+        "provider_id": "mock.scripted",
+        "provider_latency_ms": 0.0,
+        "rejected_action_history": [],
+        "replanning_required": false,
+        "response_length": 246.0,
+        "result_error": null,
+        "result_error_code": null,
+        "result_perception": {
+          "biology": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.5,
+            "health": 100.0,
+            "hunger": 21.0,
+            "incapacitated": false,
+            "levels": {
+              "energy": "normal",
+              "health": "normal",
+              "hunger": "normal",
+              "incapacitated": false,
+              "thirst": "moderado"
+            },
+            "thirst": 26.25
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "fox_heading_degrees": 0.0,
+          "fox_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "resources": [
+            {
+              "available": true,
+              "interaction_reach_m": 1.5,
+              "object_id": "water-river-01",
+              "position": {
+                "x": 64.3562622070313,
+                "y": 15.0
+              },
+              "quantity": 8.0,
+              "type": "water",
+              "unit_size": 1.0
+            }
+          ],
+          "tick": 1.0,
+          "visible_objects": [
+            {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+              "bearing_degrees": 0.0,
+              "discovered_properties": [],
+              "distance_m": 0.0,
+              "object_ref": {
+                "object_id": "water-river-01"
+              }
+            }
+          ]
+        },
+        "result_status": "succeeded",
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "simulation_time": {
+          "contract_id": "simulation_time",
+          "contract_version": 1.0,
+          "day": 1.0,
+          "day_fraction": 0.25,
+          "day_length_microseconds": 86400000000.0,
+          "elapsed_simulation_microseconds": 0.0,
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "last_action_duration_microseconds": 0.0,
+          "last_action_id": "60d4b9d5-8d24-405e-98e9-23e6784d670a",
+          "last_cycle_id": "c54d7e6d-320a-5746-b7e2-850321c45982",
+          "origin": "backend_action_commit",
+          "revision": 1.0,
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "solar_boundaries": {
+            "amanhecer_end_hour": 7.0,
+            "entardecer_end_hour": 19.0,
+            "madrugada_end_hour": 5.0,
+            "manha_end_hour": 12.0,
+            "tarde_end_hour": 17.0
+          },
+          "solar_period": "amanhecer",
+          "start_day": 1.0,
+          "start_time_microseconds": 21600000000.0,
+          "time_of_day_microseconds": 21600000000.0
+        },
+        "spatial_context": {
+          "current_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "known_places": [
+            {
+              "age_ticks": 0.0,
+              "availability": true,
+              "availability_currently_known": true,
+              "distance_estimate_m": 0.0,
+              "evidence_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+              "first_observed_tick": 0.0,
+              "kind": "water",
+              "known_state": {
+                "apparent_properties": {
+                  "local": "margem",
+                  "tipo": "água"
+                },
+                "apparent_state": {
+
+                },
+                "resource": {
+                  "quantity": 8.0,
+                  "unit_size": 1.0
+                }
+              },
+              "last_observed_availability": true,
+              "last_observed_tick": 1.0,
+              "object_id": "water-river-01",
+              "observation_count": 2.0,
+              "stale": false,
+              "uncertainty_m": 0.25,
+              "x": 64.3562622070313,
+              "y": 15.0
+            }
+          ],
+          "visited_positions": [
+            {
+              "tick": 1.0,
+              "x": 64.356,
+              "y": 15.0
+            },
+            {
+              "tick": 0.0,
+              "x": 64.356,
+              "y": 15.0
+            }
+          ]
+        },
+        "started_at": "2026-12-01T14:36:59.554232Z",
+        "status": "completed",
+        "token_usage": null,
+        "validation_error_type": null,
+        "validation_fields": []
+      },
+      {
+        "action_availability": [
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "wait",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "inspect",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": 1.5,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "approach",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "drink",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": 1.5,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "rest",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          }
+        ],
+        "action_available_at_decision": true,
+        "action_id": "db56f31d-9239-49ac-b4f2-ec99f54c6788",
+        "action_kind": "drink",
+        "action_parameters": {
+          "target": {
+            "object_id": "water-river-01"
+          }
+        },
+        "active_goal": {
+          "agent_id": "fox-live-demo",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "last_evidence": {
+
+          },
+          "lifecycle": "active",
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "origin": "internal",
+          "priority": 20.0,
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "updated_at": "2026-12-01T14:36:59.623598+00:00",
+          "updated_tick": 1.0
+        },
+        "agent_id": "fox-live-demo",
+        "behavior_profile": {
+          "caution": 50.0,
+          "curiosity": 50.0,
+          "familiarity": 50.0,
+          "flexibility": 50.0,
+          "persistence": 50.0
+        },
+        "behavior_updates": [],
+        "biological_transition": {
+          "action_delta": {
+            "energy": 0.0,
+            "health": 0.0,
+            "hunger": 0.0,
+            "thirst": -25.0
+          },
+          "delta": {
+            "energy": -0.5,
+            "health": 0.0,
+            "hunger": 1.0,
+            "thirst": -23.75
+          },
+          "metabolic_delta": {
+            "energy": -0.5,
+            "health": 0.0,
+            "hunger": 1.0,
+            "thirst": 1.25
+          },
+          "resource_units_consumed": 1.0,
+          "state_after": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.0,
+            "health": 100.0,
+            "hunger": 22.0,
+            "thirst": 2.5
+          },
+          "state_before": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.5,
+            "health": 100.0,
+            "hunger": 21.0,
+            "thirst": 26.25
+          },
+          "ticks_advanced": 1.0
+        },
+        "completed_at": "2026-12-01T14:36:59.644825Z",
+        "context_metrics": {
+          "behavior_context_delta_chars": 213.0,
+          "behavior_profile_chars": 80.0,
+          "context_active_goal_chars": 400.0,
+          "context_available_actions_chars": 1149.0,
+          "context_behavior_profile_chars": 80.0,
+          "context_behavior_profile_note_chars": 88.0,
+          "context_chars": 7325.0,
+          "context_chars_without_behavior_profile": 7112.0,
+          "context_goal_chars": 60.0,
+          "context_learning_chars": 31.0,
+          "context_limit_chars": 12000.0,
+          "context_memory_context_chars": 298.0,
+          "context_memory_summaries_chars": 121.0,
+          "context_motivations_chars": 100.0,
+          "context_pending_hypotheses_chars": 2.0,
+          "context_perception_chars": 848.0,
+          "context_previously_rejected_actions_chars": 2.0,
+          "context_prior_action_results_chars": 872.0,
+          "context_recent_biological_events_chars": 1057.0,
+          "context_recent_experiences_chars": 58.0,
+          "context_related_discoveries_chars": 2.0,
+          "context_spatial_memory_chars": 110.0,
+          "evidence_candidates": 0.0,
+          "evidence_details_omitted": 0.0,
+          "evidence_details_selected": 0.0,
+          "experiences_candidates": 1.0,
+          "experiences_omitted": 0.0,
+          "experiences_selected": 1.0,
+          "knowledge_candidates": 0.0,
+          "knowledge_context_chars": 31.0,
+          "learning_context_chars": 31.0,
+          "learning_records_selected": 0.0,
+          "procedural_candidates": 0.0,
+          "procedural_omitted": 0.0,
+          "procedural_selected": 0.0,
+          "semantic_candidates": 0.0,
+          "semantic_omitted": 0.0,
+          "semantic_selected": 0.0,
+          "spatial_candidates": 1.0,
+          "spatial_context_chars": 110.0,
+          "spatial_omitted": 1.0,
+          "spatial_selected": 0.0
+        },
+        "cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+        "discoveries": [],
+        "experiment_id": "live-aa472a16e8334f3f85c04a127a05e128",
+        "finish_reason": "mock",
+        "goal_transitions": [],
+        "hypothesis_id": null,
+        "hypothesis_statement": null,
+        "learning_classification": "supported",
+        "learning_context": {
+          "procedural": [],
+          "semantic": []
+        },
+        "learning_updates": [
+          {
+            "confidence_label": "insufficient",
+            "confidence_score": 0.666666666666667,
+            "contradiction_count": 0.0,
+            "knowledge_id": "04271d2c6aae512f8679ef7519dc1635",
+            "source_cycle_ids": [
+              "f6d826eb-2e9d-5115-af24-2306167d209a"
+            ],
+            "statement": "drinking water reduces thirst",
+            "support_count": 1.0,
+            "topic": "hydration",
+            "transition": "created",
+            "type": "semantic",
+            "validity_state": "insufficient"
+          }
+        ],
+        "memories_used": [
+          "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001"
+        ],
+        "memory_context": [
+          {
+            "memory_id": "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+            "memory_type": "episodic",
+            "relation": "recent experience",
+            "session_id": "aa472a16e8334f3f85c04a127a05e128",
+            "source_discovery_id": null,
+            "source_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0001"
+          }
+        ],
+        "memory_summaries": [
+          "Experiência: Raposa se aproximou de um alvo ou posição perceptível.",
+          "Registro fisiológico: biology.changed no tick 1"
+        ],
+        "motivation_snapshot": [
+          {
+            "active": true,
+            "critical": false,
+            "intensity": 20.0,
+            "kind": "exploration",
+            "priority": 20.0,
+            "score": 4.0
+          }
+        ],
+        "objective": "RAP-WORLD-009F mock water",
+        "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+        "perception": {
+          "biology": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.5,
+            "health": 100.0,
+            "hunger": 21.0,
+            "incapacitated": false,
+            "levels": {
+              "energy": "normal",
+              "health": "normal",
+              "hunger": "normal",
+              "incapacitated": false,
+              "thirst": "moderado"
+            },
+            "thirst": 26.25
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "fox_heading_degrees": 0.0,
+          "fox_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "resources": [
+            {
+              "available": true,
+              "interaction_reach_m": 1.5,
+              "object_id": "water-river-01",
+              "position": {
+                "x": 64.3562622070313,
+                "y": 15.0
+              },
+              "quantity": 8.0,
+              "type": "water",
+              "unit_size": 1.0
+            }
+          ],
+          "tick": 1.0,
+          "visible_objects": [
+            {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+              "bearing_degrees": 0.0,
+              "discovered_properties": [],
+              "distance_m": 0.0,
+              "object_ref": {
+                "object_id": "water-river-01"
+              }
+            }
+          ]
+        },
+        "perception_tick": 1.0,
+        "post_action_evaluated": true,
+        "post_action_goal": {
+          "agent_id": "fox-live-demo",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "last_evidence": {
+
+          },
+          "lifecycle": "active",
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "origin": "internal",
+          "priority": 20.0,
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "updated_at": "2026-12-01T14:36:59.654296+00:00",
+          "updated_tick": 2.0
+        },
+        "post_action_motivations": [
+          {
+            "active": true,
+            "critical": false,
+            "intensity": 20.0,
+            "kind": "exploration",
+            "priority": 20.0,
+            "score": 4.0
+          }
+        ],
+        "provider_context": null,
+        "provider_error_type": null,
+        "provider_id": "mock.scripted",
+        "provider_latency_ms": 0.0,
+        "rejected_action_history": [],
+        "replanning_required": false,
+        "response_length": 243.0,
+        "result_error": null,
+        "result_error_code": null,
+        "result_perception": {
+          "biology": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.0,
+            "health": 100.0,
+            "hunger": 22.0,
+            "incapacitated": false,
+            "levels": {
+              "energy": "normal",
+              "health": "normal",
+              "hunger": "normal",
+              "incapacitated": false,
+              "thirst": "normal"
+            },
+            "thirst": 2.5
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "fox_heading_degrees": 0.0,
+          "fox_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "resources": [
+            {
+              "available": true,
+              "interaction_reach_m": 1.5,
+              "object_id": "water-river-01",
+              "position": {
+                "x": 64.3562622070313,
+                "y": 15.0
+              },
+              "quantity": 7.0,
+              "type": "water",
+              "unit_size": 1.0
+            }
+          ],
+          "tick": 2.0,
+          "visible_objects": [
+            {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+              "bearing_degrees": 0.0,
+              "discovered_properties": [],
+              "distance_m": 0.0,
+              "object_ref": {
+                "object_id": "water-river-01"
+              }
+            }
+          ]
+        },
+        "result_status": "succeeded",
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "simulation_time": {
+          "contract_id": "simulation_time",
+          "contract_version": 1.0,
+          "day": 1.0,
+          "day_fraction": 0.250347222222222,
+          "day_length_microseconds": 86400000000.0,
+          "elapsed_simulation_microseconds": 30000000.0,
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "last_action_duration_microseconds": 30000000.0,
+          "last_action_id": "db56f31d-9239-49ac-b4f2-ec99f54c6788",
+          "last_cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+          "origin": "backend_action_commit",
+          "revision": 2.0,
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "solar_boundaries": {
+            "amanhecer_end_hour": 7.0,
+            "entardecer_end_hour": 19.0,
+            "madrugada_end_hour": 5.0,
+            "manha_end_hour": 12.0,
+            "tarde_end_hour": 17.0
+          },
+          "solar_period": "amanhecer",
+          "start_day": 1.0,
+          "start_time_microseconds": 21600000000.0,
+          "time_of_day_microseconds": 21630000000.0
+        },
+        "spatial_context": {
+          "current_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "known_places": [
+            {
+              "age_ticks": 1.0,
+              "availability": true,
+              "availability_currently_known": true,
+              "distance_estimate_m": 0.0,
+              "evidence_event_id": null,
+              "first_observed_tick": 0.0,
+              "kind": "water",
+              "known_state": {
+                "apparent_properties": {
+                  "local": "margem",
+                  "tipo": "água"
+                },
+                "apparent_state": {
+
+                },
+                "resource": {
+                  "quantity": 8.0,
+                  "unit_size": 1.0
+                }
+              },
+              "last_observed_availability": true,
+              "last_observed_tick": 1.0,
+              "object_id": "water-river-01",
+              "observation_count": 3.0,
+              "stale": false,
+              "uncertainty_m": 0.25,
+              "x": 64.3562622070313,
+              "y": 15.0
+            }
+          ],
+          "visited_positions": [
+            {
+              "tick": 1.0,
+              "x": 64.356,
+              "y": 15.0
+            },
+            {
+              "tick": 0.0,
+              "x": 64.356,
+              "y": 15.0
+            }
+          ]
+        },
+        "started_at": "2026-12-01T14:36:59.616889Z",
+        "status": "completed",
+        "token_usage": null,
+        "validation_error_type": null,
+        "validation_fields": []
+      },
+      {
+        "action_availability": [
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "wait",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "inspect",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": 1.5,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "approach",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 0.0,
+            "kind": "drink",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": 1.5,
+            "target": {
+              "object_id": "water-river-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "rest",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          }
+        ],
+        "action_available_at_decision": true,
+        "action_id": "339508f0-46e2-484f-a6e9-f2a4b53dd064",
+        "action_kind": "observe",
+        "action_parameters": {
+
+        },
+        "active_goal": {
+          "agent_id": "fox-live-demo",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "last_evidence": {
+
+          },
+          "lifecycle": "active",
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "origin": "internal",
+          "priority": 20.0,
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "updated_at": "2026-12-01T14:36:59.683210+00:00",
+          "updated_tick": 2.0
+        },
+        "agent_id": "fox-live-demo",
+        "behavior_profile": {
+          "caution": 50.0,
+          "curiosity": 50.0,
+          "familiarity": 50.0,
+          "flexibility": 50.0,
+          "persistence": 50.0
+        },
+        "behavior_updates": [],
+        "biological_transition": {
+          "action_delta": {
+            "energy": -1.0,
+            "health": 0.0,
+            "hunger": 0.0,
+            "thirst": 0.0
+          },
+          "delta": {
+            "energy": -1.5,
+            "health": 0.0,
+            "hunger": 1.0,
+            "thirst": 1.25
+          },
+          "metabolic_delta": {
+            "energy": -0.5,
+            "health": 0.0,
+            "hunger": 1.0,
+            "thirst": 1.25
+          },
+          "resource_units_consumed": 0.0,
+          "state_after": {
+            "critical_need_ticks": 0.0,
+            "energy": 97.5,
+            "health": 100.0,
+            "hunger": 23.0,
+            "thirst": 3.75
+          },
+          "state_before": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.0,
+            "health": 100.0,
+            "hunger": 22.0,
+            "thirst": 2.5
+          },
+          "ticks_advanced": 1.0
+        },
+        "completed_at": "2026-12-01T14:36:59.703518Z",
+        "context_metrics": {
+          "behavior_context_delta_chars": 213.0,
+          "behavior_profile_chars": 80.0,
+          "context_active_goal_chars": 400.0,
+          "context_available_actions_chars": 1149.0,
+          "context_behavior_profile_chars": 80.0,
+          "context_behavior_profile_note_chars": 88.0,
+          "context_chars": 11778.0,
+          "context_chars_without_behavior_profile": 11565.0,
+          "context_goal_chars": 60.0,
+          "context_learning_chars": 1209.0,
+          "context_limit_chars": 12000.0,
+          "context_memory_context_chars": 520.0,
+          "context_memory_summaries_chars": 280.0,
+          "context_motivations_chars": 100.0,
+          "context_pending_hypotheses_chars": 2.0,
+          "context_perception_chars": 844.0,
+          "context_previously_rejected_actions_chars": 2.0,
+          "context_prior_action_results_chars": 1742.0,
+          "context_recent_biological_events_chars": 3041.0,
+          "context_recent_experiences_chars": 102.0,
+          "context_related_discoveries_chars": 2.0,
+          "context_spatial_memory_chars": 110.0,
+          "evidence_candidates": 1.0,
+          "evidence_details_omitted": 0.0,
+          "evidence_details_selected": 1.0,
+          "experiences_candidates": 2.0,
+          "experiences_omitted": 0.0,
+          "experiences_selected": 2.0,
+          "knowledge_candidates": 1.0,
+          "knowledge_context_chars": 1209.0,
+          "learning_context_chars": 1209.0,
+          "learning_records_selected": 1.0,
+          "procedural_candidates": 0.0,
+          "procedural_omitted": 0.0,
+          "procedural_selected": 0.0,
+          "semantic_candidates": 1.0,
+          "semantic_omitted": 0.0,
+          "semantic_selected": 1.0,
+          "spatial_candidates": 1.0,
+          "spatial_context_chars": 110.0,
+          "spatial_omitted": 1.0,
+          "spatial_selected": 0.0
+        },
+        "cycle_id": "b962c029-efd6-5cac-95b0-db8c66a46040",
+        "discoveries": [],
+        "experiment_id": "live-aa472a16e8334f3f85c04a127a05e128",
+        "finish_reason": "mock",
+        "goal_transitions": [],
+        "hypothesis_id": null,
+        "hypothesis_statement": null,
+        "learning_classification": "not_applicable",
+        "learning_context": {
+          "procedural": [],
+          "semantic": [
+            {
+              "applicability": {
+                "action": "drink",
+                "resource_available": true,
+                "resource_type": "water",
+                "resource_units_consumed": 1.0
+              },
+              "confidence_label": "insufficient",
+              "confidence_score": 0.666666666666667,
+              "contradiction_count": 0.0,
+              "evidence_details": [
+                {
+                  "action_effects": {
+                    "energy": 0.0,
+                    "health": 0.0,
+                    "hunger": 0.0,
+                    "thirst": -25.0
+                  },
+                  "cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+                  "metabolic_effects": {
+                    "energy": -0.5,
+                    "health": 0.0,
+                    "hunger": 1.0,
+                    "thirst": 1.25
+                  },
+                  "polarity": "support",
+                  "source_cycle_ids": [
+                    "f6d826eb-2e9d-5115-af24-2306167d209a"
+                  ],
+                  "state_after": {
+                    "critical_need_ticks": 0.0,
+                    "energy": 99.0,
+                    "health": 100.0,
+                    "hunger": 22.0,
+                    "thirst": 2.5
+                  },
+                  "state_before": {
+                    "critical_need_ticks": 0.0,
+                    "energy": 99.5,
+                    "health": 100.0,
+                    "hunger": 21.0,
+                    "thirst": 26.25
+                  }
+                }
+              ],
+              "expected_result": {
+                "biology.thirst": "decreases"
+              },
+              "fingerprint": "semantic:drink:reduces:biology.thirst",
+              "first_cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+              "knowledge_id": "04271d2c6aae512f8679ef7519dc1635",
+              "last_cycle_id": "f6d826eb-2e9d-5115-af24-2306167d209a",
+              "object_value": "biology.thirst",
+              "predicate": "reduces",
+              "statement": "drinking water reduces thirst",
+              "subject": "drink",
+              "support_count": 1.0,
+              "topic": "hydration",
+              "type": "semantic",
+              "validity_state": "insufficient"
+            }
+          ]
+        },
+        "learning_updates": [],
+        "memories_used": [
+          "episodic:cycle:f6d826eb-2e9d-5115-af24-2306167d209a",
+          "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+          "04271d2c6aae512f8679ef7519dc1635"
+        ],
+        "memory_context": [
+          {
+            "memory_id": "episodic:cycle:f6d826eb-2e9d-5115-af24-2306167d209a",
+            "memory_type": "episodic",
+            "relation": "recent experience",
+            "session_id": "aa472a16e8334f3f85c04a127a05e128",
+            "source_discovery_id": null,
+            "source_event_id": null
+          },
+          {
+            "memory_id": "episodic:aa472a16e8334f3f85c04a127a05e128:event-a48de22be55f4e9eb44e3823927c6cb9-0001",
+            "memory_type": "episodic",
+            "relation": "recent experience",
+            "session_id": "aa472a16e8334f3f85c04a127a05e128",
+            "source_discovery_id": null,
+            "source_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0001"
+          }
+        ],
+        "memory_summaries": [
+          "Experiência: Tick 1: drink succeeded on water-river-01",
+          "Experiência: Raposa se aproximou de um alvo ou posição perceptível.",
+          "Registro fisiológico: biology.changed no tick 2",
+          "Registro fisiológico: resource.consumed no tick 2",
+          "Registro fisiológico: biology.changed no tick 1"
+        ],
+        "motivation_snapshot": [
+          {
+            "active": true,
+            "critical": false,
+            "intensity": 20.0,
+            "kind": "exploration",
+            "priority": 20.0,
+            "score": 4.0
+          }
+        ],
+        "objective": "RAP-WORLD-009F mock water",
+        "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+        "perception": {
+          "biology": {
+            "critical_need_ticks": 0.0,
+            "energy": 99.0,
+            "health": 100.0,
+            "hunger": 22.0,
+            "incapacitated": false,
+            "levels": {
+              "energy": "normal",
+              "health": "normal",
+              "hunger": "normal",
+              "incapacitated": false,
+              "thirst": "normal"
+            },
+            "thirst": 2.5
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "fox_heading_degrees": 0.0,
+          "fox_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "resources": [
+            {
+              "available": true,
+              "interaction_reach_m": 1.5,
+              "object_id": "water-river-01",
+              "position": {
+                "x": 64.3562622070313,
+                "y": 15.0
+              },
+              "quantity": 7.0,
+              "type": "water",
+              "unit_size": 1.0
+            }
+          ],
+          "tick": 2.0,
+          "visible_objects": [
+            {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+              "bearing_degrees": 0.0,
+              "discovered_properties": [],
+              "distance_m": 0.0,
+              "object_ref": {
+                "object_id": "water-river-01"
+              }
+            }
+          ]
+        },
+        "perception_tick": 2.0,
+        "post_action_evaluated": true,
+        "post_action_goal": {
+          "agent_id": "fox-live-demo",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "last_evidence": {
+
+          },
+          "lifecycle": "active",
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "origin": "internal",
+          "priority": 20.0,
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "updated_at": "2026-12-01T14:36:59.713144+00:00",
+          "updated_tick": 3.0
+        },
+        "post_action_motivations": [
+          {
+            "active": true,
+            "critical": false,
+            "intensity": 20.0,
+            "kind": "exploration",
+            "priority": 20.0,
+            "score": 4.0
+          }
+        ],
+        "provider_context": null,
+        "provider_error_type": null,
+        "provider_id": "mock.scripted",
+        "provider_latency_ms": 0.0,
+        "rejected_action_history": [],
+        "replanning_required": false,
+        "response_length": 206.0,
+        "result_error": null,
+        "result_error_code": null,
+        "result_perception": {
+          "biology": {
+            "critical_need_ticks": 0.0,
+            "energy": 97.5,
+            "health": 100.0,
+            "hunger": 23.0,
+            "incapacitated": false,
+            "levels": {
+              "energy": "normal",
+              "health": "normal",
+              "hunger": "normal",
+              "incapacitated": false,
+              "thirst": "normal"
+            },
+            "thirst": 3.75
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "fox_heading_degrees": 0.0,
+          "fox_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "resources": [
+            {
+              "available": true,
+              "interaction_reach_m": 1.5,
+              "object_id": "water-river-01",
+              "position": {
+                "x": 64.3562622070313,
+                "y": 15.0
+              },
+              "quantity": 7.0,
+              "type": "water",
+              "unit_size": 1.0
+            }
+          ],
+          "tick": 3.0,
+          "visible_objects": [
+            {
+              "apparent_properties": {
+                "local": "margem",
+                "tipo": "água"
+              },
+              "apparent_state": {
+
+              },
+              "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+              "bearing_degrees": 0.0,
+              "discovered_properties": [],
+              "distance_m": 0.0,
+              "object_ref": {
+                "object_id": "water-river-01"
+              }
+            }
+          ]
+        },
+        "result_status": "succeeded",
+        "session_id": "aa472a16e8334f3f85c04a127a05e128",
+        "simulation_time": {
+          "contract_id": "simulation_time",
+          "contract_version": 1.0,
+          "day": 1.0,
+          "day_fraction": 0.250694444444444,
+          "day_length_microseconds": 86400000000.0,
+          "elapsed_simulation_microseconds": 60000000.0,
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "last_action_duration_microseconds": 30000000.0,
+          "last_action_id": "339508f0-46e2-484f-a6e9-f2a4b53dd064",
+          "last_cycle_id": "b962c029-efd6-5cac-95b0-db8c66a46040",
+          "origin": "backend_action_commit",
+          "revision": 3.0,
+          "session_id": "aa472a16e8334f3f85c04a127a05e128",
+          "solar_boundaries": {
+            "amanhecer_end_hour": 7.0,
+            "entardecer_end_hour": 19.0,
+            "madrugada_end_hour": 5.0,
+            "manha_end_hour": 12.0,
+            "tarde_end_hour": 17.0
+          },
+          "solar_period": "amanhecer",
+          "start_day": 1.0,
+          "start_time_microseconds": 21600000000.0,
+          "time_of_day_microseconds": 21660000000.0
+        },
+        "spatial_context": {
+          "current_position": {
+            "x": 64.3562622070313,
+            "y": 15.0
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "known_places": [
+            {
+              "age_ticks": 0.0,
+              "availability": true,
+              "availability_currently_known": true,
+              "distance_estimate_m": 0.0,
+              "evidence_event_id": "event-a48de22be55f4e9eb44e3823927c6cb9-0005",
+              "first_observed_tick": 0.0,
+              "kind": "water",
+              "known_state": {
+                "apparent_properties": {
+                  "local": "margem",
+                  "tipo": "água"
+                },
+                "apparent_state": {
+
+                },
+                "resource": {
+                  "quantity": 7.0,
+                  "unit_size": 1.0
+                }
+              },
+              "last_observed_availability": true,
+              "last_observed_tick": 3.0,
+              "object_id": "water-river-01",
+              "observation_count": 5.0,
+              "stale": false,
+              "uncertainty_m": 0.25,
+              "x": 64.3562622070313,
+              "y": 15.0
+            }
+          ],
+          "visited_positions": [
+            {
+              "tick": 3.0,
+              "x": 64.356,
+              "y": 15.0
+            },
+            {
+              "tick": 2.0,
+              "x": 64.356,
+              "y": 15.0
+            },
+            {
+              "tick": 1.0,
+              "x": 64.356,
+              "y": 15.0
+            },
+            {
+              "tick": 0.0,
+              "x": 64.356,
+              "y": 15.0
+            }
+          ]
+        },
+        "started_at": "2026-12-01T14:36:59.676300Z",
+        "status": "completed",
+        "token_usage": null,
+        "validation_error_type": null,
+        "validation_fields": []
+      }
+    ],
+    "session_id": "aa472a16e8334f3f85c04a127a05e128",
+    "started_at": "2026-12-01T14:36:59.548964Z",
+    "status": "completed",
+    "stop_requested": false
+  },
+  "profile": "water",
+  "protocol_version": 1,
+  "session_id": "aa472a16e8334f3f85c04a127a05e128",
+  "snapshot_after_reconnect": "2026-12-01T14:37:00.349875Z"
+}

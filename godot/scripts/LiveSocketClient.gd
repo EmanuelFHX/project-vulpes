@@ -9,9 +9,11 @@ var session_id := ""
 var port := 8000
 var peer := WebSocketPeer.new()
 var last_sequence := -1
+var stream_epoch := ""
 var retry_elapsed := 0.0
 var auto_reconnect := false
 var was_open := false
+var awaiting_snapshot := true
 
 func connect_to_session(value: String, server_port := 8000) -> void:
 	auto_reconnect = true
@@ -58,7 +60,11 @@ func _process(delta: float) -> void:
 
 func _open() -> void:
 	peer = WebSocketPeer.new()
+	_begin_snapshot_epoch()
 	var url := "ws://127.0.0.1:%d/ws/sessions/%s" % [port, session_id]
+	var token := OS.get_environment("VULPES_OBSERVATORY_TOKEN")
+	if not token.is_empty():
+		peer.set_handshake_headers(PackedStringArray(["Authorization: Bearer %s" % token]))
 	var result := peer.connect_to_url(url)
 	if result != OK:
 		connection_changed.emit("falha ao conectar (%s); tentando novamente" % error_string(result))
@@ -77,13 +83,14 @@ func _consume_packet(raw: String) -> bool:
 			protocol_error.emit("Evento sem campo obrigatório: %s" % key)
 			_reconnect_now()
 			return false
-	if event["schema_version"] != 1 or event["session_id"] != session_id:
+	var version_value: Variant = event["schema_version"]
+	if typeof(version_value) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(version_value)) or float(version_value) != 1.0 or typeof(event["session_id"]) != TYPE_STRING or event["session_id"] != session_id:
 		protocol_error.emit("Versão ou sessão do evento não corresponde à assinatura.")
 		_reconnect_now()
 		return false
 	var sequence_value = event["sequence"]
-	if typeof(sequence_value) not in [TYPE_INT, TYPE_FLOAT] or typeof(event["payload"]) != TYPE_DICTIONARY:
-		protocol_error.emit("Sequência ou payload inválido no evento.")
+	if typeof(event["event_id"]) != TYPE_STRING or str(event["event_id"]).is_empty() or typeof(event["event_type"]) != TYPE_STRING or str(event["event_type"]).is_empty() or typeof(event["timestamp"]) != TYPE_STRING or typeof(sequence_value) not in [TYPE_INT, TYPE_FLOAT] or typeof(event["payload"]) != TYPE_DICTIONARY:
+		protocol_error.emit("Envelope contém identificador, tipo, timestamp, sequência ou payload inválido.")
 		_reconnect_now()
 		return false
 	var sequence_float := float(sequence_value)
@@ -93,11 +100,26 @@ func _consume_packet(raw: String) -> bool:
 		return false
 	var sequence := int(sequence_float)
 	if event["event_type"] == "session.snapshot":
-		if sequence < last_sequence:
+		var incoming_epoch := str(event.get("stream_epoch", "legacy"))
+		if incoming_epoch.is_empty():
+			protocol_error.emit("Snapshot sem identidade de stream válida.")
+			_reconnect_now()
+			return false
+		if not awaiting_snapshot and incoming_epoch == stream_epoch and sequence < last_sequence:
 			return true
+		stream_epoch = incoming_epoch
 		last_sequence = sequence
+		awaiting_snapshot = false
 		event_received.emit(event)
 		return true
+	if awaiting_snapshot:
+		protocol_error.emit("Aguardando snapshot inicial para estabelecer a sequência da sessão.")
+		_reconnect_now()
+		return false
+	if str(event.get("stream_epoch", "legacy")) != stream_epoch:
+		protocol_error.emit("Evento pertence a outra época de stream; aguardando snapshot.")
+		_reconnect_now()
+		return false
 	if sequence <= last_sequence:
 		return true # duplicate or stale message
 	if sequence != last_sequence + 1:
@@ -113,3 +135,8 @@ func _reconnect_now() -> void:
 		peer.close(1012, "Resynchronize from snapshot")
 	was_open = false
 	retry_elapsed = 0.0
+	_begin_snapshot_epoch()
+
+func _begin_snapshot_epoch() -> void:
+	last_sequence = -1
+	awaiting_snapshot = true

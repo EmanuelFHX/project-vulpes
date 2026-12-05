@@ -7,7 +7,7 @@ import threading
 from collections import defaultdict
 from datetime import UTC, datetime
 from typing import Any, Literal
-from uuid import NAMESPACE_URL, uuid5
+from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from pydantic import Field
 
@@ -17,6 +17,7 @@ from app.schemas.contracts import ContractModel
 class LiveEvent(ContractModel):
     schema_version: Literal[1] = 1
     session_id: str = Field(min_length=1, max_length=64)
+    stream_epoch: str = Field(default="legacy", min_length=1, max_length=64)
     event_id: str
     sequence: int = Field(ge=0)
     event_type: str
@@ -29,6 +30,7 @@ class LiveEventHub:
 
     def __init__(self, *, queue_size: int = 256) -> None:
         self.queue_size = queue_size
+        self.stream_epoch = uuid4().hex
         self._sequences: dict[str, int] = defaultdict(int)
         self._subscribers: dict[str, set[asyncio.Queue[LiveEvent | None]]] = defaultdict(set)
         self._subscriber_loops: dict[asyncio.Queue[LiveEvent | None], asyncio.AbstractEventLoop] = {}
@@ -44,7 +46,8 @@ class LiveEventHub:
         snapshot_sequence = self.last_sequence(session_id) if sequence is None else sequence
         return LiveEvent(
             session_id=session_id,
-            event_id=str(uuid5(NAMESPACE_URL, f"raposa-live:{session_id}:snapshot:{snapshot_sequence}")),
+            stream_epoch=self.stream_epoch,
+            event_id=str(uuid5(NAMESPACE_URL, f"raposa-live:{self.stream_epoch}:{session_id}:snapshot:{snapshot_sequence}")),
             sequence=snapshot_sequence,
             event_type="session.snapshot",
             payload=payload,
@@ -59,7 +62,8 @@ class LiveEventHub:
             sequence = self._sequences[session_id] + 1
             event = LiveEvent(
                 session_id=session_id,
-                event_id=str(uuid5(NAMESPACE_URL, f"raposa-live:{session_id}:{sequence}")),
+                stream_epoch=self.stream_epoch,
+                event_id=str(uuid5(NAMESPACE_URL, f"raposa-live:{self.stream_epoch}:{session_id}:{sequence}")),
                 sequence=sequence,
                 event_type=event_type,
                 payload=payload,

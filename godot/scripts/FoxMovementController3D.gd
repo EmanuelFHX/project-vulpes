@@ -28,6 +28,11 @@ var _desired_yaw := 0.0
 var _authorized := false
 var _state := "parado"
 var _last_rejection := ""
+var _external_authority := false
+var _external_target := Vector3.ZERO
+var _external_yaw := 0.0
+var _external_pose_active := false
+var _external_action := ""
 
 func _ready() -> void:
 	_terrain = get_node_or_null(terrain_path) as Node3D
@@ -36,11 +41,26 @@ func _ready() -> void:
 	assert(_tilt != null, "FoxMovementController3D requer o pivô SurfaceTilt/FoxVisual3D")
 	assert(_terrain != null and _terrain.has_method("height_at") and _terrain.has_method("is_walkable_at"), "Terreno deve expor height_at/is_walkable_at")
 	assert(_animation != null and _animation.has_method("set_locomotion"), "AnimationController3D requer set_locomotion")
+	if _animation.has_signal("visual_animation_finished"):
+		_animation.connect("visual_animation_finished", _on_visual_animation_finished)
 	assert(_segment_is_walkable(Vector3.ZERO, Vector3(1.0, 0.0, 0.0)), "Self-check: amostragem deve aceitar trecho caminhável")
 	assert(not _walkable(Vector3(100000.0, 0.0, 100000.0)), "Self-check: terreno deve rejeitar ponto fora dos limites")
 	reset_visual_state()
 
 func _process(delta: float) -> void:
+	if _external_authority:
+		if _external_pose_active:
+			var previous := _reference
+			_reference = _reference.lerp(_external_target, 1.0 - exp(-visual_speed_smoothing * delta))
+			_desired_yaw = _external_yaw
+			_visual_speed = previous.distance_to(_reference) / maxf(delta, 0.0001)
+			if _external_action == "approach":
+				var moving := previous.distance_squared_to(_reference) > 0.000001
+				_state = "aproximação visual interpolada" if moving else "aproximação aguardando atualização autoritativa"
+				_update_animation(&"Gallop" if _visual_speed > walk_speed_mps * 1.35 else &"Walk" if moving else &"Idle", clampf(_visual_speed / maxf(walk_speed_mps, 0.01), 0.1, max_animation_playback_multiplier) if moving else 1.0)
+		rotation.y = lerp_angle(rotation.y, _desired_yaw, 1.0 - exp(-yaw_smoothing * delta))
+		_update_visual_position(false, delta)
+		return
 	rotation.y = lerp_angle(rotation.y, _desired_yaw, 1.0 - exp(-yaw_smoothing * delta))
 	_update_tilt(delta)
 	if not _authorized:
@@ -70,6 +90,8 @@ func _process(delta: float) -> void:
 	_update_visual_position(false, delta)
 
 func set_reference_position(local_position: Vector3) -> void:
+	if _external_authority:
+		return
 	_reference = Vector3(local_position.x, 0.0, local_position.z)
 	_target = _reference
 	_authorized = false
@@ -80,6 +102,8 @@ func set_reference_position(local_position: Vector3) -> void:
 	_update_visual_position(true)
 
 func set_authorized_target(local_target: Vector3) -> bool:
+	if _external_authority:
+		return false
 	if _commanded_speed <= 0.0:
 		_last_rejection = "Destino rejeitado: defina velocidade visual positiva."
 		return false
@@ -100,6 +124,8 @@ func set_authorized_target(local_target: Vector3) -> bool:
 	return true
 
 func set_direction(direction: Vector2) -> void:
+	if _external_authority:
+		return
 	if direction.length_squared() < 0.0001:
 		return
 	_direction = direction.normalized()
@@ -112,6 +138,8 @@ func set_visual_speed(meters_per_second: float) -> void:
 	set_authorized_speed(meters_per_second)
 
 func set_authorized_speed(meters_per_second: float) -> void:
+	if _external_authority:
+		return
 	if not is_finite(meters_per_second):
 		return
 	_commanded_speed = maxf(meters_per_second, 0.0)
@@ -121,6 +149,8 @@ func set_authorized_speed(meters_per_second: float) -> void:
 		_update_locomotion()
 
 func stop_movement() -> void:
+	if _external_authority:
+		return
 	_authorized = false
 	_commanded_speed = 0.0
 	_target = _reference
@@ -128,12 +158,16 @@ func stop_movement() -> void:
 	_update_animation(&"Idle", 1.0)
 
 func observe_direction(direction: Vector2, inspect_ground: bool = false) -> void:
+	if _external_authority:
+		return
 	stop_movement()
 	set_direction(direction)
 	_state = "inspecionando" if inspect_ground else "observando"
 	_update_animation(&"Idle_2_HeadLow" if inspect_ground else &"Idle_2", 1.0)
 
 func reset_visual_state() -> void:
+	if _external_authority:
+		return
 	_reference = Vector3.ZERO
 	_target = _reference
 	_direction = Vector2(0.0, 1.0)
@@ -149,6 +183,8 @@ func reset_visual_state() -> void:
 	_update_animation(&"Idle", 1.0)
 
 func set_position_immediate(local_position: Vector3) -> bool:
+	if _external_authority:
+		return false
 	var candidate := Vector3(local_position.x, 0.0, local_position.z)
 	if not _walkable(candidate):
 		_last_rejection = "Posição rejeitada: ponto não caminhável."
@@ -157,15 +193,88 @@ func set_position_immediate(local_position: Vector3) -> bool:
 	_last_rejection = ""
 	return true
 
+func set_external_authority(enabled: bool) -> void:
+	_external_authority = enabled
+	_external_pose_active = false
+	_authorized = false
+	_commanded_speed = 0.0
+	_visual_speed = 0.0
+	_external_action = ""
+	if enabled:
+		_reference = Vector3(_reference.x, 0.0, _reference.z)
+		_target = _reference
+		_state = "aguardando estado autoritativo"
+		_update_animation(&"Idle", 1.0)
+	else:
+		reset_visual_state()
+
+func apply_authoritative_visual_pose(local_position: Vector3, yaw: float) -> String:
+	_external_authority = true
+	_external_target = Vector3(local_position.x, 0.0, local_position.z)
+	_external_yaw = wrapf(yaw, -PI, PI)
+	_external_pose_active = true
+	_authorized = false
+	_commanded_speed = 0.0
+	_state = "sincronizando posição autoritativa"
+	var map_size := float(_terrain.get("map_size_m"))
+	var in_bounds := absf(local_position.x) <= map_size * 0.5 and absf(local_position.z) <= map_size * 0.5
+	var walkable := _walkable(_external_target)
+	_last_rejection = "" if walkable else "Divergência geográfica: pose autoritativa fora da área caminhável local."
+	return "" if walkable else _last_rejection if in_bounds else "Divergência geográfica: pose autoritativa fora dos limites do terreno."
+
+func set_authoritative_action(action: String, animation_name: StringName, looping: bool = false) -> bool:
+	if not _external_authority:
+		return false
+	_external_action = action
+	_state = "ação autoritativa: %s" % action
+	_visual_speed = 0.0
+	if action == "approach":
+		_update_animation(&"Idle", 1.0)
+		return true
+	if _animation != null and _animation.has_method("play_visual_animation"):
+		return bool(_animation.call("play_visual_animation", animation_name, looping, 1.0))
+	return false
+
+func set_authoritative_action_result(status: String) -> void:
+	if not _external_authority:
+		return
+	if status == "rejected" or status == "failed":
+		_external_action = ""
+		_visual_speed = 0.0
+		_state = "ação autoritativa %s; representação neutra" % status
+		_update_animation(&"Idle", 1.0)
+
+func complete_authoritative_action(action: String, status: String) -> void:
+	if not _external_authority or status != "succeeded":
+		return
+	if action in ["eat", "inspect"]:
+		_external_action = ""
+		_state = "ação %s concluída pelo backend" % action
+		_update_animation(&"Idle", 1.0)
+	elif action == "approach" and _reference.distance_to(_external_target) <= 0.025:
+		_external_action = ""
+		_state = "ação approach concluída; estado visual reconciliado"
+		_update_animation(&"Idle", 1.0)
+
+func freeze_authoritative_visual() -> void:
+	if not _external_authority:
+		return
+	_external_target = _reference
+	_external_pose_active = false
+	_external_action = ""
+	_visual_speed = 0.0
+	_state = "desconectado; pose visual congelada até novo snapshot"
+	_update_animation(&"Idle", 1.0)
+
 func get_diagnostics() -> Dictionary:
 	var local := _terrain.to_local(_tilt.global_position) if _terrain != null and _tilt != null else Vector3.ZERO
 	return {
 		"estado": _state, "animacao": String(_animation.get_current_animation()) if _animation != null and _animation.has_method("get_current_animation") else "indisponível",
-		"velocidade_mps": _visual_speed if _authorized else 0.0,
+		"velocidade_mps": _visual_speed if _authorized or _external_authority else 0.0,
 		"velocidade_comandada": _commanded_speed if _authorized else 0.0,
-		"velocidade_visual": _visual_speed if _authorized else 0.0,
+		"velocidade_visual": _visual_speed if _authorized or _external_authority else 0.0,
 		"playback_multiplier": _animation_playback_multiplier(), "posicao_local": Vector2(local.x, local.z),
-		"alvo_local": Vector2(_target.x, _target.z),
+		"alvo_local": null if _external_authority else Vector2(_target.x, _target.z),
 		"altura": local.y, "inclinacao_graus": rad_to_deg(_surface_normal(_reference).angle_to(Vector3.UP)),
 		"rejeicao": _last_rejection
 	}
@@ -216,13 +325,21 @@ func _update_locomotion() -> void:
 	_update_animation(&"Gallop" if is_running else &"Walk", _animation_playback_multiplier())
 
 func _animation_playback_multiplier() -> float:
-	if _commanded_speed <= 0.0:
+	var speed := _visual_speed if _external_authority else _commanded_speed
+	if speed <= 0.0:
 		return 0.0
-	var reference_speed := run_speed_mps if _commanded_speed > walk_speed_mps * 1.35 else walk_speed_mps
-	return clampf(_visual_speed / maxf(reference_speed, 0.01), 0.1, max_animation_playback_multiplier)
+	var reference_speed := run_speed_mps if speed > walk_speed_mps * 1.35 else walk_speed_mps
+	return clampf(speed / maxf(reference_speed, 0.01), 0.1, max_animation_playback_multiplier)
 
 func _update_animation(name: StringName, speed: float) -> void:
 	if _animation != null and _animation.has_method("set_locomotion"):
 		if not bool(_animation.call("set_locomotion", name, speed)) and name != &"Idle":
 			_animation.call("set_locomotion", &"Idle", 1.0)
+
+func _on_visual_animation_finished(animation_name: StringName) -> void:
+	if not _external_authority or _external_action not in ["inspect", "eat"]:
+		return
+	if _animation != null and _animation.has_method("get_current_animation") and _animation.call("get_current_animation") == animation_name:
+		_state = "animação %s terminou; resultado continua sob autoridade do backend" % _external_action
+		_update_animation(&"Idle", 1.0)
 

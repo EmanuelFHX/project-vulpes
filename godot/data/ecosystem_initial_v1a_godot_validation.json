@@ -1,0 +1,32 @@
+{
+	"connectivity_layers": 19,
+	"fox_animation_tree_active": true,
+	"natural_structures": 7,
+	"temporary_berry_instances": 4,
+	"vegetation_batches": 112,
+	"vegetation_instances": 10009,
+	"water_checks": [
+		{
+			"horizontal_reach_m": 1.5,
+			"id": "water-river-01",
+			"interaction_ground_y_m": -0.753672802728043,
+			"surface_y_m": 0.338014376929894,
+			"vertical_delta_surface_to_ground_m": 1.09168717965794
+		},
+		{
+			"horizontal_reach_m": 1.5,
+			"id": "water-river-02",
+			"interaction_ground_y_m": -0.577604394932677,
+			"surface_y_m": 0.402116733204303,
+			"vertical_delta_surface_to_ground_m": 0.97972112813698
+		},
+		{
+			"horizontal_reach_m": 1.49999845027924,
+			"id": "water-lake-01",
+			"interaction_ground_y_m": 0.677496379972158,
+			"surface_y_m": 0.45,
+			"vertical_delta_surface_to_ground_m": -0.227496379972158
+		}
+	],
+	"world_scene": "res://scenes/WorldGeography3DDecoratedOptimized.tscn"
+}

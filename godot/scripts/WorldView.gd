@@ -1,5 +1,6 @@
 extends Node3D
 
+const SpatialConvention := preload("res://scripts/SimulationSpatialConvention3D.gd")
 const FLOOR_SIZE := 22.0
 var object_nodes: Dictionary = {}
 var label_nodes: Dictionary = {}
@@ -196,7 +197,8 @@ func clear_live_objects() -> void:
 
 func update_live_observation(objects: Array, fox_position: Dictionary, heading_degrees: float) -> void:
 	var fox_x := float(fox_position.get("x", 0.0))
-	var fox_z := -float(fox_position.get("y", 0.0))
+	var fox_y := float(fox_position.get("y", 0.0))
+	var fox_ground := SpatialConvention.python_to_godot(Vector2(fox_x, fox_y), SpatialConvention.V2)
 	var visible_ids: Dictionary = {}
 	for item in objects:
 		if typeof(item) != TYPE_DICTIONARY:
@@ -227,7 +229,10 @@ func update_live_observation(objects: Array, fox_position: Dictionary, heading_d
 			live_objects[id] = marker
 		var angle := deg_to_rad(heading_degrees + float(item.get("bearing_degrees", 0.0)))
 		var distance := float(item.get("distance_m", 0.0))
-		marker.position = Vector3(fox_x + distance * cos(angle), 0.35, fox_z - distance * sin(angle))
+		var offset := SpatialConvention.python_to_godot(
+			Vector2(distance * cos(angle), distance * sin(angle)), SpatialConvention.V2,
+		)
+		marker.position = Vector3(fox_ground.x + offset.x, 0.35, fox_ground.z + offset.z)
 		marker.visible = true
 		var text := str(item.get("appearance", "objeto percebido"))
 		for discovered in item.get("discovered_properties", []):

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/Fox.tscn" id="4_fox"]
 [ext_resource type="Script" uid="uid://d38ve2k3vsxih" path="res://scripts/SimulationObject3D.gd" id="5_object"]
 [ext_resource type="Script" uid="uid://bawv2e4uyf8pw" path="res://scripts/WalkableRegion3D.gd" id="6_walkable"]
-[ext_resource type="Shader" uid="uid://bf654wowvraru" path="res://shaders/stylized_atmosphere.gdshader" id="7_1ivfb"]
+[ext_resource type="Shader" path="res://shaders/stylized_atmosphere.gdshader" id="7_1ivfb"]
 [ext_resource type="Script" uid="uid://bescq8sp773k1" path="res://scripts/SimulationObstacle3D.gd" id="7_obstacle"]
 [ext_resource type="Script" uid="uid://8m3sr8mo2ouj" path="res://scripts/World3DLiveViewer.gd" id="8_viewer"]
 

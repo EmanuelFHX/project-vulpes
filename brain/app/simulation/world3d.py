@@ -1,7 +1,7 @@
 """Validated bridge from an authored Godot 3D scene to the authoritative 2D world.
 
 Godot X/Z is the horizontal plane; Godot Y is elevation. Python keeps its
-historical X/Y horizontal coordinates, with Python Y equal to Godot Z.
+historical X/Y horizontal coordinates; the manifest declares the Y/Z mapping.
 This module imports only an explicit export manifest, never scene visuals.
 """
 
@@ -16,6 +16,11 @@ from pydantic import ConfigDict, Field, model_validator
 
 from app.schemas.contracts import ContractModel, WorldPosition
 from app.simulation.models import RealWorldObject
+
+COORDINATE_SYSTEM_V1 = "godot_xz_to_python_xy_v1"
+COORDINATE_SYSTEM_V2 = "godot_xz_to_python_xy_v2"
+GEOGRAPHY_ENVIRONMENT_V1 = "rap-world-001-geography-v1"
+GEOGRAPHY_ENVIRONMENT_V2 = "rap-world-001-geography-v2"
 
 
 class Point3(ContractModel):
@@ -42,7 +47,14 @@ class FunctionalSceneObject(ContractModel):
     object_id: str = Field(min_length=1, max_length=64)
     kind: str = Field(min_length=1, max_length=48)
     position: Point3
+    interaction_position: Point3 | None = None
+    category: str | None = Field(default=None, max_length=24)
+    visual_reference: dict[str, Any] = Field(default_factory=dict)
+    accessibility: dict[str, Any] = Field(default_factory=dict)
     appearance: str = Field(default="Objeto observado.", max_length=240)
+    apparent_properties: dict[str, str] = Field(default_factory=dict)
+    hidden_properties: dict[str, str] = Field(default_factory=dict)
+    inspection_stages: list[list[dict[str, str]]] = Field(default_factory=list, max_length=16)
     simulation_enabled: bool = True
     usable_actions: list[str] = Field(default_factory=list, max_length=12)
     collision_radius_m: float = Field(default=0, ge=0, le=100)
@@ -50,6 +62,7 @@ class FunctionalSceneObject(ContractModel):
     blocks_vision: bool = False
     resource_type: str | None = Field(default=None, max_length=24)
     quantity: float | None = Field(default=None, ge=0)
+    unit_size: float | None = Field(default=None, gt=0)
 
 
 class HeightGrid(ContractModel):
@@ -83,7 +96,7 @@ class World3DManifest(ContractModel):
 
     schema_version: int = Field(ge=1, le=1)
     environment_id: str = Field(min_length=1, max_length=128)
-    coordinate_system: str = Field(pattern=r"^godot_xz_to_python_xy_v1$")
+    coordinate_system: str
     bounds: dict[str, float]
     height_grid: HeightGrid
     max_step_height_m: float = Field(default=0.45, ge=0, le=10)
@@ -95,6 +108,14 @@ class World3DManifest(ContractModel):
 
     @model_validator(mode="after")
     def validate_manifest(self) -> "World3DManifest":
+        if self.coordinate_system not in {COORDINATE_SYSTEM_V1, COORDINATE_SYSTEM_V2}:
+            raise ValueError("unsupported 3D coordinate_system")
+        expected_geography_id = {
+            COORDINATE_SYSTEM_V1: GEOGRAPHY_ENVIRONMENT_V1,
+            COORDINATE_SYSTEM_V2: GEOGRAPHY_ENVIRONMENT_V2,
+        }.get(self.coordinate_system)
+        if self.environment_id in {GEOGRAPHY_ENVIRONMENT_V1, GEOGRAPHY_ENVIRONMENT_V2} and self.environment_id != expected_geography_id:
+            raise ValueError("geography environment_id does not match coordinate_system")
         required = {"min_x", "max_x", "min_z", "max_z"}
         if set(self.bounds) != required:
             raise ValueError("bounds must contain exactly min_x, max_x, min_z, max_z")
@@ -121,6 +142,13 @@ class World3DManifest(ContractModel):
                 raise ValueError(f"resource {obj.object_id} must declare quantity")
             if obj.resource_type is None and obj.quantity is not None:
                 raise ValueError(f"non-resource {obj.object_id} cannot declare resource quantity")
+            if obj.resource_type is None and obj.unit_size is not None:
+                raise ValueError(f"non-resource {obj.object_id} cannot declare a resource unit")
+            if obj.interaction_position is not None and not (
+                self.bounds["min_x"] <= obj.interaction_position.x <= self.bounds["max_x"]
+                and self.bounds["min_z"] <= obj.interaction_position.z <= self.bounds["max_z"]
+            ):
+                raise ValueError(f"interaction point for {obj.object_id} lies outside world bounds")
         obstacle_ids = [item.obstacle_id for item in self.obstacles]
         if len(obstacle_ids) != len(set(obstacle_ids)):
             raise ValueError("navigation obstacle ids must be unique")
@@ -138,10 +166,21 @@ class World3DManifest(ContractModel):
         return self
 
     def python_position(self, point: Point3) -> WorldPosition:
-        """Drop visual elevation; retain the established horizontal coordinates."""
-        return WorldPosition(x=point.x, y=point.z)
+        """Drop elevation and convert the declared horizontal coordinate system."""
+        return WorldPosition(x=point.x, y=self._python_y(point.z))
 
-    def contains_walkable(self, x: float, z: float) -> bool:
+    def _python_y(self, godot_z: float) -> float:
+        return -godot_z if self.coordinate_system == COORDINATE_SYSTEM_V2 else godot_z
+
+    def _godot_z(self, python_y: float) -> float:
+        return -python_y if self.coordinate_system == COORDINATE_SYSTEM_V2 else python_y
+
+    def python_y_bounds(self) -> tuple[float, float]:
+        converted = (self._python_y(self.bounds["min_z"]), self._python_y(self.bounds["max_z"]))
+        return min(converted), max(converted)
+
+    def contains_walkable(self, x: float, y: float) -> bool:
+        z = self._godot_z(y)
         if not (self.bounds["min_x"] <= x <= self.bounds["max_x"] and self.bounds["min_z"] <= z <= self.bounds["max_z"]):
             return False
         if not self.walkable_regions:
@@ -160,7 +199,8 @@ class World3DManifest(ContractModel):
                 return False
         return True
 
-    def height_at(self, x: float, z: float) -> float | None:
+    def height_at(self, x: float, y: float) -> float | None:
+        z = self._godot_z(y)
         grid = self.height_grid
         col = (x - grid.origin_x) / grid.spacing_m
         row = (z - grid.origin_z) / grid.spacing_m
@@ -195,7 +235,9 @@ class World3DManifest(ContractModel):
                     return False
             previous_height = height
         for obstacle in self.obstacles:
-            distance = _point_segment_distance(obstacle.x, obstacle.z, start.x, start.y, end.x, end.y)
+            distance = _point_segment_distance(
+                obstacle.x, self._python_y(obstacle.z), start.x, start.y, end.x, end.y
+            )
             if distance < obstacle.radius_m + fox_radius_m:
                 return False
         return True
@@ -220,7 +262,7 @@ class World3DManifest(ContractModel):
                 return False
         for obstacle in self.obstacles:
             if obstacle.blocks_vision and _point_segment_distance(
-                obstacle.x, obstacle.z, start.x, start.y, end.x, end.y
+                obstacle.x, self._python_y(obstacle.z), start.x, start.y, end.x, end.y
             ) <= obstacle.radius_m:
                 return False
         return True
@@ -235,16 +277,24 @@ class World3DManifest(ContractModel):
             state: dict[str, Any] = {"available": True}
             if item.resource_type is not None:
                 physical["resource_type"] = item.resource_type
+                physical["unit_size"] = item.unit_size or 1.0
+                physical["initial_quantity"] = item.quantity
             if item.quantity is not None:
                 state["quantity"] = item.quantity
             result.append(RealWorldObject(
                 object_id=item.object_id, true_name=item.kind,
                 position=self.python_position(item.position), appearance=item.appearance,
-                apparent_properties={"tipo": item.kind}, apparent_state={},
-                physical_properties=physical, hidden_properties={},
+                interaction_position=(self.python_position(item.interaction_position)
+                                      if item.interaction_position is not None else None),
+                visual_reference=item.visual_reference, category=item.category,
+                accessibility=item.accessibility,
+                apparent_properties=item.apparent_properties or {"tipo": item.kind}, apparent_state={},
+                physical_properties=physical,
                 allowed_actions=frozenset(item.usable_actions), state=state,
                 collision_radius_m=item.collision_radius_m,
                 blocks_movement=item.blocks_movement, blocks_vision=item.blocks_vision,
+                hidden_properties=item.hidden_properties,
+                inspection_stages=item.inspection_stages,
             ))
         return result
 

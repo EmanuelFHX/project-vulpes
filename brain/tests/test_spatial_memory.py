@@ -321,4 +321,5 @@ def test_exploration_waypoints_are_bounded_and_do_not_describe_hidden_objects():
     assert waypoints
     assert all(0 < ((point.x ** 2 + point.y ** 2) ** 0.5) <= world.navigation_step_m + 1e-6
                for point in waypoints)
-    assert all(world._is_visible(point, None) for point in waypoints)
+    fox = world._objects["fox-01"]
+    assert all(world._path_is_clear(fox.position, point, None) for point in waypoints)

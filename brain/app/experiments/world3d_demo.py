@@ -9,14 +9,14 @@ from pathlib import Path
 
 from app.simulation.biology import BiologyConfig
 from app.simulation.world import create_world_from_3d_manifest
-from app.simulation.world3d import load_world3d_manifest
+from app.simulation.ecosystem import load_world3d_scenario
 
 ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_MANIFEST = ROOT / "godot" / "data" / "world3d_demo.json"
 
 
 def _summary(path: Path) -> tuple[object, object]:
-    manifest = load_world3d_manifest(path)
+    manifest, _ecosystem = load_world3d_scenario(path)
     world = create_world_from_3d_manifest(manifest, biology=BiologyConfig())
     state = world.perceive()
     print(json.dumps({

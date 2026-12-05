@@ -1,0 +1,139 @@
+{
+  "bones": [
+    "Body",
+    "Back",
+    "BackShoulder.L",
+    "BackLeg.L",
+    "BackUpperLeg.L",
+    "BackLowerLeg.L",
+    "BackShoulder.R",
+    "BackLeg.R",
+    "BackUpperLeg.R",
+    "BackLowerLeg.R",
+    "Tail1",
+    "Tail2",
+    "Tail3",
+    "Tail4",
+    "Tail5",
+    "Tail6",
+    "Tail7",
+    "Tail8",
+    "Torso",
+    "Torso2",
+    "FrontShoulder.L",
+    "FrontUpperLeg.L",
+    "FrontLowerLeg.L",
+    "FrontShoulder.R",
+    "FrontUpperLeg.R",
+    "FrontLowerLeg.R",
+    "Torso3",
+    "Neck1",
+    "Neck2",
+    "Neck3",
+    "Ear1.L",
+    "Ear2.L",
+    "Ear3.L",
+    "Ear4.L",
+    "Ear1.R",
+    "Ear2.R",
+    "Ear3.R",
+    "Ear4.R",
+    "Head",
+    "PoleTarget.L",
+    "PoleTarget.R",
+    "PoleTargetBack.L",
+    "PoleTargetBack.R",
+    "IKBackLeg.L",
+    "FFB.L",
+    "IKBackLeg.R",
+    "FFB.R",
+    "IKFrontLeg.L",
+    "FF.L",
+    "IKFrontLeg.R",
+    "FF.R"
+  ],
+  "method": "Godot 4.4 rendered scene; sampled terrain/water mesh properties; original fox skeleton; existing Idle and Idle_2_HeadLow clips; no physics inference",
+  "results": [
+    {
+      "id": "water-river-01",
+      "interaction_anchor": "(64.35626, 0.0, -15.0)",
+      "poses": {
+        "Idle": {
+          "head_to_surface_vertical_m": -0.712238235047951,
+          "head_world": "(64.87367, -0.374224, -15.04296)",
+          "muzzle_to_surface_vertical_m": null,
+          "nearest_muzzle_named_bone": null
+        },
+        "Idle_2_HeadLow": {
+          "head_to_surface_vertical_m": -0.830751014522209,
+          "head_world": "(64.84693, -0.492737, -15.01182)",
+          "muzzle_to_surface_vertical_m": null,
+          "nearest_muzzle_named_bone": null
+        }
+      },
+      "source_position": {
+        "x": 65.8562622070313,
+        "y": 0.338014364242554,
+        "z": -15.0
+      },
+      "source_to_anchor_horizontal_m": 1.5,
+      "terrain_y": -0.753672802728033,
+      "walkable_at_anchor": true,
+      "water_surface_y": 0.338014376929894
+    },
+    {
+      "id": "water-river-02",
+      "interaction_anchor": "(77.48489, 0.0, 25.0)",
+      "poses": {
+        "Idle": {
+          "head_to_surface_vertical_m": -0.535587655912814,
+          "head_world": "(77.94904, -0.133471, 24.98779)",
+          "muzzle_to_surface_vertical_m": null,
+          "nearest_muzzle_named_bone": null
+        },
+        "Idle_2_HeadLow": {
+          "head_to_surface_vertical_m": -0.657913851152835,
+          "head_world": "(77.93803, -0.255797, 25.00946)",
+          "muzzle_to_surface_vertical_m": null,
+          "nearest_muzzle_named_bone": null
+        }
+      },
+      "source_position": {
+        "x": 78.9848937988281,
+        "y": 0.402116745710373,
+        "z": 25.0
+      },
+      "source_to_anchor_horizontal_m": 1.5,
+      "terrain_y": -0.577604394932678,
+      "walkable_at_anchor": true,
+      "water_surface_y": 0.402116733204303
+    },
+    {
+      "id": "water-lake-01",
+      "interaction_anchor": "(47.44488, 0.0, 95.4412)",
+      "poses": {
+        "Idle": {
+          "head_to_surface_vertical_m": 0.51661913394928,
+          "head_world": "(47.99551, 0.966619, 95.27977)",
+          "muzzle_to_surface_vertical_m": null,
+          "nearest_muzzle_named_bone": null
+        },
+        "Idle_2_HeadLow": {
+          "head_to_surface_vertical_m": 0.401684808731079,
+          "head_world": "(47.95566, 0.851685, 95.30801)",
+          "muzzle_to_surface_vertical_m": null,
+          "nearest_muzzle_named_bone": null
+        }
+      },
+      "source_position": {
+        "x": 48.8802871704102,
+        "y": 0.449999988079071,
+        "z": 95.0057754516602
+      },
+      "source_to_anchor_horizontal_m": 1.49999845027924,
+      "terrain_y": 0.677496379972126,
+      "walkable_at_anchor": true,
+      "water_surface_y": 0.45
+    }
+  ]
+}

@@ -7,6 +7,8 @@ signal day_fraction_changed(value: float)
 
 @export_range(0.0, 1.0, 0.0001) var day_fraction: float = 0.5:
 	set(value):
+		if _integrated_mode and not _authoritative_update:
+			return
 		day_fraction = clampf(value, 0.0, 1.0)
 		if is_inside_tree():
 			_apply_phase()
@@ -53,6 +55,8 @@ var _environment: Environment
 var _sky_material: ShaderMaterial
 var _water_preview: Node
 var _base_light_azimuth: float
+var _integrated_mode := false
+var _authoritative_update := false
 
 
 func _ready() -> void:
@@ -69,12 +73,25 @@ func _process(delta: float) -> void:
 
 ## External visual-time API. Calling this exits the standalone preview first.
 func set_day_fraction(value: float) -> void:
+	if _integrated_mode:
+		return
 	_preview_playing = false
 	day_fraction = clampf(value, 0.0, 1.0)
 
+func set_authoritative_day_fraction(value: float) -> void:
+	if _integrated_mode and is_finite(value):
+		_authoritative_update = true
+		day_fraction = fposmod(value, 1.0)
+		_authoritative_update = false
+
+func set_integrated_mode(enabled: bool) -> void:
+	_integrated_mode = enabled
+	if enabled:
+		_preview_playing = false
+
 
 func set_preview_playing(playing: bool) -> void:
-	_preview_playing = playing
+	_preview_playing = playing and not _integrated_mode
 
 
 func is_preview_playing() -> bool:
@@ -82,22 +99,30 @@ func is_preview_playing() -> bool:
 
 
 func set_preview_speed(hours_per_second: float) -> void:
+	if _integrated_mode:
+		return
 	preview_hours_per_second = clampf(hours_per_second, 0.1, 24.0)
 
 
 func set_fog_enabled(enabled: bool) -> void:
+	if _integrated_mode:
+		return
 	fog_enabled = enabled
 	if _environment != null:
 		_environment.fog_enabled = enabled
 
 
 func set_clouds_enabled(enabled: bool) -> void:
+	if _integrated_mode:
+		return
 	clouds_enabled = enabled
 	if _sky_material != null:
 		_sky_material.set_shader_parameter("clouds_enabled", enabled)
 
 
 func restore_atmosphere_defaults() -> void:
+	if _integrated_mode:
+		return
 	_preview_playing = false
 	preview_hours_per_second = 1.0
 	fog_enabled = true

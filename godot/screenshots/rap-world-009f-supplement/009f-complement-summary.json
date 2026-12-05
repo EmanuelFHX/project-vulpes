@@ -1,0 +1,5024 @@
+[
+  {
+    "profile": "water-river-02",
+    "session_id": "d567e699f33645c9a92fdfb46bc1f8d8",
+    "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+    "cycles_executed": 3.0,
+    "cycle_statuses": [
+      "completed",
+      "completed",
+      "completed"
+    ],
+    "quantities": [
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "kind": "water",
+        "object_id": "water-river-01",
+        "position": {
+          "x": 65.8562622070313,
+          "y": 15.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=-15.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 77.4848937988281,
+          "y": -25.0
+        },
+        "kind": "water",
+        "object_id": "water-river-02",
+        "position": {
+          "x": 78.9848937988281,
+          "y": -25.0
+        },
+        "quantity": 7.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=25.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D5"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 47.4448776245117,
+          "y": -95.4412002563477
+        },
+        "kind": "water",
+        "object_id": "water-lake-01",
+        "position": {
+          "x": 48.8802871704102,
+          "y": -95.0057754516602
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.lake_edge_point(angle); angle_rad=2.84706834231575"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C3"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 17.35,
+          "y": 2.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-01",
+        "position": {
+          "x": 16.0,
+          "y": 2.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-01",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 20.35,
+          "y": 44.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-02",
+        "position": {
+          "x": 19.0,
+          "y": 44.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-02",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": -30.65,
+          "y": 67.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-03",
+        "position": {
+          "x": -32.0,
+          "y": 67.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-03",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D1"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 52.3494057108884,
+          "y": 98.6960001345098
+        },
+        "kind": "food",
+        "object_id": "food-berries-04",
+        "position": {
+          "x": 52.0,
+          "y": 100.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-04",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 19.0792,
+          "y": 55.4331
+        },
+        "kind": "rock",
+        "object_id": "rock-01",
+        "position": {
+          "x": 17.7292,
+          "y": 55.4331
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              17.7292,
+              4.00523,
+              -55.4331
+            ],
+            "rotation_basis": [
+              [
+                0.986499590813602,
+                0.0,
+                0.163763724080136
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.163763724080136,
+                0.0,
+                0.986499590813602
+              ]
+            ],
+            "scale": [
+              1.14774502751308,
+              1.14775,
+              1.14774502751308
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_467001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_467001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "d89812b786c7c17a05a3ddd224d888ea63c0f2ab1061a804dd1d5d210313778b"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 54.725,
+          "y": 19.7718
+        },
+        "kind": "rock",
+        "object_id": "rock-02",
+        "position": {
+          "x": 53.375,
+          "y": 19.7718
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              53.375,
+              2.21403,
+              -19.7718
+            ],
+            "rotation_basis": [
+              [
+                -0.878889990454887,
+                0.0,
+                0.477024511611519
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.477024511611519,
+                0.0,
+                -0.878889990454887
+              ]
+            ],
+            "scale": [
+              0.790324167465477,
+              0.790325,
+              0.790324167465477
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_529026",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_529026",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "0d722103c0e4c3e7bc7d4bf9bea28988df6b4f997920426e73f61cf234b845cf"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 30.686,
+          "y": 27.7923
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-01",
+        "position": {
+          "x": 29.336,
+          "y": 27.7923
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              29.336,
+              2.09649,
+              -27.7923
+            ],
+            "rotation_basis": [
+              [
+                -0.867572655985291,
+                0.0,
+                0.49731045292315
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.49731045292315,
+                0.0,
+                -0.867572655985291
+              ]
+            ],
+            "scale": [
+              1.12666644488686,
+              1.12667,
+              1.12666644488686
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_699025",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_699025",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "c8e2e3e11061d94839497f4d3398eb7c802874796999a92741a90bee778e2b25"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -23.604,
+          "y": 32.5804
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-02",
+        "position": {
+          "x": -24.954,
+          "y": 32.5804
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              -24.954,
+              1.37697,
+              -32.5804
+            ],
+            "rotation_basis": [
+              [
+                0.944087880168407,
+                0.0,
+                0.329693910345829
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.329693910345829,
+                0.0,
+                0.944087880168407
+              ]
+            ],
+            "scale": [
+              1.07281326376029,
+              1.07281,
+              1.07281326376029
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_674012",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_674012",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "06821bf9c8a18dbbe263d516b45fe01fd4f7d100ada5844eb4b6c358d314d50f"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C4"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -20.9409,
+          "y": -45.1732
+        },
+        "kind": "tree",
+        "object_id": "tree-01",
+        "position": {
+          "x": -22.2909,
+          "y": -45.1732
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+          "authored_transform": {
+            "position": [
+              -22.2909,
+              3.2787,
+              45.1732
+            ],
+            "rotation_basis": [
+              [
+                0.146420646116262,
+                0.0,
+                0.989222419070098
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.989222419070098,
+                0.0,
+                0.146420646116262
+              ]
+            ],
+            "scale": [
+              2.27618173283681,
+              2.27618,
+              2.27618173283681
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "pinetree_1_08128",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "pinetree_1_08128",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "04bc735ffcd2cc59ee80a4f565870473b73dd014e399fe658afaf2cb2f8c8b62"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 38.5671,
+          "y": 55.377
+        },
+        "kind": "tree",
+        "object_id": "tree-02",
+        "position": {
+          "x": 37.2171,
+          "y": 55.377
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+          "authored_transform": {
+            "position": [
+              37.2171,
+              6.07063,
+              -55.377
+            ],
+            "rotation_basis": [
+              [
+                -0.816476424089022,
+                0.0,
+                0.577378774208754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.577378774208754,
+                0.0,
+                -0.816476424089022
+              ]
+            ],
+            "scale": [
+              2.39475377648726,
+              2.39475,
+              2.39475377648726
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "birchtree_1_83001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "birchtree_1_83001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "b3f6bcb840cf28346087b0146543a51e28a122fb59f85d32626ddbf0da97957a"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -89.0,
+          "y": 64.3000030517578
+        },
+        "kind": "cave",
+        "object_id": "cave-01",
+        "position": {
+          "x": -89.0,
+          "y": 65.8000030517578
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Cave01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -78.0,
+          "y": -26.3500003814697
+        },
+        "kind": "burrow",
+        "object_id": "burrow-01",
+        "position": {
+          "x": -78.0,
+          "y": -27.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -92.0,
+          "y": -102.349998474121
+        },
+        "kind": "burrow",
+        "object_id": "burrow-02",
+        "position": {
+          "x": -92.0,
+          "y": -103.849998474121
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -94.0,
+          "y": -36.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-01",
+        "position": {
+          "x": -94.0,
+          "y": -37.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 23.0,
+          "y": -82.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-02",
+        "position": {
+          "x": 23.0,
+          "y": -83.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -53.0,
+          "y": 45.6500015258789
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-01",
+        "position": {
+          "x": -53.0,
+          "y": 44.1500015258789
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": false,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 114.0,
+          "y": -28.3500003814697
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-02",
+        "position": {
+          "x": 114.0,
+          "y": -29.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter02/Entrance"
+        }
+      }
+    ],
+    "provider_context_audit": [
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-02"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 0.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-02"
+        ],
+        "parsed": true,
+        "sha256": "a7186e249716fe0a6f2e4433d9952241f4a4592c6deb6ff09d2557114c48c496",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-02"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 1.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-02"
+        ],
+        "parsed": true,
+        "sha256": "571f38be588a5e7a5bf068c02cf8e5dea16f802bd672167c5ff190364d847ee7",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-02"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 2.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-02"
+        ],
+        "parsed": true,
+        "sha256": "900096ac765d5d68fb5b36caea0de1a700e7a9db34141c58b4ab3efd47e2642f",
+        "unperceived_operator_ids_in_prompt": []
+      }
+    ],
+    "initial_sync_ms": 33,
+    "reconnect_sync_ms": 71,
+    "benchmark": {
+      "duration_ms": 10016,
+      "engine_fps_vsync": 60.0,
+      "frames": 602,
+      "mean_fps": 60.1038338658147,
+      "mean_frame_ms": 16.6378737541528,
+      "memory_static_bytes": 57406491.0,
+      "renderer": "gl_compatibility",
+      "resolution": "(1280, 720)",
+      "window_vsync_mode": 1
+    },
+    "godot_log": "water-river-02-godot.log",
+    "backend_log": "water-river-02-backend.log"
+  },
+  {
+    "profile": "water-lake-01",
+    "session_id": "20cf209c07eb421aaa5ee2697b3538ee",
+    "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+    "cycles_executed": 3.0,
+    "cycle_statuses": [
+      "completed",
+      "completed",
+      "completed"
+    ],
+    "quantities": [
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "kind": "water",
+        "object_id": "water-river-01",
+        "position": {
+          "x": 65.8562622070313,
+          "y": 15.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=-15.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 77.4848937988281,
+          "y": -25.0
+        },
+        "kind": "water",
+        "object_id": "water-river-02",
+        "position": {
+          "x": 78.9848937988281,
+          "y": -25.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=25.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D5"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 47.4448776245117,
+          "y": -95.4412002563477
+        },
+        "kind": "water",
+        "object_id": "water-lake-01",
+        "position": {
+          "x": 48.8802871704102,
+          "y": -95.0057754516602
+        },
+        "quantity": 7.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.lake_edge_point(angle); angle_rad=2.84706834231575"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C3"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 17.35,
+          "y": 2.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-01",
+        "position": {
+          "x": 16.0,
+          "y": 2.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-01",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 20.35,
+          "y": 44.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-02",
+        "position": {
+          "x": 19.0,
+          "y": 44.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-02",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": -30.65,
+          "y": 67.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-03",
+        "position": {
+          "x": -32.0,
+          "y": 67.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-03",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D1"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 52.3494057108884,
+          "y": 98.6960001345098
+        },
+        "kind": "food",
+        "object_id": "food-berries-04",
+        "position": {
+          "x": 52.0,
+          "y": 100.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-04",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 19.0792,
+          "y": 55.4331
+        },
+        "kind": "rock",
+        "object_id": "rock-01",
+        "position": {
+          "x": 17.7292,
+          "y": 55.4331
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              17.7292,
+              4.00523,
+              -55.4331
+            ],
+            "rotation_basis": [
+              [
+                0.986499590813602,
+                0.0,
+                0.163763724080136
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.163763724080136,
+                0.0,
+                0.986499590813602
+              ]
+            ],
+            "scale": [
+              1.14774502751308,
+              1.14775,
+              1.14774502751308
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_467001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_467001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "d89812b786c7c17a05a3ddd224d888ea63c0f2ab1061a804dd1d5d210313778b"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 54.725,
+          "y": 19.7718
+        },
+        "kind": "rock",
+        "object_id": "rock-02",
+        "position": {
+          "x": 53.375,
+          "y": 19.7718
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              53.375,
+              2.21403,
+              -19.7718
+            ],
+            "rotation_basis": [
+              [
+                -0.878889990454887,
+                0.0,
+                0.477024511611519
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.477024511611519,
+                0.0,
+                -0.878889990454887
+              ]
+            ],
+            "scale": [
+              0.790324167465477,
+              0.790325,
+              0.790324167465477
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_529026",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_529026",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "0d722103c0e4c3e7bc7d4bf9bea28988df6b4f997920426e73f61cf234b845cf"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 30.686,
+          "y": 27.7923
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-01",
+        "position": {
+          "x": 29.336,
+          "y": 27.7923
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              29.336,
+              2.09649,
+              -27.7923
+            ],
+            "rotation_basis": [
+              [
+                -0.867572655985291,
+                0.0,
+                0.49731045292315
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.49731045292315,
+                0.0,
+                -0.867572655985291
+              ]
+            ],
+            "scale": [
+              1.12666644488686,
+              1.12667,
+              1.12666644488686
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_699025",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_699025",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "c8e2e3e11061d94839497f4d3398eb7c802874796999a92741a90bee778e2b25"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -23.604,
+          "y": 32.5804
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-02",
+        "position": {
+          "x": -24.954,
+          "y": 32.5804
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              -24.954,
+              1.37697,
+              -32.5804
+            ],
+            "rotation_basis": [
+              [
+                0.944087880168407,
+                0.0,
+                0.329693910345829
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.329693910345829,
+                0.0,
+                0.944087880168407
+              ]
+            ],
+            "scale": [
+              1.07281326376029,
+              1.07281,
+              1.07281326376029
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_674012",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_674012",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "06821bf9c8a18dbbe263d516b45fe01fd4f7d100ada5844eb4b6c358d314d50f"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C4"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -20.9409,
+          "y": -45.1732
+        },
+        "kind": "tree",
+        "object_id": "tree-01",
+        "position": {
+          "x": -22.2909,
+          "y": -45.1732
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+          "authored_transform": {
+            "position": [
+              -22.2909,
+              3.2787,
+              45.1732
+            ],
+            "rotation_basis": [
+              [
+                0.146420646116262,
+                0.0,
+                0.989222419070098
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.989222419070098,
+                0.0,
+                0.146420646116262
+              ]
+            ],
+            "scale": [
+              2.27618173283681,
+              2.27618,
+              2.27618173283681
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "pinetree_1_08128",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "pinetree_1_08128",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "04bc735ffcd2cc59ee80a4f565870473b73dd014e399fe658afaf2cb2f8c8b62"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 38.5671,
+          "y": 55.377
+        },
+        "kind": "tree",
+        "object_id": "tree-02",
+        "position": {
+          "x": 37.2171,
+          "y": 55.377
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+          "authored_transform": {
+            "position": [
+              37.2171,
+              6.07063,
+              -55.377
+            ],
+            "rotation_basis": [
+              [
+                -0.816476424089022,
+                0.0,
+                0.577378774208754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.577378774208754,
+                0.0,
+                -0.816476424089022
+              ]
+            ],
+            "scale": [
+              2.39475377648726,
+              2.39475,
+              2.39475377648726
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "birchtree_1_83001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "birchtree_1_83001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "b3f6bcb840cf28346087b0146543a51e28a122fb59f85d32626ddbf0da97957a"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -89.0,
+          "y": 64.3000030517578
+        },
+        "kind": "cave",
+        "object_id": "cave-01",
+        "position": {
+          "x": -89.0,
+          "y": 65.8000030517578
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Cave01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -78.0,
+          "y": -26.3500003814697
+        },
+        "kind": "burrow",
+        "object_id": "burrow-01",
+        "position": {
+          "x": -78.0,
+          "y": -27.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -92.0,
+          "y": -102.349998474121
+        },
+        "kind": "burrow",
+        "object_id": "burrow-02",
+        "position": {
+          "x": -92.0,
+          "y": -103.849998474121
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -94.0,
+          "y": -36.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-01",
+        "position": {
+          "x": -94.0,
+          "y": -37.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 23.0,
+          "y": -82.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-02",
+        "position": {
+          "x": 23.0,
+          "y": -83.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -53.0,
+          "y": 45.6500015258789
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-01",
+        "position": {
+          "x": -53.0,
+          "y": 44.1500015258789
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": false,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 114.0,
+          "y": -28.3500003814697
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-02",
+        "position": {
+          "x": 114.0,
+          "y": -29.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter02/Entrance"
+        }
+      }
+    ],
+    "provider_context_audit": [
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-lake-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 0.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-lake-01"
+        ],
+        "parsed": true,
+        "sha256": "1c6e05436593c6270cac1fc8019df01f822c407a7b83ff2ebd2cd3c87a510d00",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-lake-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 1.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-lake-01"
+        ],
+        "parsed": true,
+        "sha256": "4f27c03529e270e0d23db8930b9d4bb0567ed9e1ff1694de888527fadbaeafc7",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-lake-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 2.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-lake-01"
+        ],
+        "parsed": true,
+        "sha256": "bb12816b27ed34b686074389fe8e25fe20570b99632d7b84c77fe0678107205e",
+        "unperceived_operator_ids_in_prompt": []
+      }
+    ],
+    "initial_sync_ms": 33,
+    "reconnect_sync_ms": 80,
+    "benchmark": {
+      "duration_ms": 10001,
+      "engine_fps_vsync": 60.0,
+      "frames": 601,
+      "mean_fps": 60.0939906009399,
+      "mean_frame_ms": 16.6405990016639,
+      "memory_static_bytes": 57413819.0,
+      "renderer": "gl_compatibility",
+      "resolution": "(1280, 720)",
+      "window_vsync_mode": 1
+    },
+    "godot_log": "water-lake-01-godot.log",
+    "backend_log": "water-lake-01-backend.log"
+  },
+  {
+    "profile": "food-exhaust",
+    "session_id": "14e39e231e1840f09b1ff2d2327296b8",
+    "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+    "cycles_executed": 6.0,
+    "cycle_statuses": [
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "rejected"
+    ],
+    "quantities": [
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "kind": "water",
+        "object_id": "water-river-01",
+        "position": {
+          "x": 65.8562622070313,
+          "y": 15.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=-15.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 77.4848937988281,
+          "y": -25.0
+        },
+        "kind": "water",
+        "object_id": "water-river-02",
+        "position": {
+          "x": 78.9848937988281,
+          "y": -25.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=25.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D5"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 47.4448776245117,
+          "y": -95.4412002563477
+        },
+        "kind": "water",
+        "object_id": "water-lake-01",
+        "position": {
+          "x": 48.8802871704102,
+          "y": -95.0057754516602
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.lake_edge_point(angle); angle_rad=2.84706834231575"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C3"
+        },
+        "available": false,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 17.35,
+          "y": 2.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-01",
+        "position": {
+          "x": 16.0,
+          "y": 2.0
+        },
+        "quantity": 0.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-01",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 20.35,
+          "y": 44.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-02",
+        "position": {
+          "x": 19.0,
+          "y": 44.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-02",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": -30.65,
+          "y": 67.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-03",
+        "position": {
+          "x": -32.0,
+          "y": 67.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-03",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D1"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 52.3494057108884,
+          "y": 98.6960001345098
+        },
+        "kind": "food",
+        "object_id": "food-berries-04",
+        "position": {
+          "x": 52.0,
+          "y": 100.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-04",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 19.0792,
+          "y": 55.4331
+        },
+        "kind": "rock",
+        "object_id": "rock-01",
+        "position": {
+          "x": 17.7292,
+          "y": 55.4331
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              17.7292,
+              4.00523,
+              -55.4331
+            ],
+            "rotation_basis": [
+              [
+                0.986499590813602,
+                0.0,
+                0.163763724080136
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.163763724080136,
+                0.0,
+                0.986499590813602
+              ]
+            ],
+            "scale": [
+              1.14774502751308,
+              1.14775,
+              1.14774502751308
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_467001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_467001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "d89812b786c7c17a05a3ddd224d888ea63c0f2ab1061a804dd1d5d210313778b"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 54.725,
+          "y": 19.7718
+        },
+        "kind": "rock",
+        "object_id": "rock-02",
+        "position": {
+          "x": 53.375,
+          "y": 19.7718
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              53.375,
+              2.21403,
+              -19.7718
+            ],
+            "rotation_basis": [
+              [
+                -0.878889990454887,
+                0.0,
+                0.477024511611519
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.477024511611519,
+                0.0,
+                -0.878889990454887
+              ]
+            ],
+            "scale": [
+              0.790324167465477,
+              0.790325,
+              0.790324167465477
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_529026",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_529026",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "0d722103c0e4c3e7bc7d4bf9bea28988df6b4f997920426e73f61cf234b845cf"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 30.686,
+          "y": 27.7923
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-01",
+        "position": {
+          "x": 29.336,
+          "y": 27.7923
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              29.336,
+              2.09649,
+              -27.7923
+            ],
+            "rotation_basis": [
+              [
+                -0.867572655985291,
+                0.0,
+                0.49731045292315
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.49731045292315,
+                0.0,
+                -0.867572655985291
+              ]
+            ],
+            "scale": [
+              1.12666644488686,
+              1.12667,
+              1.12666644488686
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_699025",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_699025",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "c8e2e3e11061d94839497f4d3398eb7c802874796999a92741a90bee778e2b25"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -23.604,
+          "y": 32.5804
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-02",
+        "position": {
+          "x": -24.954,
+          "y": 32.5804
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              -24.954,
+              1.37697,
+              -32.5804
+            ],
+            "rotation_basis": [
+              [
+                0.944087880168407,
+                0.0,
+                0.329693910345829
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.329693910345829,
+                0.0,
+                0.944087880168407
+              ]
+            ],
+            "scale": [
+              1.07281326376029,
+              1.07281,
+              1.07281326376029
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_674012",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_674012",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "06821bf9c8a18dbbe263d516b45fe01fd4f7d100ada5844eb4b6c358d314d50f"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C4"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -20.9409,
+          "y": -45.1732
+        },
+        "kind": "tree",
+        "object_id": "tree-01",
+        "position": {
+          "x": -22.2909,
+          "y": -45.1732
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+          "authored_transform": {
+            "position": [
+              -22.2909,
+              3.2787,
+              45.1732
+            ],
+            "rotation_basis": [
+              [
+                0.146420646116262,
+                0.0,
+                0.989222419070098
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.989222419070098,
+                0.0,
+                0.146420646116262
+              ]
+            ],
+            "scale": [
+              2.27618173283681,
+              2.27618,
+              2.27618173283681
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "pinetree_1_08128",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "pinetree_1_08128",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "04bc735ffcd2cc59ee80a4f565870473b73dd014e399fe658afaf2cb2f8c8b62"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 38.5671,
+          "y": 55.377
+        },
+        "kind": "tree",
+        "object_id": "tree-02",
+        "position": {
+          "x": 37.2171,
+          "y": 55.377
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+          "authored_transform": {
+            "position": [
+              37.2171,
+              6.07063,
+              -55.377
+            ],
+            "rotation_basis": [
+              [
+                -0.816476424089022,
+                0.0,
+                0.577378774208754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.577378774208754,
+                0.0,
+                -0.816476424089022
+              ]
+            ],
+            "scale": [
+              2.39475377648726,
+              2.39475,
+              2.39475377648726
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "birchtree_1_83001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "birchtree_1_83001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "b3f6bcb840cf28346087b0146543a51e28a122fb59f85d32626ddbf0da97957a"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -89.0,
+          "y": 64.3000030517578
+        },
+        "kind": "cave",
+        "object_id": "cave-01",
+        "position": {
+          "x": -89.0,
+          "y": 65.8000030517578
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Cave01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -78.0,
+          "y": -26.3500003814697
+        },
+        "kind": "burrow",
+        "object_id": "burrow-01",
+        "position": {
+          "x": -78.0,
+          "y": -27.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -92.0,
+          "y": -102.349998474121
+        },
+        "kind": "burrow",
+        "object_id": "burrow-02",
+        "position": {
+          "x": -92.0,
+          "y": -103.849998474121
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -94.0,
+          "y": -36.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-01",
+        "position": {
+          "x": -94.0,
+          "y": -37.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 23.0,
+          "y": -82.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-02",
+        "position": {
+          "x": 23.0,
+          "y": -83.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -53.0,
+          "y": 45.6500015258789
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-01",
+        "position": {
+          "x": -53.0,
+          "y": 44.1500015258789
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": false,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 114.0,
+          "y": -28.3500003814697
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-02",
+        "position": {
+          "x": 114.0,
+          "y": -29.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter02/Entrance"
+        }
+      }
+    ],
+    "provider_context_audit": [
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "food-berries-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 0.0,
+        "operator_entity_ids_present_in_prompt": [
+          "food-berries-01"
+        ],
+        "parsed": true,
+        "sha256": "4cf23ed517090df1c5befe1d67371f929e1785a77c9a09327940c7cd9f945ec5",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "food-berries-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 1.0,
+        "operator_entity_ids_present_in_prompt": [
+          "food-berries-01"
+        ],
+        "parsed": true,
+        "sha256": "ed881a5b3328f899a92226f07e2e678c8d9f01a205eb3464730386dcf394c665",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "food-berries-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 2.0,
+        "operator_entity_ids_present_in_prompt": [
+          "food-berries-01"
+        ],
+        "parsed": true,
+        "sha256": "ed6353e5cb7ee34ff2681c22f88346324b3d71d0dcb21d7751866159b3777808",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "food-berries-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 3.0,
+        "operator_entity_ids_present_in_prompt": [
+          "food-berries-01"
+        ],
+        "parsed": true,
+        "sha256": "9d6ee491aa9bbc09c03c7fe1a9f39ad6ef75b81c24dff7cf9ce5ad753863bdf8",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "food-berries-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 4.0,
+        "operator_entity_ids_present_in_prompt": [
+          "food-berries-01"
+        ],
+        "parsed": true,
+        "sha256": "1d15d76ed3868e700a53e5d1d27adee90e86a8e7a259d4362ee71536c486b051",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "food-berries-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 5.0,
+        "operator_entity_ids_present_in_prompt": [
+          "food-berries-01"
+        ],
+        "parsed": true,
+        "sha256": "67c261bcdb2a8ba4531c65eb482a72f044edcc4f4a5319468531d219b45f3184",
+        "unperceived_operator_ids_in_prompt": []
+      }
+    ],
+    "initial_sync_ms": 33,
+    "reconnect_sync_ms": 69,
+    "benchmark": {
+      "duration_ms": 10010,
+      "engine_fps_vsync": 60.0,
+      "frames": 602,
+      "mean_fps": 60.1398601398601,
+      "mean_frame_ms": 16.6279069767442,
+      "memory_static_bytes": 58306483.0,
+      "renderer": "gl_compatibility",
+      "resolution": "(1280, 720)",
+      "window_vsync_mode": 1
+    },
+    "godot_log": "food-exhaust-godot.log",
+    "backend_log": "food-exhaust-backend.log"
+  },
+  {
+    "profile": "water-exhaust",
+    "session_id": "57c2e01ba243498897071888ff374b1d",
+    "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+    "cycles_executed": 9.0,
+    "cycle_statuses": [
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "completed",
+      "rejected"
+    ],
+    "quantities": [
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": false,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "kind": "water",
+        "object_id": "water-river-01",
+        "position": {
+          "x": 65.8562622070313,
+          "y": 15.0
+        },
+        "quantity": 0.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=-15.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 77.4848937988281,
+          "y": -25.0
+        },
+        "kind": "water",
+        "object_id": "water-river-02",
+        "position": {
+          "x": 78.9848937988281,
+          "y": -25.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=25.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D5"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 47.4448776245117,
+          "y": -95.4412002563477
+        },
+        "kind": "water",
+        "object_id": "water-lake-01",
+        "position": {
+          "x": 48.8802871704102,
+          "y": -95.0057754516602
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.lake_edge_point(angle); angle_rad=2.84706834231575"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C3"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 17.35,
+          "y": 2.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-01",
+        "position": {
+          "x": 16.0,
+          "y": 2.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-01",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 20.35,
+          "y": 44.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-02",
+        "position": {
+          "x": 19.0,
+          "y": 44.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-02",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": -30.65,
+          "y": 67.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-03",
+        "position": {
+          "x": -32.0,
+          "y": 67.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-03",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D1"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 52.3494057108884,
+          "y": 98.6960001345098
+        },
+        "kind": "food",
+        "object_id": "food-berries-04",
+        "position": {
+          "x": 52.0,
+          "y": 100.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-04",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 19.0792,
+          "y": 55.4331
+        },
+        "kind": "rock",
+        "object_id": "rock-01",
+        "position": {
+          "x": 17.7292,
+          "y": 55.4331
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              17.7292,
+              4.00523,
+              -55.4331
+            ],
+            "rotation_basis": [
+              [
+                0.986499590813602,
+                0.0,
+                0.163763724080136
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.163763724080136,
+                0.0,
+                0.986499590813602
+              ]
+            ],
+            "scale": [
+              1.14774502751308,
+              1.14775,
+              1.14774502751308
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_467001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_467001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "d89812b786c7c17a05a3ddd224d888ea63c0f2ab1061a804dd1d5d210313778b"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 54.725,
+          "y": 19.7718
+        },
+        "kind": "rock",
+        "object_id": "rock-02",
+        "position": {
+          "x": 53.375,
+          "y": 19.7718
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              53.375,
+              2.21403,
+              -19.7718
+            ],
+            "rotation_basis": [
+              [
+                -0.878889990454887,
+                0.0,
+                0.477024511611519
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.477024511611519,
+                0.0,
+                -0.878889990454887
+              ]
+            ],
+            "scale": [
+              0.790324167465477,
+              0.790325,
+              0.790324167465477
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_529026",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_529026",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "0d722103c0e4c3e7bc7d4bf9bea28988df6b4f997920426e73f61cf234b845cf"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 30.686,
+          "y": 27.7923
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-01",
+        "position": {
+          "x": 29.336,
+          "y": 27.7923
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              29.336,
+              2.09649,
+              -27.7923
+            ],
+            "rotation_basis": [
+              [
+                -0.867572655985291,
+                0.0,
+                0.49731045292315
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.49731045292315,
+                0.0,
+                -0.867572655985291
+              ]
+            ],
+            "scale": [
+              1.12666644488686,
+              1.12667,
+              1.12666644488686
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_699025",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_699025",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "c8e2e3e11061d94839497f4d3398eb7c802874796999a92741a90bee778e2b25"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -23.604,
+          "y": 32.5804
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-02",
+        "position": {
+          "x": -24.954,
+          "y": 32.5804
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              -24.954,
+              1.37697,
+              -32.5804
+            ],
+            "rotation_basis": [
+              [
+                0.944087880168407,
+                0.0,
+                0.329693910345829
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.329693910345829,
+                0.0,
+                0.944087880168407
+              ]
+            ],
+            "scale": [
+              1.07281326376029,
+              1.07281,
+              1.07281326376029
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_674012",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_674012",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "06821bf9c8a18dbbe263d516b45fe01fd4f7d100ada5844eb4b6c358d314d50f"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C4"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -20.9409,
+          "y": -45.1732
+        },
+        "kind": "tree",
+        "object_id": "tree-01",
+        "position": {
+          "x": -22.2909,
+          "y": -45.1732
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+          "authored_transform": {
+            "position": [
+              -22.2909,
+              3.2787,
+              45.1732
+            ],
+            "rotation_basis": [
+              [
+                0.146420646116262,
+                0.0,
+                0.989222419070098
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.989222419070098,
+                0.0,
+                0.146420646116262
+              ]
+            ],
+            "scale": [
+              2.27618173283681,
+              2.27618,
+              2.27618173283681
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "pinetree_1_08128",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "pinetree_1_08128",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "04bc735ffcd2cc59ee80a4f565870473b73dd014e399fe658afaf2cb2f8c8b62"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 38.5671,
+          "y": 55.377
+        },
+        "kind": "tree",
+        "object_id": "tree-02",
+        "position": {
+          "x": 37.2171,
+          "y": 55.377
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+          "authored_transform": {
+            "position": [
+              37.2171,
+              6.07063,
+              -55.377
+            ],
+            "rotation_basis": [
+              [
+                -0.816476424089022,
+                0.0,
+                0.577378774208754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.577378774208754,
+                0.0,
+                -0.816476424089022
+              ]
+            ],
+            "scale": [
+              2.39475377648726,
+              2.39475,
+              2.39475377648726
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "birchtree_1_83001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "birchtree_1_83001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "b3f6bcb840cf28346087b0146543a51e28a122fb59f85d32626ddbf0da97957a"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -89.0,
+          "y": 64.3000030517578
+        },
+        "kind": "cave",
+        "object_id": "cave-01",
+        "position": {
+          "x": -89.0,
+          "y": 65.8000030517578
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Cave01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -78.0,
+          "y": -26.3500003814697
+        },
+        "kind": "burrow",
+        "object_id": "burrow-01",
+        "position": {
+          "x": -78.0,
+          "y": -27.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -92.0,
+          "y": -102.349998474121
+        },
+        "kind": "burrow",
+        "object_id": "burrow-02",
+        "position": {
+          "x": -92.0,
+          "y": -103.849998474121
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -94.0,
+          "y": -36.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-01",
+        "position": {
+          "x": -94.0,
+          "y": -37.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 23.0,
+          "y": -82.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-02",
+        "position": {
+          "x": 23.0,
+          "y": -83.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -53.0,
+          "y": 45.6500015258789
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-01",
+        "position": {
+          "x": -53.0,
+          "y": 44.1500015258789
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": false,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 114.0,
+          "y": -28.3500003814697
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-02",
+        "position": {
+          "x": 114.0,
+          "y": -29.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter02/Entrance"
+        }
+      }
+    ],
+    "provider_context_audit": [
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 0.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "eb6fad69988bd18e0ec1c13c129fb85c851b224eddf108be6303fc7fefcb24e5",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 1.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "0da3eb9c25c12edb6d46ca1d7c9fdeb4097901069c7394e1b755a8ce5c85623d",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 2.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "9b5f33a16b643597d0d7b5d118c47e3685de473a24d5e92db14ac6394d2fd1bc",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 3.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "27cd078c18210037ed229f8570960e62ea474855e7db3d8e3f423f6c82a1f7ee",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 4.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "8d14dc94ec3c0e5964b19dd514b3718b7b0a24f2c0ec024faa603ad8ea5202ba",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 5.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "c6339efd98e37af1ce39e36ccf6c2937b7096a8a93fa94ac097a5dcc0cc9c2b5",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 6.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "25379ad377a3d4fda493c426ba3473db8e8d5f1949c7b24154f74fe264e44c26",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 7.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "5f4e9790255214f1a228c761dae3c5ed6712bd8de52891110142e44de00ff574",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "water-river-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 8.0,
+        "operator_entity_ids_present_in_prompt": [
+          "water-river-01"
+        ],
+        "parsed": true,
+        "sha256": "2be35d6861af5d05f9add0beec9d1e7ed54eb692edf1d54bcb16d905d5d85f02",
+        "unperceived_operator_ids_in_prompt": []
+      }
+    ],
+    "initial_sync_ms": 33,
+    "reconnect_sync_ms": 78,
+    "benchmark": {
+      "duration_ms": 10016,
+      "engine_fps_vsync": 61.0,
+      "frames": 603,
+      "mean_fps": 60.2036741214058,
+      "mean_frame_ms": 16.6102819237148,
+      "memory_static_bytes": 59325227.0,
+      "renderer": "gl_compatibility",
+      "resolution": "(1280, 720)",
+      "window_vsync_mode": 1
+    },
+    "godot_log": "water-exhaust-godot.log",
+    "backend_log": "water-exhaust-backend.log"
+  },
+  {
+    "profile": "structure-inspect",
+    "session_id": "0dc75a5a45f64da38bee78aec40349a5",
+    "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+    "cycles_executed": 3.0,
+    "cycle_statuses": [
+      "completed",
+      "completed",
+      "completed"
+    ],
+    "quantities": [
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 64.3562622070313,
+          "y": 15.0
+        },
+        "kind": "water",
+        "object_id": "water-river-01",
+        "position": {
+          "x": 65.8562622070313,
+          "y": 15.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=-15.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 77.4848937988281,
+          "y": -25.0
+        },
+        "kind": "water",
+        "object_id": "water-river-02",
+        "position": {
+          "x": 78.9848937988281,
+          "y": -25.0
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=25.0"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D5"
+        },
+        "available": true,
+        "category": "water",
+        "initial_quantity": 8.0,
+        "interaction_position": {
+          "x": 47.4448776245117,
+          "y": -95.4412002563477
+        },
+        "kind": "water",
+        "object_id": "water-lake-01",
+        "position": {
+          "x": 48.8802871704102,
+          "y": -95.0057754516602
+        },
+        "quantity": 8.0,
+        "resource_type": "water",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo.",
+          "kind": "water-surface-derived",
+          "reference": "GeographyTerrain3D.lake_edge_point(angle); angle_rad=2.84706834231575"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C3"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 17.35,
+          "y": 2.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-01",
+        "position": {
+          "x": 16.0,
+          "y": 2.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-01",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 20.35,
+          "y": 44.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-02",
+        "position": {
+          "x": 19.0,
+          "y": 44.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-02",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": -30.65,
+          "y": 67.0
+        },
+        "kind": "food",
+        "object_id": "food-berries-03",
+        "position": {
+          "x": -32.0,
+          "y": 67.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+          "candidate_id": "food-berries-03",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D1"
+        },
+        "available": true,
+        "category": "food",
+        "initial_quantity": 5.0,
+        "interaction_position": {
+          "x": 52.3494057108884,
+          "y": 98.6960001345098
+        },
+        "kind": "food",
+        "object_id": "food-berries-04",
+        "position": {
+          "x": 52.0,
+          "y": 100.0
+        },
+        "quantity": 5.0,
+        "resource_type": "food",
+        "unit_size": 1.0,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+          "candidate_id": "food-berries-04",
+          "kind": "planning_preview_instance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 19.0792,
+          "y": 55.4331
+        },
+        "kind": "rock",
+        "object_id": "rock-01",
+        "position": {
+          "x": 17.7292,
+          "y": 55.4331
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              17.7292,
+              4.00523,
+              -55.4331
+            ],
+            "rotation_basis": [
+              [
+                0.986499590813602,
+                0.0,
+                0.163763724080136
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.163763724080136,
+                0.0,
+                0.986499590813602
+              ]
+            ],
+            "scale": [
+              1.14774502751308,
+              1.14775,
+              1.14774502751308
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_467001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_467001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "d89812b786c7c17a05a3ddd224d888ea63c0f2ab1061a804dd1d5d210313778b"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D3"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 54.725,
+          "y": 19.7718
+        },
+        "kind": "rock",
+        "object_id": "rock-02",
+        "position": {
+          "x": 53.375,
+          "y": 19.7718
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "authored_transform": {
+            "position": [
+              53.375,
+              2.21403,
+              -19.7718
+            ],
+            "rotation_basis": [
+              [
+                -0.878889990454887,
+                0.0,
+                0.477024511611519
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.477024511611519,
+                0.0,
+                -0.878889990454887
+              ]
+            ],
+            "scale": [
+              0.790324167465477,
+              0.790325,
+              0.790324167465477
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "rock_1_529026",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "rock_1_529026",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "rock-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "0d722103c0e4c3e7bc7d4bf9bea28988df6b4f997920426e73f61cf234b845cf"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 30.686,
+          "y": 27.7923
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-01",
+        "position": {
+          "x": 29.336,
+          "y": 27.7923
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              29.336,
+              2.09649,
+              -27.7923
+            ],
+            "rotation_basis": [
+              [
+                -0.867572655985291,
+                0.0,
+                0.49731045292315
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.49731045292315,
+                0.0,
+                -0.867572655985291
+              ]
+            ],
+            "scale": [
+              1.12666644488686,
+              1.12667,
+              1.12666644488686
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_699025",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_699025",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "c8e2e3e11061d94839497f4d3398eb7c802874796999a92741a90bee778e2b25"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -23.604,
+          "y": 32.5804
+        },
+        "kind": "fallen_log",
+        "object_id": "fallen-log-02",
+        "position": {
+          "x": -24.954,
+          "y": 32.5804
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "authored_transform": {
+            "position": [
+              -24.954,
+              1.37697,
+              -32.5804
+            ],
+            "rotation_basis": [
+              [
+                0.944087880168407,
+                0.0,
+                0.329693910345829
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.329693910345829,
+                0.0,
+                0.944087880168407
+              ]
+            ],
+            "scale": [
+              1.07281326376029,
+              1.07281,
+              1.07281326376029
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "woodlog_674012",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "woodlog_674012",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "fallen-log-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "06821bf9c8a18dbbe263d516b45fe01fd4f7d100ada5844eb4b6c358d314d50f"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C4"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -20.9409,
+          "y": -45.1732
+        },
+        "kind": "tree",
+        "object_id": "tree-01",
+        "position": {
+          "x": -22.2909,
+          "y": -45.1732
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+          "authored_transform": {
+            "position": [
+              -22.2909,
+              3.2787,
+              45.1732
+            ],
+            "rotation_basis": [
+              [
+                0.146420646116262,
+                0.0,
+                0.989222419070098
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.989222419070098,
+                0.0,
+                0.146420646116262
+              ]
+            ],
+            "scale": [
+              2.27618173283681,
+              2.27618,
+              2.27618173283681
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "pinetree_1_08128",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "pinetree_1_08128",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-01",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "04bc735ffcd2cc59ee80a4f565870473b73dd014e399fe658afaf2cb2f8c8b62"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "D2"
+        },
+        "available": null,
+        "category": "investigable",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 38.5671,
+          "y": 55.377
+        },
+        "kind": "tree",
+        "object_id": "tree-02",
+        "position": {
+          "x": 37.2171,
+          "y": 55.377
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+          "authored_transform": {
+            "position": [
+              37.2171,
+              6.07063,
+              -55.377
+            ],
+            "rotation_basis": [
+              [
+                -0.816476424089022,
+                0.0,
+                0.577378774208754
+              ],
+              [
+                0.0,
+                1.0,
+                0.0
+              ],
+              [
+                -0.577378774208754,
+                0.0,
+                -0.816476424089022
+              ]
+            ],
+            "scale": [
+              2.39475377648726,
+              2.39475,
+              2.39475377648726
+            ]
+          },
+          "kind": "vegetation_painter_authored_root",
+          "node_name": "birchtree_1_83001",
+          "optimized_bake_match": {
+            "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+            "association": "asset path plus exact position; no MultiMesh index used",
+            "authored_node_name": "birchtree_1_83001",
+            "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+            "id": "tree-02",
+            "match": true,
+            "position_error_m": 0.0
+          },
+          "parent_path": "Vegetation/PaintedByVegetationPainter",
+          "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+          "transform_fingerprint_sha256": "b3f6bcb840cf28346087b0146543a51e28a122fb59f85d32626ddbf0da97957a"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -89.0,
+          "y": 64.3000030517578
+        },
+        "kind": "cave",
+        "object_id": "cave-01",
+        "position": {
+          "x": -89.0,
+          "y": 65.8000030517578
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Cave01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -78.0,
+          "y": -26.3500003814697
+        },
+        "kind": "burrow",
+        "object_id": "burrow-01",
+        "position": {
+          "x": -78.0,
+          "y": -27.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -92.0,
+          "y": -102.349998474121
+        },
+        "kind": "burrow",
+        "object_id": "burrow-02",
+        "position": {
+          "x": -92.0,
+          "y": -103.849998474121
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/Burrow02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "A4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -94.0,
+          "y": -36.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-01",
+        "position": {
+          "x": -94.0,
+          "y": -37.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "C5"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 23.0,
+          "y": -82.3499984741211
+        },
+        "kind": "hollow_log",
+        "object_id": "hollow-log-02",
+        "position": {
+          "x": 23.0,
+          "y": -83.8499984741211
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/HollowLog02/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": true,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "B2"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": -53.0,
+          "y": 45.6500015258789
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-01",
+        "position": {
+          "x": -53.0,
+          "y": 44.1500015258789
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter01/Entrance"
+        }
+      },
+      {
+        "accessibility": {
+          "connected_to_spawn_by_validated_grid": false,
+          "local_walkable": true,
+          "physical_clearance_certified": false,
+          "sector": "E4"
+        },
+        "available": null,
+        "category": "structure",
+        "initial_quantity": null,
+        "interaction_position": {
+          "x": 114.0,
+          "y": -28.3500003814697
+        },
+        "kind": "rock_shelter",
+        "object_id": "rock-shelter-02",
+        "position": {
+          "x": 114.0,
+          "y": -29.8500003814697
+        },
+        "quantity": null,
+        "resource_type": null,
+        "unit_size": null,
+        "visual_reference": {
+          "kind": "natural_structure_id + scene_node_path",
+          "reference": "NaturalStructuresRAP005/RockShelter02/Entrance"
+        }
+      }
+    ],
+    "provider_context_audit": [
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "burrow-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 0.0,
+        "operator_entity_ids_present_in_prompt": [
+          "burrow-01"
+        ],
+        "parsed": true,
+        "sha256": "54b92ac849e94a1cf671af99b13a49a6bec4c80f4538f1ccb869ecc04fe505ed",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "burrow-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 1.0,
+        "operator_entity_ids_present_in_prompt": [
+          "burrow-01"
+        ],
+        "parsed": true,
+        "sha256": "4d75ba62f01932b54ed88acbccfc17fcce673bd192125c6aa32663fb281f96da",
+        "unperceived_operator_ids_in_prompt": []
+      },
+      {
+        "context_keys": [
+          "active_goal",
+          "available_actions",
+          "behavior_profile",
+          "behavior_profile_note",
+          "goal",
+          "learning",
+          "memory_context",
+          "memory_summaries",
+          "motivations",
+          "pending_hypotheses",
+          "perception",
+          "previously_rejected_actions",
+          "prior_action_results",
+          "recent_biological_events",
+          "recent_experiences",
+          "related_discoveries",
+          "spatial_memory"
+        ],
+        "entity_ids_referenced_in_context": [
+          "burrow-01"
+        ],
+        "functional_inventory_key_present": false,
+        "index": 2.0,
+        "operator_entity_ids_present_in_prompt": [
+          "burrow-01"
+        ],
+        "parsed": true,
+        "sha256": "bd560e1c003c46e0bcb565591dd58010d6ef34404a562152f01e448e3fab80c3",
+        "unperceived_operator_ids_in_prompt": []
+      }
+    ],
+    "initial_sync_ms": 33,
+    "reconnect_sync_ms": 75,
+    "benchmark": {
+      "duration_ms": 10002,
+      "engine_fps_vsync": 60.0,
+      "frames": 601,
+      "mean_fps": 60.0879824035193,
+      "mean_frame_ms": 16.6422628951747,
+      "memory_static_bytes": 57749735.0,
+      "renderer": "gl_compatibility",
+      "resolution": "(1280, 720)",
+      "window_vsync_mode": 1
+    },
+    "godot_log": "structure-inspect-godot.log",
+    "backend_log": "structure-inspect-backend.log"
+  }
+]

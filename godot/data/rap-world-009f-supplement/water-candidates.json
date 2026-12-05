@@ -1,0 +1,159 @@
+{
+  "anchor_alternatives": [
+    {
+      "anchor_distance_m": 1.3,
+      "existing_anchor_shift_m": 0.199996948242188,
+      "existing_anchor_xz": "(64.35626, -15.0)",
+      "head_surface_delta_m": -0.866614950469628,
+      "head_world": "(65.04693, -0.528601, -15.0118)",
+      "id": "water-river-01",
+      "interaction_xyz": "(64.55626, -0.789538, -15.0)",
+      "screenshot": "E:/Diversos/Projetos/Raposa-Simulação/godot/screenshots/rap-world-009f-supplement/water-river-01.png",
+      "set_position_accepted": true,
+      "source_xyz": "(65.85626, 0.338014, -15.0)",
+      "surface_y": 0.338014376929894,
+      "walkable": true
+    },
+    {
+      "anchor_distance_m": 1.3,
+      "existing_anchor_shift_m": 0.199996948242188,
+      "existing_anchor_xz": "(77.48489, 25.0)",
+      "head_surface_delta_m": -0.542603629242358,
+      "head_world": "(78.14991, -0.140487, 25.00463)",
+      "id": "water-river-02",
+      "interaction_xyz": "(77.68489, -0.587234, 25.0)",
+      "screenshot": "E:/Diversos/Projetos/Raposa-Simulação/godot/screenshots/rap-world-009f-supplement/water-river-02.png",
+      "set_position_accepted": true,
+      "source_xyz": "(78.98489, 0.402117, 25.0)",
+      "surface_y": 0.402116733204303,
+      "walkable": true
+    },
+    {
+      "anchor_distance_m": 1.5,
+      "existing_anchor_shift_m": 0.0,
+      "existing_anchor_xz": "(47.44488, 95.4412)",
+      "head_surface_delta_m": 0.513653564453125,
+      "head_world": "(48.0031, 0.963654, 95.30084)",
+      "id": "water-lake-01",
+      "interaction_xyz": "(47.44488, 0.677496, 95.4412)",
+      "screenshot": "E:/Diversos/Projetos/Raposa-Simulação/godot/screenshots/rap-world-009f-supplement/water-lake-01.png",
+      "set_position_accepted": true,
+      "source_xyz": "(48.88029, 0.45, 95.00578)",
+      "surface_y": 0.45,
+      "walkable": true
+    },
+    {
+      "anchor_distance_m": 1.5,
+      "existing_anchor_shift_m": 0.000003814697265625,
+      "existing_anchor_xz": "(47.57689, 96.30817)",
+      "head_surface_delta_m": 0.423171627521515,
+      "head_world": "(48.10658, 0.873172, 96.16851)",
+      "id": "lake-bank-best-sample",
+      "interaction_xyz": "(47.57689, 0.673804, 96.30817)",
+      "screenshot": "E:/Diversos/Projetos/Raposa-Simulação/godot/screenshots/rap-world-009f-supplement/lake-bank-best-sample.png",
+      "set_position_accepted": true,
+      "source_xyz": "(49.0239, 0.45, 95.91301)",
+      "surface_y": 0.45,
+      "walkable": true
+    }
+  ],
+  "lake_candidates": [
+    {
+      "angle_rad": 2.80998009571087,
+      "horizontal_distance_m": 1.50000131130219,
+      "interaction_xyz": "(47.57689, 0.673802, 96.30817)",
+      "source_xyz": "(49.0239, 0.45, 95.91301)",
+      "terrain_to_water_vertical_m": -0.223801795059262,
+      "walkable": true
+    },
+    {
+      "angle_rad": 2.84488668075076,
+      "horizontal_distance_m": 1.49999785423279,
+      "interaction_xyz": "(47.42873, 0.687624, 95.4128)",
+      "source_xyz": "(48.88649, 0.45, 95.05933)",
+      "terrain_to_water_vertical_m": -0.237623554517359,
+      "walkable": true
+    },
+    {
+      "angle_rad": 2.82743338823081,
+      "horizontal_distance_m": 1.49999928474426,
+      "interaction_xyz": "(47.49363, 0.688592, 95.86134)",
+      "source_xyz": "(48.94617, 0.45, 95.48702)",
+      "terrain_to_water_vertical_m": -0.238592451708701,
+      "walkable": true
+    },
+    {
+      "angle_rad": 4.74729556542458,
+      "horizontal_distance_m": 1.49999845027924,
+      "interaction_xyz": "(79.10828, -0.377508, 62.82928)",
+      "source_xyz": "(79.0423, 0.45, 64.32783)",
+      "terrain_to_water_vertical_m": 0.827507805256641,
+      "walkable": true
+    },
+    {
+      "angle_rad": 4.72984227290463,
+      "horizontal_distance_m": 1.50000083446503,
+      "interaction_xyz": "(78.5536, -0.585541, 62.84602)",
+      "source_xyz": "(78.5206, 0.45, 64.34566)",
+      "terrain_to_water_vertical_m": 1.0355411460019,
+      "walkable": true
+    },
+    {
+      "angle_rad": 0.191986217719376,
+      "horizontal_distance_m": 1.49999630451202,
+      "interaction_xyz": "(110.1392, 1.537384, 92.9547)",
+      "source_xyz": "(108.6568, 0.45, 92.72616)",
+      "terrain_to_water_vertical_m": -1.08738430458088,
+      "walkable": true
+    },
+    {
+      "angle_rad": 0.20943951023932,
+      "horizontal_distance_m": 1.49999666213989,
+      "interaction_xyz": "(110.0464, 1.556659, 93.40237)",
+      "source_xyz": "(108.5673, 0.45, 93.15302)",
+      "terrain_to_water_vertical_m": -1.10665849859906,
+      "walkable": true
+    },
+    {
+      "angle_rad": 0.244346095279206,
+      "horizontal_distance_m": 1.49999749660492,
+      "interaction_xyz": "(109.8075, 1.561278, 94.2897)",
+      "source_xyz": "(108.336, 0.45, 93.99872)",
+      "terrain_to_water_vertical_m": -1.11127785426906,
+      "walkable": true
+    },
+    {
+      "angle_rad": 0.226892802759263,
+      "horizontal_distance_m": 1.50000154972076,
+      "interaction_xyz": "(109.936, 1.570013, 93.84756)",
+      "source_xyz": "(108.4605, 0.45, 93.57739)",
+      "terrain_to_water_vertical_m": -1.12001343754291,
+      "walkable": true
+    },
+    {
+      "angle_rad": 0.174532925199433,
+      "horizontal_distance_m": 1.49999845027924,
+      "interaction_xyz": "(110.2147, 1.579625, 92.50508)",
+      "source_xyz": "(108.7291, 0.45, 92.29733)",
+      "terrain_to_water_vertical_m": -1.12962523330752,
+      "walkable": true
+    },
+    {
+      "angle_rad": 0.15707963267949,
+      "horizontal_distance_m": 1.49999988079071,
+      "interaction_xyz": "(110.2728, 1.608222, 92.05395)",
+      "source_xyz": "(108.7845, 0.45, 91.867)",
+      "terrain_to_water_vertical_m": -1.15822229910809,
+      "walkable": true
+    },
+    {
+      "angle_rad": 0.122173047639603,
+      "horizontal_distance_m": 1.49999749660492,
+      "interaction_xyz": "(110.336, 1.615514, 91.14891)",
+      "source_xyz": "(108.8431, 0.45, 91.00352)",
+      "terrain_to_water_vertical_m": -1.16551424836262,
+      "walkable": true
+    }
+  ],
+  "method": "360 lake edge samples; search toward each source for nearest locally walkable anchor at 0.1 m steps, using terrain sampler; rendered poses only where viewer accepts position; existing fox/head-low clip; Head bone is only a proxy, no muzzle bone exists, no physical certification"
+}

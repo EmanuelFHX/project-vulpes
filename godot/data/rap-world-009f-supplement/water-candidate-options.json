@@ -1,0 +1,60 @@
+{
+  "status": "diagnostic_only_not_approved_not_loaded_in_production",
+  "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+  "coordinate_system": "godot_xz_to_python_xy_v2",
+  "method": "Godot 4.4 Compatibility; actual fox, existing Idle_2_HeadLow clip; terrain/water sampler; positions in disposable preview only. Head bone is a proxy because the skeleton has no muzzle/mouth bone. Not a physical clearance certification.",
+  "river_candidates": [
+    {
+      "entity_id": "water-river-01",
+      "approved_source_godot_xyz": [65.8562622070313, 0.338014364242554, -15.0],
+      "approved_interaction_godot_xyz": [64.3562622070313, -0.753672802728033, -15.0],
+      "candidate_source_godot_xyz": [70.4192400189102, 0.314779982862858, -5.0],
+      "candidate_interaction_godot_xyz": [68.9192400189, -0.2805063495, -5.0],
+      "candidate_source_python_xy_v2": [70.4192400189102, 5.0],
+      "source_shift_m": 10.9917,
+      "anchor_shift_m": 11.0092,
+      "source_anchor_distance_m": 1.5,
+      "terrain_to_water_vertical_m": 0.595286,
+      "fox_head_to_water_vertical_m": -0.332330,
+      "slope_degrees_from_capture_hud": 10.4,
+      "walkable": true,
+      "capture": "../../screenshots/rap-world-009f-supplement/river01-candidate-z-5.png"
+    },
+    {
+      "entity_id": "water-river-02",
+      "approved_source_godot_xyz": [78.9848937988281, 0.402116745710373, 25.0],
+      "approved_interaction_godot_xyz": [77.4848937988281, -0.577604394932678, 25.0],
+      "candidate_source_godot_xyz": [75.1661797277848, 0.268976505412983, 5.0],
+      "candidate_interaction_godot_xyz": [73.6661797278, -0.2398976428, 5.0],
+      "candidate_source_python_xy_v2": [75.1661797277848, -5.0],
+      "source_shift_m": 20.3612,
+      "anchor_shift_m": 20.3660,
+      "source_anchor_distance_m": 1.5,
+      "terrain_to_water_vertical_m": 0.508874,
+      "fox_head_to_water_vertical_m": -0.086409,
+      "slope_degrees_from_capture_hud": 6.9,
+      "walkable": true,
+      "capture": "../../screenshots/rap-world-009f-supplement/river02-candidate-z-5.png"
+    }
+  ],
+  "lake_best_of_360_edge_samples": {
+    "source_godot_xyz": [49.0239, 0.45, 95.91301],
+    "interaction_godot_xyz": [47.57689, 0.673802, 96.30817],
+    "source_python_xy_v2": [49.0239, -95.91301],
+    "source_shift_from_approved_m": 0.9185,
+    "anchor_shift_from_approved_m": 0.8770,
+    "source_anchor_distance_m": 1.5,
+    "terrain_to_water_vertical_m": -0.223802,
+    "fox_head_to_water_vertical_m": 0.423172,
+    "slope_degrees_from_capture_hud": 40.2,
+    "walkable": true,
+    "capture": "../../screenshots/rap-world-009f-supplement/lake-bank-best-sample.png",
+    "effect": "No material improvement over the approved lake bank; interaction not certified."
+  },
+  "limitations": [
+    "The two river candidates lie about 11.1 m apart and cluster more closely than the approved locations.",
+    "River candidates still leave the Head reference below the rendered water plane; body/muzzle contact without incompatible submersion was not proved.",
+    "The lake sample keeps the head above the water surface and steepens the captured approach.",
+    "All alternatives require joint World Design/Engineering approval before any permanent manifest change."
+  ]
+}

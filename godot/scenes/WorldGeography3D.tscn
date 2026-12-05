@@ -7,7 +7,7 @@
 [ext_resource type="Shader" uid="uid://bjvmponbofcei" path="res://shaders/stylized_water.gdshader" id="5_hah3w"]
 [ext_resource type="Script" uid="uid://b8lpuu2k8cv2v" path="res://scripts/DayNightPreview3D.gd" id="5_light"]
 [ext_resource type="Script" uid="uid://b2pp63c1gny1l" path="res://scripts/GeographyWorldAuthoring.gd" id="6_authoring"]
-[ext_resource type="Shader" uid="uid://bf654wowvraru" path="res://shaders/stylized_atmosphere.gdshader" id="7_0dmn2"]
+[ext_resource type="Shader" path="res://shaders/stylized_atmosphere.gdshader" id="7_0dmn2"]
 [ext_resource type="Script" uid="uid://cg4a1pd5f1kiu" path="res://scripts/ScenicBackdrop3D.gd" id="7_backdrop"]
 [ext_resource type="Script" uid="uid://bhtte7m6868rv" path="res://scripts/InspectionCameraSet3D.gd" id="8_camera_set"]
 [ext_resource type="Script" uid="uid://chho607vj408w" path="res://scripts/AtmosphereInspectionPanel.gd" id="9_atmosphere_panel"]

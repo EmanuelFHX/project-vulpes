@@ -19,6 +19,10 @@ class RealWorldObject(ContractModel):
     object_id: str
     true_name: str
     position: WorldPosition
+    interaction_position: WorldPosition | None = None
+    visual_reference: dict[str, Any] = Field(default_factory=dict)
+    category: str | None = None
+    accessibility: dict[str, Any] = Field(default_factory=dict)
     appearance: str
     apparent_properties: dict[str, str]
     apparent_state: dict[str, str]

@@ -1,0 +1,39 @@
+{
+  "associations_valid": true,
+  "bake": {
+    "batch_count": 112,
+    "cell_size_m": 50.0,
+    "groundcover_cell_size_m": 25.0,
+    "incompatible": [],
+    "incompatible_roots": 0,
+    "instances_by_asset": {
+      "res://scenes/natures/library/bushes/bush_1.tscn": 371,
+      "res://scenes/natures/library/grass/grass.tscn": 7841,
+      "res://scenes/natures/library/grass/grass_2.tscn": 2,
+      "res://scenes/natures/library/grass/grass_short.tscn": 3,
+      "res://scenes/natures/library/grass/plant_3.tscn": 5,
+      "res://scenes/natures/library/grass/plant_5.tscn": 2,
+      "res://scenes/natures/library/logs/woodlog.tscn": 59,
+      "res://scenes/natures/library/rocks/rock_1.tscn": 378,
+      "res://scenes/natures/library/rocks/rock_3.tscn": 2,
+      "res://scenes/natures/library/rocks/rock_moss_2.tscn": 1,
+      "res://scenes/natures/library/trees/birchtree_1.tscn": 253,
+      "res://scenes/natures/library/trees/pinetree_1.tscn": 1092
+    },
+    "instances_processed": 10009,
+    "node_count": 322,
+    "ok": true,
+    "output_path": "res://data/rap-world-009f-supplement/WorldGeography3DDecoratedOptimized-bake-test.tscn",
+    "source_path": "res://scenes/WorldGeography3DDecorated.tscn"
+  },
+  "output_scene": "res://data/rap-world-009f-supplement/WorldGeography3DDecoratedOptimized-bake-test.tscn",
+  "resolved_ids": [
+    "rock-01",
+    "rock-02",
+    "fallen-log-01",
+    "fallen-log-02",
+    "tree-01",
+    "tree-02"
+  ],
+  "source_scene": "res://scenes/WorldGeography3DDecorated.tscn"
+}

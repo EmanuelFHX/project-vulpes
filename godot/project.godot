@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Raposa Artificial — E-003 Replay"
+config/name="Project Vulpes — Cognitive Observatory"
 run/main_scene="uid://b845qtigrredy"
 config/features=PackedStringArray("4.4")
 

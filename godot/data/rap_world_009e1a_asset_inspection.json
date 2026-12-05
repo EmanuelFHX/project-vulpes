@@ -1,0 +1,150 @@
+[
+	{
+		"asset_bounds_m": [
+			1.39238500595093,
+			1.27599656581879,
+			1.71888852119446
+		],
+		"asset_id": "bushes_bushberries_1",
+		"mesh_parts": [
+			{
+				"mesh_name": "Cube_044",
+				"node_path": "Model/BushBerries_1",
+				"surfaces": [
+					{
+						"albedo": "4b623eff",
+						"material": "Green",
+						"material_class": "StandardMaterial3D",
+						"surface": 0
+					},
+					{
+						"albedo": "a52831ff",
+						"material": "Berry",
+						"material_class": "StandardMaterial3D",
+						"surface": 1
+					}
+				],
+				"triangle_count": 892
+			}
+		],
+		"scale_range": [
+			0.8,
+			1.25
+		],
+		"scene": "res://scenes/natures/library/bushes/bushberries_1.tscn"
+	},
+	{
+		"asset_bounds_m": [
+			1.33873319625854,
+			1.12979602813721,
+			1.33448100090027
+		],
+		"asset_id": "bushes_bushberries_2",
+		"mesh_parts": [
+			{
+				"mesh_name": "Cube_039",
+				"node_path": "Model/BushBerries_2",
+				"surfaces": [
+					{
+						"albedo": "4b623eff",
+						"material": "Green",
+						"material_class": "StandardMaterial3D",
+						"surface": 0
+					},
+					{
+						"albedo": "a52831ff",
+						"material": "Berry",
+						"material_class": "StandardMaterial3D",
+						"surface": 1
+					}
+				],
+				"triangle_count": 796
+			}
+		],
+		"scale_range": [
+			0.8,
+			1.25
+		],
+		"scene": "res://scenes/natures/library/bushes/bushberries_2.tscn"
+	},
+	{
+		"asset_bounds_m": [
+			1.95616126060486,
+			2.70002675056458,
+			1.81536281108856
+		],
+		"asset_id": "tree_pinetree_1",
+		"mesh_parts": [
+			{
+				"mesh_name": "Cylinder_018",
+				"node_path": "Model/PineTree_1",
+				"surfaces": [
+					{
+						"albedo": "62433eff",
+						"material": "Wood",
+						"material_class": "StandardMaterial3D",
+						"surface": 0
+					},
+					{
+						"albedo": "4b623eff",
+						"material": "Green",
+						"material_class": "StandardMaterial3D",
+						"surface": 1
+					}
+				],
+				"triangle_count": 1920
+			}
+		],
+		"scale_range": [
+			0.2,
+			8.0
+		],
+		"scene": "res://scenes/natures/library/trees/pinetree_1.tscn"
+	},
+	{
+		"asset_bounds_m": [
+			1.70186030864716,
+			3.57379984855652,
+			2.47973012924194
+		],
+		"asset_id": "tree_birchtree_1",
+		"mesh_parts": [
+			{
+				"mesh_name": "Cube",
+				"node_path": "Model/BirchTree_1",
+				"surfaces": [
+					{
+						"albedo": "c0c3bcff",
+						"material": "White",
+						"material_class": "StandardMaterial3D",
+						"surface": 0
+					},
+					{
+						"albedo": "3b3b3bff",
+						"material": "Black",
+						"material_class": "StandardMaterial3D",
+						"surface": 1
+					},
+					{
+						"albedo": "4b623eff",
+						"material": "Green",
+						"material_class": "StandardMaterial3D",
+						"surface": 2
+					},
+					{
+						"albedo": "3a4c30ff",
+						"material": "DarkGreen",
+						"material_class": "StandardMaterial3D",
+						"surface": 3
+					}
+				],
+				"triangle_count": 1704
+			}
+		],
+		"scale_range": [
+			0.15,
+			5.6
+		],
+		"scene": "res://scenes/natures/library/trees/birchtree_1.tscn"
+	}
+]

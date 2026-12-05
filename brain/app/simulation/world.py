@@ -2,6 +2,9 @@
 
 from collections.abc import Mapping, Sequence
 from copy import deepcopy
+from dataclasses import asdict, replace
+import hashlib
+import json
 import math
 from math import hypot
 from typing import Any
@@ -42,6 +45,12 @@ from app.schemas.contracts import (
 from app.simulation.biology import (
     BiologyConfig, BiologyState, apply_action_effect, biological_perception, initial_state,
 )
+from app.simulation.biology_v2 import (
+    BiologyActionV2, BiologyConfigV2, BiologyStateV2, apply_action_v2,
+)
+from app.simulation.continuous_life import (
+    ContinuousLifeConfig, ContinuousLifeState, LifeStatus, transition as transition_continuous_life,
+)
 from app.simulation.models import (
     InternalWorldSnapshot,
     PropertyReveal,
@@ -75,6 +84,9 @@ class SimulationWorld:
         sensor: SensorConfig | None = None,
         bounds: WorldBounds | None = None,
         biology: BiologyConfig | None = None,
+        biology_v2: BiologyConfigV2 | None = None,
+        continuous_life: bool = False,
+        continuous_life_config: ContinuousLifeConfig | None = None,
         environment_id: str = "custom-world-v1",
         navigation_step_m: float | None = None,
         spatial_manifest: World3DManifest | None = None,
@@ -86,6 +98,8 @@ class SimulationWorld:
         if FOX_ID not in ids:
             raise ValueError(f"World must contain the fox object '{FOX_ID}'.")
         self._objects = {obj.object_id: obj for obj in copied_objects}
+        self._initial_fox_position = self._objects[FOX_ID].position.model_copy(deep=True)
+        self._initial_fox_heading = self._objects[FOX_ID].heading_degrees
         self._sensor = sensor or SensorConfig()
         self._bounds = bounds or WorldBounds()
         if not environment_id or len(environment_id) > 128:
@@ -99,18 +113,63 @@ class SimulationWorld:
         if spatial_manifest is not None and spatial_manifest.environment_id != environment_id:
             raise ValueError("3D manifest and SimulationWorld environment ids must match")
         self._spatial_manifest = spatial_manifest
+        if biology is not None and biology_v2 is not None:
+            raise ValueError("biology v1 and biology_v2 cannot be configured together")
         if any(not self._bounds.contains(obj.position) for obj in copied_objects):
             raise ValueError("Every initial object position must be inside world bounds.")
         self._tick = 0
+        self._event_sequence = 0
         self._instance_id = uuid4().hex
         self._discoveries: list[Discovery] = []
         self._events: list[EnvironmentEvent] = []
         self._biology_config = biology
         self._biology: BiologyState | None = initial_state(biology) if biology is not None else None
+        self._biology_v2_config = biology_v2
+        self._biology_v2: BiologyStateV2 | None = BiologyStateV2() if biology_v2 is not None else None
+        if continuous_life and biology_v2 is None:
+            raise ValueError("continuous life requires physiology v2")
+        if continuous_life and continuous_life_config is not None and not isinstance(
+            continuous_life_config, ContinuousLifeConfig
+        ):
+            raise ValueError("continuous_life_config must use the versioned continuous-life contract")
+        if not continuous_life and continuous_life_config is not None:
+            raise ValueError("continuous_life_config requires continuous_life=True")
+        threshold = biology_v2.critical_threshold if biology_v2 is not None else 90.0
+        self._continuous_life_config = (
+            continuous_life_config or ContinuousLifeConfig(
+                critical_need_threshold=threshold,
+                stabilized_need_max=min(89.0, threshold - 1.0),
+            ) if continuous_life else None
+        )
+        self._continuous_life: ContinuousLifeState | None = (
+            ContinuousLifeState() if continuous_life else None
+        )
 
     @property
     def tick(self) -> int:
         return self._tick
+
+    @property
+    def physiology_contract_version(self) -> int | None:
+        if self._biology_v2 is not None:
+            return 3 if self._continuous_life is not None else 2
+        return 1 if self._biology is not None else None
+
+    @property
+    def life_status(self) -> LifeStatus | None:
+        return self._continuous_life.status if self._continuous_life is not None else None
+
+    @property
+    def fox_posture(self) -> str:
+        return str(self._objects[FOX_ID].state.get("posture", "standing"))
+
+    @property
+    def incapacitated(self) -> bool:
+        if self._biology is not None:
+            return self._biology.incapacitated
+        if self._continuous_life is not None:
+            return self._continuous_life.status in {LifeStatus.COLLAPSED, LifeStatus.RECOVERING}
+        return self._biology_v2.health <= 0 if self._biology_v2 is not None else False
 
     @property
     def discovery_log(self) -> tuple[Discovery, ...]:
@@ -129,7 +188,7 @@ class SimulationWorld:
             for obj in self._objects.values()
             if obj.object_id != FOX_ID and self._is_visible(obj.position, obj.object_id)
         ]
-        visible.sort(key=lambda obj: (distance_between(fox.position, obj.position), obj.object_id))
+        visible.sort(key=lambda obj: (distance_between(fox.position, obj.interaction_position or obj.position), obj.object_id))
         visible_ids = {obj.object_id for obj in visible}
         discoveries_by_object: dict[str, list[DiscoveredProperty]] = {}
         for discovery in self._discoveries:
@@ -141,11 +200,12 @@ class SimulationWorld:
 
         perceived: list[PerceivedObject] = []
         for obj in visible:
-            bearing = bearing_from(fox.position, obj.position)
+            interaction_position = obj.interaction_position or obj.position
+            bearing = bearing_from(fox.position, interaction_position)
             perceived.append(
                 PerceivedObject(
                     object_ref=ObjectReference(object_id=obj.object_id),
-                    distance_m=distance_between(fox.position, obj.position),
+                    distance_m=distance_between(fox.position, interaction_position),
                     bearing_degrees=relative_bearing(fox.heading_degrees, bearing),
                     appearance=obj.appearance,
                     apparent_properties=deepcopy(obj.apparent_properties),
@@ -163,10 +223,23 @@ class SimulationWorld:
             biology=({**self._biology.model_dump(mode="json"),
                       "levels": biological_perception(self._biology, self._biology_config).model_dump(mode="json"),
                       "incapacitated": self._biology.incapacitated}
-                     if self._biology is not None else None),
+                     if self._biology is not None else
+                     ({**asdict(self._biology_v2), "version": 2,
+                       "levels": {"health": self._biology_v2.health,
+                                  "energy": self._biology_v2.energy,
+                                  "hunger": self._biology_v2.hunger,
+                                  "thirst": self._biology_v2.thirst},
+                        "incapacitated": self.incapacitated,
+                        **({"life_status": self._continuous_life.status.value,
+                            "life_contract_version": 1,
+                            "recovery_elapsed_us": self._continuous_life.recovery_elapsed_us,
+                            "collapse_count": self._continuous_life.collapse_count}
+                           if self._continuous_life is not None else {})}
+                      if self._biology_v2 is not None else None)),
             resources=[{"object_id": item.object_ref.object_id,
                         "type": self._objects[item.object_ref.object_id].physical_properties["resource_type"],
-                        "position": self._objects[item.object_ref.object_id].position.model_dump(mode="json"),
+                        "position": (self._objects[item.object_ref.object_id].interaction_position
+                                     or self._objects[item.object_ref.object_id].position).model_dump(mode="json"),
                         "available": self._objects[item.object_ref.object_id].state.get("quantity", 0) > 0,
                         "quantity": self._objects[item.object_ref.object_id].state.get("quantity", 0),
                         "unit_size": self._objects[item.object_ref.object_id].physical_properties.get("unit_size", 1.0),
@@ -183,9 +256,11 @@ class SimulationWorld:
         """
         state = self.perceive()
         fox = self._objects[FOX_ID]
-        can_exert = (self._biology is None or
-                     (not self._biology.incapacitated and self._biology.energy > 0))
-        physically_alive = self._biology is None or not self._biology.incapacitated
+        can_exert = self.can_exert
+        incapacitated = self.incapacitated
+        energy = self._biology.energy if self._biology is not None else (
+            self._biology_v2.energy if self._biology_v2 is not None else 100)
+        physically_alive = not incapacitated
         options = [
             self._action_availability(
                 "observe", None, available="observe" in fox.allowed_actions and can_exert,
@@ -242,7 +317,7 @@ class SimulationWorld:
                 approach_reason = ActionErrorCode.ACTION_NOT_PERMITTED
             elif not self._bounds.contains(destination):
                 approach_reason = ActionErrorCode.OUT_OF_BOUNDS
-            elif not self._path_is_clear(fox.position, destination, obj):
+            elif self._approach_step(destination, obj) is None:
                 approach_reason = ActionErrorCode.BLOCKED
             options.append(self._action_availability(
                 "approach", target, available=approach_reason is None,
@@ -254,7 +329,7 @@ class SimulationWorld:
                 reason_code=approach_reason,
             ))
             resource_type = obj.physical_properties.get("resource_type")
-            if self._biology is not None and resource_type in {"water", "food"}:
+            if (self._biology is not None or self._biology_v2 is not None) and resource_type in {"water", "food"}:
                 kind = "drink" if resource_type == "water" else "eat"
                 permitted = (kind in fox.allowed_actions and kind in obj.allowed_actions
                              and physically_alive)
@@ -271,8 +346,8 @@ class SimulationWorld:
                     preconditions=["resource must be visible, stocked, and within reach"],
                     reason_code=reason,
                 ))
-        if self._biology is not None:
-            can_rest = self._biology.energy < 100 and not self._biology.incapacitated
+        if self._biology is not None or self._biology_v2 is not None:
+            can_rest = energy < 100 and not incapacitated
             options.append(self._action_availability(
                 "rest", None, available=can_rest,
                 preconditions=["fox must be able to rest"],
@@ -280,20 +355,87 @@ class SimulationWorld:
             ))
         return options
 
-    def exploration_waypoints(self) -> list[WorldPosition]:
-        """Offer bounded, collision-checked steps without revealing hidden contents."""
+    @property
+    def can_exert(self) -> bool:
+        if self._biology is not None:
+            return not self._biology.incapacitated and self._biology.energy > 0
+        if self._biology_v2 is not None:
+            return not self.incapacitated and self._biology_v2.health > 0 and self._biology_v2.energy > 0
+        return True
+
+    @property
+    def interaction_reach_m(self) -> float:
+        return self._sensor.interaction_reach_m
+
+    @property
+    def sensor_max_distance_m(self) -> float:
+        return self._sensor.max_distance_m
+
+    @property
+    def sensor_fov_degrees(self) -> float:
+        return self._sensor.fov_degrees
+
+    def remembered_approach_waypoint(
+        self, start: WorldPosition, remembered: WorldPosition,
+    ) -> WorldPosition | None:
+        """Advance toward a remembered place, stopping just inside interaction reach."""
+        dx, dy = remembered.x - start.x, remembered.y - start.y
+        distance = hypot(dx, dy)
+        remaining = distance - max(0.0, self._sensor.interaction_reach_m - 0.01)
+        if remaining <= 1e-6:
+            return None
+        step = min(self.navigation_step_m, remaining)
+        waypoint = WorldPosition(x=start.x + dx * step / distance,
+                                 y=start.y + dy * step / distance)
+        if (not self._valid_memory_waypoint(start, waypoint, remembered)
+                or self._approach_step(waypoint, None) is None):
+            return None
+        return waypoint
+
+    def exploration_waypoints(
+        self, visited_positions: Sequence[WorldPosition] = (),
+    ) -> list[WorldPosition]:
+        """Offer safe first steps toward lightly observed frontiers, not hidden objects."""
+        if not self.can_exert:
+            return []
         fox = self._objects[FOX_ID]
-        positions: list[WorldPosition] = []
+        frontier_distance = min(
+            self._sensor.max_distance_m * 2.0,
+            max(self.navigation_step_m * 1.5,
+                min(self._bounds.max_x - self._bounds.min_x,
+                    self._bounds.max_y - self._bounds.min_y) * 0.4),
+        )
+        options: dict[tuple[float, float], tuple[int, float, WorldPosition]] = {}
         for degrees_ in range(-180, 180, 45):
             angle = math.radians(fox.heading_degrees + degrees_)
-            point = WorldPosition(
+            frontier = WorldPosition(
+                x=fox.position.x + frontier_distance * math.cos(angle),
+                y=fox.position.y + frontier_distance * math.sin(angle),
+            )
+            if not self._bounds.contains(frontier):
+                continue
+            direct_step = WorldPosition(
                 x=fox.position.x + self.navigation_step_m * math.cos(angle),
                 y=fox.position.y + self.navigation_step_m * math.sin(angle),
             )
-            if (self._bounds.contains(point) and self._is_visible(point, None)
-                    and self._path_is_clear(fox.position, point, None)):
-                positions.append(point)
-        return positions
+            step = direct_step if self._path_is_clear(fox.position, direct_step, None) else None
+            if (step is None or step == fox.position
+                    or not self._is_visible(step, None)):
+                continue
+            observed = sum(
+                distance_between(frontier, place) <= self._sensor.max_distance_m
+                for place in visited_positions
+            )
+            forward = (
+                (step.x - fox.position.x) * math.cos(math.radians(fox.heading_degrees))
+                + (step.y - fox.position.y) * math.sin(math.radians(fox.heading_degrees))
+            )
+            key = (round(step.x, 3), round(step.y, 3))
+            option = (observed, -forward, step)
+            if key not in options or option[:2] < options[key][:2]:
+                options[key] = option
+        ranked = sorted(options.values(), key=lambda option: (option[0], option[1]))
+        return [option[2] for option in ranked[:3]]
 
     @staticmethod
     def _action_availability(
@@ -335,9 +477,12 @@ class SimulationWorld:
         fox = self._objects[FOX_ID]
         if action.kind not in fox.allowed_actions:
             return self._reject(action.id, ActionErrorCode.ACTION_NOT_PERMITTED)
-        if self._biology is not None and self._biology.incapacitated:
+        incapacitated = self.incapacitated
+        energy = self._biology.energy if self._biology is not None else (
+            self._biology_v2.energy if self._biology_v2 is not None else 100)
+        if (self._biology is not None or self._biology_v2 is not None) and incapacitated:
             return self._reject(action.id, ActionErrorCode.ACTION_NOT_AVAILABLE)
-        if (self._biology is not None and self._biology.energy <= 0
+        if ((self._biology is not None or self._biology_v2 is not None) and energy <= 0
                 and action.kind in {"approach", "inspect", "observe"}):
             return self._reject(action.id, ActionErrorCode.ACTION_NOT_AVAILABLE)
         before_tick = self._tick
@@ -378,6 +523,84 @@ class SimulationWorld:
             result.state = self.perceive()
         return result
 
+    def apply_authoritative_biology_result(
+        self, result: ActionExecutionResult, *, kind: str, action_id: str,
+        sequence: int, duration_us: int, distance_m: float,
+    ) -> ActionExecutionResult:
+        """Apply V2 physiology after the caller supplies an authoritative terminal result."""
+        if self._biology_v2 is None:
+            raise ValueError("physiology v2 is not configured")
+        if result.status not in {ActionStatus.SUCCEEDED, ActionStatus.FAILED}:
+            return result
+        if str(result.action_id) != action_id:
+            raise ValueError("authoritative result action_id does not match")
+        prior_life_status = self._continuous_life.status if self._continuous_life is not None else None
+        units = sum(
+            float(event.data["units_consumed"])
+            for event in result.events
+            if event.kind == "resource.consumed"
+            and event.data.get("resource_type") == ("water" if kind == "drink" else "food")
+        ) if kind in {"drink", "eat"} else 0.0
+        transition = apply_action_v2(
+            self._biology_v2, BiologyActionV2(action_id, kind, sequence),
+            duration_us, distance_m=distance_m, units_consumed=units,
+            config=self._biology_v2_config,
+        )
+        if transition.state_after == self._biology_v2:
+            return result
+        self._biology_v2 = transition.state_after
+        if self._continuous_life is not None:
+            self._continuous_life = transition_continuous_life(
+                self._continuous_life, self._biology_v2, duration_us,
+                transition_id=action_id,
+                sequence=self._continuous_life.transition_sequence + 1,
+                config=self._continuous_life_config,
+            )
+            if self._continuous_life.status in {LifeStatus.COLLAPSED, LifeStatus.RECOVERING}:
+                self._objects[FOX_ID].state["posture"] = "lying"
+            elif prior_life_status in {LifeStatus.COLLAPSED, LifeStatus.RECOVERING}:
+                self._objects[FOX_ID].state["posture"] = "standing"
+        result.biological_transition = transition.to_dict()
+        event = self._record_event("biology.changed", None, {
+            "state": asdict(self._biology_v2), "contract_version": 2,
+            "delta": transition.delta, "action": kind,
+            "action_id": action_id, "resource_units_consumed": transition.resource_units_consumed,
+            **({"continuous_life": self._continuous_life.to_dict()}
+               if self._continuous_life is not None else {}),
+        })
+        result.events.append(event)
+        result.state = self.perceive()
+        return result
+
+    def advance_continuous_recovery(self, duration_us: int, transition_id: str) -> dict[str, Any]:
+        """Advance one persisted virtual recovery interval without a cognitive action."""
+        if self._continuous_life is None or self._biology_v2 is None:
+            raise ValueError("continuous-life contract is not configured")
+        if self._continuous_life.status not in {LifeStatus.COLLAPSED, LifeStatus.RECOVERING}:
+            raise ValueError("fox is not in temporary collapse/recovery")
+        self._continuous_life = transition_continuous_life(
+            self._continuous_life, self._biology_v2, duration_us,
+            transition_id=transition_id,
+            sequence=self._continuous_life.transition_sequence + 1,
+            config=self._continuous_life_config,
+        )
+        self._biology_v2 = replace(
+            self._biology_v2, health=self._continuous_life.health,
+            energy=self._continuous_life.energy, hunger=self._continuous_life.hunger,
+            thirst=self._continuous_life.thirst,
+            critical_duration_us=(0 if max(self._continuous_life.hunger,
+                                           self._continuous_life.thirst) <
+                                 self._biology_v2_config.critical_threshold
+                                 else self._biology_v2.critical_duration_us),
+        )
+        self._objects[FOX_ID].state["posture"] = (
+            "lying" if self._continuous_life.status in {LifeStatus.COLLAPSED, LifeStatus.RECOVERING}
+            else "standing"
+        )
+        payload = {"to": self._continuous_life.status.value,
+                   "state": self._continuous_life.to_dict(), "artificial_stabilization": True}
+        return payload
+
     def internal_snapshot(self) -> InternalWorldSnapshot:
         """Snapshot completo exclusivo para testes/depuração; nunca usado como percepção."""
         return InternalWorldSnapshot(
@@ -386,6 +609,208 @@ class SimulationWorld:
             discoveries=[item.model_copy(deep=True) for item in self._discoveries],
             events=[item.model_copy(deep=True) for item in self._events],
         )
+
+    def checkpoint_payload(self) -> dict[str, Any]:
+        """Serialize authoritative mutable state for a caller-owned durable checkpoint."""
+        return {
+            "version": self.physiology_contract_version if self._biology_v2 is not None else 1,
+            "environment_id": self.environment_id,
+            "tick": self._tick,
+            "event_sequence": self._event_sequence,
+            "objects": [obj.model_dump(mode="json") for obj in self._objects.values()],
+            "discoveries": [item.model_dump(mode="json") for item in self._discoveries],
+            "biology": (self._biology.model_dump(mode="json") if self._biology else
+                        asdict(self._biology_v2) if self._biology_v2 else None),
+            **({"physiology_contract_version": self.physiology_contract_version,
+                "biology_contract_version": 2,
+                "continuous_life": self._continuous_life.to_dict()}
+               if self._continuous_life is not None else
+               ({"physiology_contract_version": 2} if self._biology_v2 is not None else {})),
+        }
+
+    def content_fingerprint(self) -> str:
+        """Hash immutable world content, excluding mutable agent/resource state."""
+        entities = []
+        for obj in self._objects.values():
+            record = obj.model_dump(mode="json")
+            record["allowed_actions"] = sorted(obj.allowed_actions)
+            record.pop("state", None)
+            record.pop("inspection_level", None)
+            if obj.object_id == FOX_ID:
+                record.pop("position", None)
+                record.pop("heading_degrees", None)
+            entities.append(record)
+        content = {
+            "environment_id": self.environment_id,
+            "entities": sorted(entities, key=lambda item: item["object_id"]),
+            "spawn": {"position": self._initial_fox_position.model_dump(mode="json"),
+                      "heading_degrees": self._initial_fox_heading},
+            "sensor": self._sensor.model_dump(mode="json"),
+            "bounds": self._bounds.model_dump(mode="json"),
+            "biology_config": (self._biology_config.model_dump(mode="json")
+                               if self._biology_config is not None else None),
+            **({"physiology_contract_version": self.physiology_contract_version} if self._biology_v2 is not None else {}),
+            **({"biology_v2_config": asdict(self._biology_v2_config)}
+               if self._biology_v2_config is not None else {}),
+            **({"continuous_life_config": asdict(self._continuous_life_config)}
+               if self._continuous_life_config is not None else {}),
+            "navigation_step_m": self.navigation_step_m,
+            "manifest": (self._spatial_manifest.model_dump(mode="json")
+                         if self._spatial_manifest is not None else None),
+        }
+        encoded = json.dumps(content, sort_keys=True, separators=(",", ":"), allow_nan=False)
+        return hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+
+    def restore_checkpoint(self, payload: Mapping[str, Any]) -> None:
+        """Restore a checkpoint into a freshly constructed world, failing closed on mismatch."""
+        from app.simulation.biology import BiologyState
+
+        expected_version = self.physiology_contract_version or 1
+
+        if (type(payload.get("version")) is not int or payload.get("version") != expected_version
+                or payload.get("environment_id") != self.environment_id
+                or type(payload.get("tick")) is not int or payload["tick"] < 0
+                or type(payload.get("event_sequence")) is not int
+                or payload["event_sequence"] < 0):
+            raise ValueError("world checkpoint version, identity, or counters are invalid")
+        records = payload.get("objects")
+        if not isinstance(records, list):
+            raise ValueError("world checkpoint objects are invalid")
+        restored = [RealWorldObject.model_validate(item) for item in records]
+        if {item.object_id for item in restored} != set(self._objects):
+            raise ValueError("world checkpoint entity set does not match this environment")
+        staged = {item.object_id: item for item in restored}
+        for object_id, current in self._objects.items():
+            candidate = staged[object_id]
+            current_data = current.model_dump(mode="json")
+            candidate_data = candidate.model_dump(mode="json")
+            for data in (current_data, candidate_data):
+                data.pop("state", None)
+                data.pop("inspection_level", None)
+                data["allowed_actions"] = sorted(data["allowed_actions"])
+                if object_id == FOX_ID:
+                    data.pop("position", None)
+                    data.pop("heading_degrees", None)
+            if current_data != candidate_data:
+                changed = sorted(key for key in current_data.keys() | candidate_data.keys()
+                                 if current_data.get(key) != candidate_data.get(key))
+                raise ValueError(
+                    f"world checkpoint static entity data changed: {object_id} ({', '.join(changed)})"
+                )
+            if (object_id == FOX_ID and
+                    set(candidate.state) != set(current.state)):
+                raise ValueError("world checkpoint fox state schema changed")
+            if object_id != FOX_ID and candidate.position != current.position:
+                raise ValueError(f"world checkpoint moved fixed entity: {object_id}")
+            if candidate.inspection_level > len(current.inspection_stages):
+                raise ValueError(f"world checkpoint inspection level is invalid: {object_id}")
+            if object_id != FOX_ID:
+                if set(candidate.state) != set(current.state):
+                    raise ValueError(f"world checkpoint state schema changed: {object_id}")
+                for key, value in candidate.state.items():
+                    initial = current.state[key]
+                    if key == "quantity":
+                        if (not isinstance(value, (int, float)) or not math.isfinite(value)
+                                or value < 0 or value > initial):
+                            raise ValueError(f"world checkpoint resource quantity is invalid: {object_id}")
+                    elif value != initial:
+                        raise ValueError(f"world checkpoint changed immutable state: {object_id}")
+        fox = staged[FOX_ID]
+        if not self._bounds.contains(fox.position):
+            raise ValueError("world checkpoint fox position is outside bounds")
+        if (self._spatial_manifest is not None and
+                not self._spatial_manifest.segment_is_walkable(
+                    fox.position, fox.position, self._sensor.fox_collision_radius_m
+                )):
+            raise ValueError("world checkpoint fox position is not walkable")
+        biology_data = payload.get("biology")
+        if self._biology_v2 is not None:
+            expected_physiology = self.physiology_contract_version
+            if payload.get("physiology_contract_version") != expected_physiology:
+                raise ValueError("world checkpoint physiology contract does not match")
+            if expected_physiology == 3 and payload.get("biology_contract_version") != 2:
+                raise ValueError("continuous-life biology contract does not match")
+            biology_v2 = BiologyStateV2(**biology_data) if isinstance(biology_data, dict) else None
+            if biology_v2 is None:
+                raise ValueError("world checkpoint biological model does not match")
+            life_data = payload.get("continuous_life")
+            continuous_life = (
+                ContinuousLifeState.from_dict(life_data)
+                if expected_physiology == 3 and isinstance(life_data, dict) else None
+            )
+            if (expected_physiology == 3) != (continuous_life is not None):
+                raise ValueError("world checkpoint continuous-life state does not match")
+            if continuous_life is not None and any(
+                getattr(continuous_life, key) != getattr(biology_v2, key)
+                for key in ("health", "energy", "hunger", "thirst")
+            ):
+                raise ValueError("world checkpoint continuous-life and physiology values diverge")
+        else:
+            if "physiology_contract_version" in payload:
+                raise ValueError("world checkpoint physiology contract does not match")
+            biology_v2 = None
+            continuous_life = None
+        if (biology_data is None) != (self._biology is None and self._biology_v2 is None):
+            raise ValueError("world checkpoint biological model does not match")
+        biology = BiologyState.model_validate(biology_data) if self._biology is not None else None
+
+        # Validation completes before the live world changes.
+        discoveries = [Discovery.model_validate(item) for item in payload.get("discoveries", [])]
+        seen_discoveries: set[str] = set()
+        for discovery in discoveries:
+            object_id = discovery.object_ref.object_id
+            candidate = staged.get(object_id)
+            if candidate is None or discovery.discovery_id in seen_discoveries:
+                raise ValueError("world checkpoint discoveries are invalid")
+            seen_discoveries.add(discovery.discovery_id)
+            supported = [
+                item for stage in self._objects[object_id].inspection_stages[:candidate.inspection_level]
+                for item in stage
+            ]
+            if not any(
+                item.property_key == discovery.property.property_key
+                and item.value == discovery.property.value
+                and item.description == discovery.property.description
+                for item in supported
+            ):
+                raise ValueError("world checkpoint contains an unsupported discovery")
+
+        self._objects = staged
+        self._tick = payload["tick"]
+        self._event_sequence = payload["event_sequence"]
+        self._discoveries = discoveries
+        self._biology = biology
+        self._biology_v2 = biology_v2
+        self._continuous_life = continuous_life
+        if continuous_life is not None:
+            self._objects[FOX_ID].state["posture"] = (
+                "lying" if self.incapacitated else "standing"
+            )
+
+    def functional_entities_snapshot(self) -> list[dict[str, Any]]:
+        """Full operator/viewer inventory; deliberately excluded from agent perception."""
+        records: list[dict[str, Any]] = []
+        for obj in self._objects.values():
+            if obj.object_id == FOX_ID or not obj.category:
+                continue
+            resource_type = obj.physical_properties.get("resource_type")
+            quantity = obj.state.get("quantity") if resource_type else None
+            records.append({
+                "object_id": obj.object_id,
+                "category": obj.category,
+                "kind": obj.true_name,
+                "position": obj.position.model_dump(mode="json"),
+                "interaction_position": (obj.interaction_position.model_dump(mode="json")
+                                          if obj.interaction_position is not None else None),
+                "resource_type": resource_type,
+                "initial_quantity": obj.physical_properties.get("initial_quantity"),
+                "quantity": quantity,
+                "available": bool(quantity > 0) if quantity is not None else None,
+                "unit_size": obj.physical_properties.get("unit_size"),
+                "visual_reference": deepcopy(obj.visual_reference),
+                "accessibility": deepcopy(obj.accessibility),
+            })
+        return records
 
     def _observe(self, action: ObserveActionRequest) -> ActionExecutionResult:
         target = action.parameters.target
@@ -398,8 +823,16 @@ class SimulationWorld:
         else:
             object_ref = None
 
+        if action.parameters.heading_degrees is not None:
+            fox = self._objects[FOX_ID]
+            self._objects[FOX_ID] = fox.model_copy(
+                update={"heading_degrees": action.parameters.heading_degrees}, deep=True,
+            )
+
         self._tick += 1
-        event = self._record_event("observation", object_ref, {})
+        event_data = ({"heading_degrees": action.parameters.heading_degrees}
+                      if action.parameters.heading_degrees is not None else {})
+        event = self._record_event("observation", object_ref, event_data)
         return ActionExecutionResult(
             action_id=action.id,
             status=ActionStatus.SUCCEEDED,
@@ -412,9 +845,12 @@ class SimulationWorld:
         if error is not None:
             return self._reject(action.id, error)
         assert obj is not None
-        distance = distance_between(self._objects[FOX_ID].position, obj.position)
-        if distance > self._sensor.interaction_reach_m:
+        interaction_position = obj.interaction_position or obj.position
+        distance = distance_between(self._objects[FOX_ID].position, interaction_position)
+        if distance > self._sensor.interaction_reach_m + 1e-6:
             return self._reject(action.id, ActionErrorCode.OUT_OF_REACH)
+        if not self._path_is_clear(self._objects[FOX_ID].position, interaction_position, obj):
+            return self._reject(action.id, ActionErrorCode.BLOCKED)
 
         stage_index = obj.inspection_level
         stage = obj.inspection_stages[stage_index] if stage_index < len(obj.inspection_stages) else []
@@ -477,22 +913,23 @@ class SimulationWorld:
                     return self._reject(action.id, ActionErrorCode.INVALID_PARAMETERS)
             elif not self._is_visible(destination, None):
                 return self._reject(action.id, ActionErrorCode.NOT_VISIBLE)
-            elif distance_between(self._objects[FOX_ID].position, destination) > self.navigation_step_m:
+            elif distance_between(self._objects[FOX_ID].position, destination) > self.navigation_step_m + 1e-6:
                 return self._reject(action.id, ActionErrorCode.INVALID_PARAMETERS)
             event_ref = None
 
         if not self._bounds.contains(destination):
             return self._reject(action.id, ActionErrorCode.OUT_OF_BOUNDS)
         fox = self._objects[FOX_ID]
-        if not self._path_is_clear(fox.position, destination, target_object):
+        movement_target = self._approach_step(destination, target_object)
+        if movement_target is None:
             return self._reject(action.id, ActionErrorCode.BLOCKED)
 
         old_position = fox.position
-        if destination != old_position:
-            heading = bearing_from(old_position, destination)
+        if movement_target != old_position:
+            heading = bearing_from(old_position, movement_target)
             self._objects[FOX_ID] = fox.model_copy(
                 update={
-                    "position": destination.model_copy(deep=True),
+                    "position": movement_target.model_copy(deep=True),
                     "heading_degrees": heading,
                     "state": {**fox.state, "posture": "moving"},
                 },
@@ -502,11 +939,11 @@ class SimulationWorld:
         event = self._record_event(
             "approach",
             event_ref,
-            {"from": old_position.model_dump(), "to": destination.model_dump(),
+            {"from": old_position.model_dump(), "to": movement_target.model_dump(),
              "memory_object_id": action.parameters.memory_object_id,
              "arrived_at_remembered_place": (
                  action.parameters.memory_object_id is not None
-                 and distance_between(destination,
+                and distance_between(movement_target,
                                       known_destinations[action.parameters.memory_object_id])
                  <= self._sensor.interaction_reach_m
              )},
@@ -548,8 +985,11 @@ class SimulationWorld:
         required_type = "water" if kind == "drink" else "food"
         if obj.physical_properties.get("resource_type") != required_type:
             return self._reject(action.id, ActionErrorCode.ACTION_NOT_PERMITTED)
-        if perceived.distance_m > self._sensor.interaction_reach_m:
+        interaction_position = obj.interaction_position or obj.position
+        if distance_between(self._objects[FOX_ID].position, interaction_position) > self._sensor.interaction_reach_m + 1e-6:
             return self._reject(action.id, ActionErrorCode.OUT_OF_REACH)
+        if not self._path_is_clear(self._objects[FOX_ID].position, interaction_position, obj):
+            return self._reject(action.id, ActionErrorCode.BLOCKED)
         remaining = float(obj.state.get("quantity", 0))
         if remaining <= 0:
             return self._reject(action.id, ActionErrorCode.ACTION_NOT_AVAILABLE)
@@ -563,7 +1003,8 @@ class SimulationWorld:
                                       events=[event], state=self.perceive())
 
     def _rest(self, action: RestActionRequest) -> ActionExecutionResult:
-        if self._biology is None or self._biology.incapacitated:
+        incapacitated = self.incapacitated if self._biology is not None or self._biology_v2 is not None else True
+        if incapacitated:
             return self._reject(action.id, ActionErrorCode.ACTION_NOT_AVAILABLE)
         ticks = action.parameters.ticks
         self._tick += ticks
@@ -593,8 +1034,9 @@ class SimulationWorld:
 
     def _approach_destination(self, target: RealWorldObject) -> WorldPosition:
         fox = self._objects[FOX_ID]
-        dx = fox.position.x - target.position.x
-        dy = fox.position.y - target.position.y
+        interaction_position = target.interaction_position or target.position
+        dx = fox.position.x - interaction_position.x
+        dy = fox.position.y - interaction_position.y
         distance = hypot(dx, dy)
         stop_distance = (
             target.collision_radius_m + self._sensor.fox_collision_radius_m + 0.2
@@ -602,16 +1044,35 @@ class SimulationWorld:
         if distance <= stop_distance or distance == 0:
             return fox.position.model_copy(deep=True)
         scale = stop_distance / distance
-        desired = WorldPosition(x=target.position.x + dx * scale,
-                                y=target.position.y + dy * scale)
-        travel = distance_between(fox.position, desired)
-        if travel <= self.navigation_step_m:
-            return desired
-        fraction = self.navigation_step_m / travel
-        return WorldPosition(
-            x=fox.position.x + (desired.x - fox.position.x) * fraction,
-            y=fox.position.y + (desired.y - fox.position.y) * fraction,
+        desired = WorldPosition(x=interaction_position.x + dx * scale,
+                                y=interaction_position.y + dy * scale)
+        return desired
+
+    def _approach_step(
+        self, destination: WorldPosition, target: RealWorldObject | None
+    ) -> WorldPosition | None:
+        fox = self._objects[FOX_ID]
+        distance = distance_between(fox.position, destination)
+        fraction = min(1.0, self.navigation_step_m / distance) if distance else 1.0
+        direct_step = WorldPosition(
+            x=fox.position.x + (destination.x - fox.position.x) * fraction,
+            y=fox.position.y + (destination.y - fox.position.y) * fraction,
         )
+        if self._path_is_clear(fox.position, direct_step, target):
+            return direct_step
+        if self._spatial_manifest is None:
+            return None
+        from app.planning.grid_navigation import find_grid_route
+
+        route = find_grid_route(self._spatial_manifest, fox.position, destination,
+                                self._sensor.fox_collision_radius_m)
+        if route is None:
+            return None
+        for waypoint in reversed(route[1:]):
+            if (distance_between(fox.position, waypoint) <= self.navigation_step_m + 1e-6
+                    and self._path_is_clear(fox.position, waypoint, target)):
+                return waypoint
+        return None
 
     def _is_visible(self, position: WorldPosition, target_id: str | None) -> bool:
         fox = self._objects[FOX_ID]
@@ -675,8 +1136,9 @@ class SimulationWorld:
         object_ref: ObjectReference | None,
         data: dict[str, Any],
     ) -> EnvironmentEvent:
+        self._event_sequence += 1
         event = EnvironmentEvent(
-            event_id=f"event-{self._instance_id}-{len(self._events) + 1:04d}",
+            event_id=f"event-{self._instance_id}-{self._event_sequence:04d}",
             tick=self._tick,
             kind=kind,
             object_ref=object_ref,
@@ -873,6 +1335,9 @@ def create_world_from_3d_manifest(
     spawn_index: int = 0,
     sensor: SensorConfig | None = None,
     biology: BiologyConfig | None = None,
+    biology_v2: BiologyConfigV2 | None = None,
+    continuous_life: bool = False,
+    continuous_life_config: ContinuousLifeConfig | None = None,
 ) -> SimulationWorld:
     """Load an exported authoring scene while keeping movement authoritative here."""
     if not manifest.fox_spawn_markers:
@@ -898,11 +1363,13 @@ def create_world_from_3d_manifest(
         collision_radius_m=0.35, heading_degrees=0,
     )
     objects = [fox, *manifest.real_objects()]
+    min_y, max_y = manifest.python_y_bounds()
     bounds = WorldBounds(
         min_x=manifest.bounds["min_x"], max_x=manifest.bounds["max_x"],
-        min_y=manifest.bounds["min_z"], max_y=manifest.bounds["max_z"],
+        min_y=min_y, max_y=max_y,
     )
     return SimulationWorld(
-        objects, sensor=sensor, bounds=bounds, biology=biology,
+        objects, sensor=sensor, bounds=bounds, biology=biology, biology_v2=biology_v2,
+        continuous_life=continuous_life, continuous_life_config=continuous_life_config,
         environment_id=manifest.environment_id, spatial_manifest=manifest,
     )

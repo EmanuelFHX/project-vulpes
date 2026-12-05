@@ -1,9 +1,15 @@
 import json
+from pathlib import Path
 
 from app.perception.sensor import SensorConfig
-from app.schemas.contracts import ActionErrorCode, ActionStatus, WorldPosition
+from app.schemas.contracts import ActionErrorCode, ActionStatus, EnvironmentEvent, ObjectReference, WorldPosition
 from app.simulation.models import RealWorldObject
-from app.simulation.world import create_experimental_clearing
+from app.simulation.biology_v2 import BiologyConfigV2
+from app.simulation.world import (
+    SimulationWorld, create_biological_clearing, create_experimental_clearing,
+    create_world_from_3d_manifest,
+)
+from app.simulation.ecosystem import load_world3d_scenario
 
 
 def _action(kind: str, parameters: dict | None = None) -> dict:
@@ -31,6 +37,217 @@ def test_default_clearing_has_unique_real_objects_and_required_fields() -> None:
         assert obj.allowed_actions
         assert obj.state is not None
         assert isinstance(obj, RealWorldObject)
+
+
+def test_observe_can_reorient_sensor_without_moving_the_fox():
+    world = create_experimental_clearing(
+        sensor=SensorConfig(fov_degrees=90), fox_heading_degrees=-90,
+    )
+    before = world.perceive()
+    assert "stone-01" not in {item.object_ref.object_id for item in before.visible_objects}
+
+    result = world.execute(_action("observe", {"heading_degrees": 0}))
+
+    assert result.status == ActionStatus.SUCCEEDED
+    assert result.state is not None
+    assert result.state.fox_position == before.fox_position
+    assert result.state.fox_heading_degrees == 0
+    assert "stone-01" in {item.object_ref.object_id for item in result.state.visible_objects}
+    assert result.events[0].data["heading_degrees"] == 0
+
+
+def test_observe_turn_reveals_nearby_water_without_global_resource_knowledge():
+    root = Path(__file__).resolve().parents[2]
+    manifest, _ = load_world3d_scenario(root / "godot/data/ecosystem_initial_v1.json")
+    manifest = manifest.model_copy(update={
+        "environment_id": manifest.environment_id + "-physiology-v2",
+    })
+    world = create_world_from_3d_manifest(manifest, biology_v2=BiologyConfigV2())
+    fox = world._objects["fox-01"]
+    fox.position = WorldPosition(x=73.24264068711929, y=-25.24264068711928)
+    fox.heading_degrees = -90
+    assert "water-river-02" not in {item.object_ref.object_id
+                                    for item in world.perceive().visible_objects}
+
+    result = world.execute(_action("observe", {"heading_degrees": -45}))
+
+    assert result.status == ActionStatus.SUCCEEDED
+    assert result.state is not None
+    assert "water-river-02" in {item.object_ref.object_id
+                                 for item in result.state.visible_objects}
+
+
+def test_world_checkpoint_restores_state_and_rejects_changed_entities() -> None:
+    world = create_experimental_clearing()
+    world.execute(_action("observe"))
+    checkpoint = world.checkpoint_payload()
+
+    restored = create_experimental_clearing()
+    restored.restore_checkpoint(checkpoint)
+    assert restored.perceive().tick == world.perceive().tick
+    assert restored.perceive().fox_position == world.perceive().fox_position
+    assert restored.checkpoint_payload()["event_sequence"] == checkpoint["event_sequence"]
+
+    tampered = create_experimental_clearing().checkpoint_payload()
+    tampered["objects"][1]["position"]["x"] += 1
+    try:
+        restored.restore_checkpoint(tampered)
+    except ValueError as exc:
+        assert "static entity data changed" in str(exc)
+    else:
+        raise AssertionError("changed entity coordinates must reject checkpoint restore")
+
+
+def test_world_checkpoint_normalizes_unordered_allowed_actions() -> None:
+    world = create_experimental_clearing()
+    checkpoint = world.checkpoint_payload()
+    for item in checkpoint["objects"]:
+        item["allowed_actions"].reverse()
+    world.restore_checkpoint(checkpoint)
+    assert world.content_fingerprint() == create_experimental_clearing().content_fingerprint()
+
+
+def test_world_checkpoint_rejects_boolean_version_and_counters() -> None:
+    world = create_experimental_clearing()
+    checkpoint = world.checkpoint_payload()
+    for key in ("version", "tick", "event_sequence"):
+        malformed = {**checkpoint, key: True}
+        try:
+            create_experimental_clearing().restore_checkpoint(malformed)
+        except ValueError as exc:
+            assert "version, identity, or counters" in str(exc)
+        else:
+            raise AssertionError(f"boolean {key} must not be accepted as an integer")
+
+
+def _v2_world(config: BiologyConfigV2 | None = None) -> SimulationWorld:
+    historical = create_biological_clearing()
+    objects = historical.internal_snapshot().objects
+    return SimulationWorld(
+        objects, biology_v2=config or BiologyConfigV2(),
+        environment_id=f"{historical.environment_id}-physiology-v2",
+    )
+
+
+def test_v1_checkpoint_and_execute_remain_unchanged() -> None:
+    world = create_experimental_clearing()
+    before = world.perceive().biology
+    payload = world.checkpoint_payload()
+    assert payload["version"] == 1
+    assert "physiology_contract_version" not in payload
+    assert "biology_v2_config" not in payload
+    world.execute(_action("observe"))
+    assert world.perceive().biology == before
+
+
+def test_v2_execute_waits_for_authoritative_result_and_consumes_event_units() -> None:
+    world = _v2_world()
+    before = world.perceive().biology
+    result = world.execute(_action("observe"))
+    assert world.perceive().biology == before
+    result.events.append(EnvironmentEvent(
+        event_id="authoritative-consumption", tick=world.tick,
+        kind="resource.consumed", object_ref=ObjectReference(object_id="bush-01"),
+        data={"resource_type": "food", "units_consumed": 2.0},
+    ))
+    world.apply_authoritative_biology_result(
+        result, kind="eat", action_id=str(result.action_id), sequence=1,
+        duration_us=2_000_000, distance_m=0,
+    )
+    after = world.perceive().biology
+    assert after["hunger"] < before["hunger"]
+    assert result.biological_transition["contract_version"] == 2
+    assert result.biological_transition["resource_units_consumed"] == 2.0
+    assert result.events[-1].kind == "biology.changed"
+    assert result.state.biology == after
+
+
+def test_v3_authoritative_biology_transition_updates_continuous_posture():
+    historical = create_biological_clearing()
+    world = SimulationWorld(
+        historical.internal_snapshot().objects,
+        biology_v2=BiologyConfigV2(),
+        environment_id=f"{historical.environment_id}-physiology-v2-continuous-life-v1",
+        continuous_life=True,
+    )
+    result = world.execute(_action("observe"))
+    world.apply_authoritative_biology_result(
+        result, kind="observe", action_id=str(result.action_id), sequence=1,
+        duration_us=1_000_000, distance_m=0,
+    )
+    assert result.biological_transition["contract_version"] == 2
+    assert world.checkpoint_payload()["continuous_life"]["status"] == "NORMAL"
+
+
+def test_v2_exposes_resource_actions_and_allows_authoritative_rest() -> None:
+    world = _v2_world()
+    options = world.available_actions()
+    assert {item.kind for item in options} >= {"drink", "eat", "rest"}
+
+    observe = world.execute(_action("observe"))
+    world.apply_authoritative_biology_result(
+        observe, kind="observe", action_id=str(observe.action_id), sequence=1,
+        duration_us=1_000_000, distance_m=0,
+    )
+    rest = world.execute(_action("rest", {"ticks": 1}))
+    assert rest.status == ActionStatus.SUCCEEDED
+    before = world.perceive().biology["energy"]
+    world.apply_authoritative_biology_result(
+        rest, kind="rest", action_id=str(rest.action_id), sequence=2,
+        duration_us=60_000_000, distance_m=0,
+    )
+    assert world.perceive().biology["energy"] > before
+
+
+def test_v2_rejected_result_is_a_biology_and_time_noop() -> None:
+    world = _v2_world()
+    result = world.execute(_action("observe"))
+    result.status = ActionStatus.REJECTED
+    before = (world.perceive().biology, world.tick, len(world.event_log))
+    world.apply_authoritative_biology_result(
+        result, kind="observe", action_id=str(result.action_id), sequence=1,
+        duration_us=5_000_000, distance_m=4,
+    )
+    assert (world.perceive().biology, world.tick, len(world.event_log)) == before
+
+
+def test_v2_checkpoint_round_trip_and_rejects_other_physiology_model() -> None:
+    world = _v2_world()
+    result = world.execute(_action("observe"))
+    world.apply_authoritative_biology_result(
+        result, kind="observe", action_id=str(result.action_id), sequence=1,
+        duration_us=1_000_000, distance_m=0,
+    )
+    checkpoint = world.checkpoint_payload()
+    assert checkpoint["version"] == 2
+    assert checkpoint["physiology_contract_version"] == 2
+    restored = _v2_world()
+    restored.restore_checkpoint(checkpoint)
+    assert restored.checkpoint_payload()["biology"] == checkpoint["biology"]
+    assert restored.tick == world.tick
+    try:
+        create_experimental_clearing().restore_checkpoint(checkpoint)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("v1 world must reject a v2 checkpoint")
+    try:
+        world.restore_checkpoint(create_experimental_clearing().checkpoint_payload())
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("v2 world must reject a v1 checkpoint")
+
+
+def test_world_rejects_both_physiology_models() -> None:
+    objects = create_experimental_clearing().internal_snapshot().objects
+    from app.simulation.biology import BiologyConfig
+    try:
+        SimulationWorld(objects, biology=BiologyConfig(), biology_v2=BiologyConfigV2())
+    except ValueError as exc:
+        assert "cannot be configured together" in str(exc)
+    else:
+        raise AssertionError("v1 and v2 must be mutually exclusive")
 
 
 def test_perception_includes_objects_in_fov_and_excludes_building_behind_fox() -> None:

@@ -106,6 +106,13 @@ class PerceptibleWorldState(ContractModel):
 
 class ObserveParameters(ContractModel):
     target: ObjectReference | None = None
+    heading_degrees: float | None = Field(default=None, ge=-180, le=180)
+
+    @model_validator(mode="after")
+    def target_or_scan_heading(self) -> "ObserveParameters":
+        if self.target is not None and self.heading_degrees is not None:
+            raise ValueError("observe cannot combine a target with a scan heading")
+        return self
 
 
 class InspectParameters(ContractModel):

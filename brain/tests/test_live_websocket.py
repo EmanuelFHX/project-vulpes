@@ -10,7 +10,9 @@ import pytest
 from httpx import ASGITransport, AsyncClient
 
 from app.api.routes import live_session_websocket
+from app.api.routes import _live_snapshot
 from app.cognition.controller import RuntimeBusy
+from app.cognition.controller import ExperimentController
 from app.config import Settings
 from app.experiments.live_demo import LiveDemoService
 from app.providers.mock import ScriptedMockProvider
@@ -33,6 +35,19 @@ def test_live_event_contract_and_monotonic_session_sequences():
     assert [first.sequence, second.sequence, other.sequence] == [1, 2, 1]
     assert first.event_id != second.event_id
     assert LiveEvent.model_validate(first.model_dump(mode="json")) == first
+
+
+def test_restarted_event_stream_has_an_explicit_epoch_and_nonrepeating_ids():
+    session_id = "persistent-session"
+    old_hub = LiveEventHub()
+    prior = old_hub.publish(session_id, "action.completed", {})
+    new_hub = LiveEventHub()
+    resumed = new_hub.publish(session_id, "action.completed", {})
+    snapshot = new_hub.make_snapshot(session_id, {})
+
+    assert prior.sequence == resumed.sequence == 1
+    assert prior.stream_epoch != resumed.stream_epoch == snapshot.stream_epoch
+    assert prior.event_id != resumed.event_id
 
 
 def test_live_event_sequences_are_unique_for_concurrent_publishers():
@@ -154,6 +169,12 @@ async def test_mock_live_demo_runs_real_cycles_and_publishes_confirmed_discovery
     assert final_snapshot is not None
     assert final_snapshot["objects"][0]["distance_m"] < initial_distance
     assert final_snapshot["fox_position"] != initial["fox_position"]
+    assert final_snapshot["simulation_time"]["revision"] == 3
+    temporal_revisions = [
+        event.payload["simulation_time"]["revision"] for event in events
+        if event.event_type == "action.completed"
+    ]
+    assert temporal_revisions == [1, 2, 3]
     assert events[0].event_type == "operation.started"
     assert events[-1].event_type == "operation.completed"
     assert {"decision.accepted", "action.completed", "discovery.recorded", "cycle.completed"} <= {
@@ -204,6 +225,31 @@ async def test_websocket_sends_session_snapshot_and_accepts_no_client_commands(t
     assert fake_socket.sent[0]["payload"]["status"] == "active"
     assert fake_socket.closed[-1][0] == 1003
     await service.close()
+
+
+@pytest.mark.asyncio
+async def test_regular_controller_snapshot_contains_initial_authoritative_clock(tmp_path: Path):
+    settings = Settings(_env_file=None, memory_db_path=tmp_path / "controller-clock.sqlite3")
+    controller = await ExperimentController.open(settings)
+    session = await controller.start_session()
+    hub = LiveEventHub()
+
+    async def no_demo_snapshot(_session_id):
+        return None
+
+    request = SimpleNamespace(app=SimpleNamespace(state=SimpleNamespace(
+        live_demo=SimpleNamespace(snapshot_payload=no_demo_snapshot),
+        experiments=controller,
+        live_events=hub,
+    )))
+    try:
+        payload = await _live_snapshot(request, session.session_id)
+        assert payload is not None
+        assert payload["simulation_time"]["contract_version"] == 1
+        assert payload["simulation_time"]["revision"] == 0
+        assert payload["last_sequence"] == 0
+    finally:
+        await controller.runtime.memory.close()
 
 
 @pytest.mark.asyncio
@@ -286,6 +332,7 @@ async def test_reconnections_restore_snapshot_without_restarting_completed_run(t
         snapshot = socket.sent[0]
         assert snapshot["event_type"] == "session.snapshot"
         assert snapshot["payload"]["status"] == "active"
+        assert snapshot["payload"]["simulation_time"]["revision"] == 3
         assert snapshot["payload"]["operation_status"] == "completed"
         assert snapshot["payload"]["behavior"]["compact"] == completed.results[-1].behavior_profile
         assert snapshot["payload"]["last_cycle_completed"]["cycle_id"] == str(

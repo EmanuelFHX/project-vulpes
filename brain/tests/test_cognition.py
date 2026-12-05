@@ -6,7 +6,8 @@ import pytest
 
 from app.cognition.orchestrator import CognitiveOrchestrator
 from app.config import Settings
-from app.memory.sqlite_store import SQLiteMemoryStore
+from app.memory.sqlite_store import SQLiteMemoryStore, _now
+from app.memory.models import MemoryType
 from app.memory.models import BeliefStatus
 from app.memory.integration import PersistentSimulation
 from app.schemas.contracts import WorldPosition
@@ -131,7 +132,7 @@ async def test_context_offers_intermediate_approach_then_inspection(store):
     assert stone_inspection["required_reach_m"] == 1.5
     assert second_context["prior_action_results"][0]["action"]["kind"] == "approach"
     assert second_context["prior_action_results"][0]["status"] == "succeeded"
-    assert second_context["prior_action_results"][0]["result_perception"]["tick"] == 1
+    assert second_context["prior_action_results"][0]["simulation_time"] is not None
 
 
 @pytest.mark.asyncio
@@ -153,9 +154,33 @@ async def test_biology_and_persisted_resource_experience_reach_later_cycle(store
     ]
     assert context["perception"]["biology"]["thirst"] < 25
     assert any(event["kind"] == "resource.consumed" for event in context["recent_biological_events"])
-    assert context["prior_action_results"][0]["biological_transition"] is not None
+    assert all("biological_transition" not in item for item in context["prior_action_results"])
     assert "potability" not in json.dumps(context)
     assert "true_name" not in json.dumps(context)
+
+
+@pytest.mark.asyncio
+async def test_repeated_operational_movements_are_preserved_but_omitted_from_cognitive_context(store):
+    async with store._transaction():
+        for index in range(30):
+            await store._insert_memory(
+                memory_id=f"movement-{index}", memory_type=MemoryType.EPISODIC,
+                content=f"Approach step {index}: moved from operational point A to B.",
+                payload={"from": {"x": index, "y": 0}, "to": {"x": index + 1, "y": 0}},
+                created_at=_now(),
+            )
+    provider = FakeProvider([response({"kind": "wait", "parameters": {"ticks": 1}})])
+    runtime = CognitiveOrchestrator(
+        create_experimental_clearing(), store, provider,
+        Settings(_env_file=None, cognition_max_cycles=1),
+    )
+    cycles = await runtime.run_limited(1)
+    context = json.loads(provider.prompts[0].split("CONTEXTO:\n", 1)[1])
+    assert await store.count_recent_experiences(session_id=store.session_id) == 31
+    assert not any("Approach step" in item for item in context["recent_experiences"])
+    assert cycles[0].context_metrics["context_recent_experiences_chars"] == len("[]")
+    assert context["memory_summaries"] == []
+    assert "active_goal" in context and "motivations" in context
 
 
 @pytest.mark.asyncio
@@ -269,6 +294,66 @@ def test_context_limit_keeps_latest_biological_event_and_valid_json():
     assert [event["tick"] for event in decoded["recent_biological_events"]] == [3]
 
 
+def test_context_limit_drops_unavailable_options_before_valid_actions():
+    runtime = CognitiveOrchestrator(
+        create_biological_clearing(), object(), FakeProvider([]),
+        Settings(_env_file=None, cognition_context_max_chars=1000),
+    )
+    context = {
+        "required": "r" * 100,
+        "available_actions": [
+            {"kind": "wait", "available": True},
+            {"kind": "inspect", "available": False, "reason": "x" * 2000},
+        ],
+    }
+
+    prompt = runtime._fit_context_prompt(context, "")
+    decoded = json.loads(prompt)
+
+    assert decoded["available_actions"] == [{"kind": "wait", "available": True}]
+
+
+def test_context_limit_keeps_resource_event_but_uses_prior_result_for_transition():
+    runtime = CognitiveOrchestrator(
+        create_biological_clearing(), object(), FakeProvider([]),
+        Settings(_env_file=None, cognition_context_max_chars=1000),
+    )
+    event = {"tick": 3, "kind": "resource.consumed", "payload": {
+        "event": {"object_id": "water-01", "units": 1},
+        "transition": {"state_before": {"thirst": 80}, "state_after": {"thirst": 60},
+                       "action_delta": {"thirst": -20}, "details": "x" * 2000},
+    }}
+    context = {"required": "r" * 100, "recent_biological_events": [event]}
+
+    decoded = json.loads(runtime._fit_context_prompt(context, ""))
+
+    assert decoded["recent_biological_events"] == [{
+        "tick": 3, "kind": "resource.consumed", "payload": {"event": event["payload"]["event"]},
+    }]
+
+
+def test_context_limit_reduces_scan_choices_before_experience():
+    runtime = CognitiveOrchestrator(
+        create_biological_clearing(), object(), FakeProvider([]),
+        Settings(_env_file=None, cognition_context_max_chars=1000),
+    )
+    context = {
+        "required": "r" * 500,
+        "recent_experiences": ["a useful prior experience"],
+        "available_actions": [
+            {"kind": "observe", "available": True, "scan": True,
+             "heading_degrees": heading, "scan_rank": rank}
+            for rank, heading in enumerate(range(0, 360, 45))
+        ] + [{"kind": "approach", "available": True, "position": {"x": 1, "y": 2}}],
+    }
+
+    decoded = json.loads(runtime._fit_context_prompt(context, ""))
+
+    assert len([item for item in decoded["available_actions"] if item.get("scan")]) == 4
+    assert any(item["kind"] == "approach" for item in decoded["available_actions"])
+    assert decoded["recent_experiences"] == ["a useful prior experience"]
+
+
 @pytest.mark.asyncio
 async def test_rejected_out_of_reach_action_is_persisted_and_in_next_context(store):
     provider = FakeProvider([
@@ -314,6 +399,22 @@ async def test_unknown_action_is_rejected_without_executing_a_substitute(store):
 
 
 @pytest.mark.asyncio
+async def test_misnested_observe_heading_is_rejected_before_world_mutation(store):
+    provider = FakeProvider([response({
+        "kind": "observe", "parameters": {"target": {"heading_degrees": 0}},
+    })])
+    world = create_experimental_clearing()
+    tick_before = world.tick
+    cycle = await CognitiveOrchestrator(
+        world, store, provider, Settings(_env_file=None), execute_fallback_on_error=False,
+    ).run_manual()
+    assert cycle.status == "rejected"
+    assert cycle.result_error_code == "invalid_parameters"
+    assert cycle.validation_error_type == "ActionParametersValidationError"
+    assert world.tick == tick_before
+
+
+@pytest.mark.asyncio
 async def test_malformed_decision_uses_safe_wait(store):
     provider = FakeProvider(["not JSON"])
     runtime = CognitiveOrchestrator(
@@ -321,6 +422,7 @@ async def test_malformed_decision_uses_safe_wait(store):
     )
     cycle = await runtime.run_manual()
     assert cycle.status == "invalid_response"
+    assert cycle.validation_error_type == "CognitiveDecisionValidationError"
     assert cycle.action_kind == "wait"
     assert cycle.result_status == "succeeded"
 

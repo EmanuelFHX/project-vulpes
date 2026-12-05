@@ -4,6 +4,7 @@ const REPLAY_PATH := "res://data/e003_phase_b_replay.json"
 const WorldScene := preload("res://scenes/World.tscn")
 const FoxScene := preload("res://scenes/Fox.tscn")
 const LiveSocketClient := preload("res://scripts/LiveSocketClient.gd")
+const SpatialConvention := preload("res://scripts/SimulationSpatialConvention3D.gd")
 
 var replay: Dictionary = {}
 var cycle_index := -1
@@ -284,7 +285,7 @@ func _on_live_event(event: Dictionary) -> void:
 				world_view.call("update_spatial", spatial)
 			world_view.call("clear_live_objects")
 			world_view.call("update_live_observation", objects, position, float(payload.get("fox_heading_degrees", 0.0)))
-			fox_view.call("move_to", {"x": position.get("x", 0.0), "y": 0.0, "z": -float(position.get("y", 0.0))})
+			fox_view.call("move_to", _live_position_to_godot(position))
 			live_log.clear()
 			_add_live_line("Snapshot · sessão %s · posição %s" % [str(event.get("session_id", "")), str(position)])
 			_add_live_line("Objetivo atual: %s · último ciclo: %s" % [str(payload.get("current_goal", "—")), str(payload.get("last_cycle_completed", "—"))])
@@ -444,7 +445,14 @@ func _apply_perception(perception: Dictionary) -> void:
 		visible["object_id"] = visible.get("object_ref", {}).get("object_id", "")
 		objects.append(visible)
 	world_view.call("update_live_observation", objects, position, float(perception.get("fox_heading_degrees", 0.0)))
-	fox_view.call("move_to", {"x": position.get("x", 0.0), "y": 0.0, "z": -float(position.get("y", 0.0))})
+	fox_view.call("move_to", _live_position_to_godot(position))
+
+func _live_position_to_godot(position: Dictionary) -> Dictionary:
+	var converted := SpatialConvention.python_to_godot(
+		Vector2(float(position.get("x", 0.0)), float(position.get("y", 0.0))),
+		SpatialConvention.V2,
+	)
+	return {"x": converted.x, "y": 0.0, "z": converted.z}
 
 func _show_goal_state(payload: Dictionary) -> void:
 	var goal_value: Variant = payload.get("active_goal", {})

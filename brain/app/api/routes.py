@@ -1,6 +1,7 @@
 """Control, observatory and transport routes for local experiments."""
 
 import asyncio
+import hmac
 from ipaddress import ip_address
 from pathlib import Path
 from uuid import UUID
@@ -81,6 +82,19 @@ async def start_session(request: Request) -> ExperimentSession:
         return await _controller(request).start_session()
     except RuntimeBusy as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from None
+
+
+@router.post("/experiments/sessions/{session_id}/resume", response_model=ExperimentSession,
+             tags=["experiments"])
+async def resume_session(session_id: str, request: Request) -> ExperimentSession:
+    try:
+        return await _controller(request).resume_session(session_id)
+    except RuntimeBusy as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from None
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    except MemoryStoreError:
+        raise HTTPException(status_code=409, detail="Sessão sem checkpoint compatível para retomada.") from None
 
 
 @router.get("/experiments/session", response_model=ExperimentSession, tags=["experiments"])
@@ -199,11 +213,13 @@ async def observatory_experiment(experiment_id: str, request: Request) -> dict:
 
 @router.post("/live-demo/sessions", response_model=ExperimentSession, tags=["live"])
 async def create_live_demo_session(
-    request: Request, scenario: str = Query(default="clearing", pattern="^(clearing|biology|world3d)$")
+    request: Request,
+    scenario: str = Query(default="clearing", pattern="^(clearing|biology|world3d)$"),
+    start_time: str | None = Query(default=None, pattern=r"^(?:[01]\d|2[0-3]):[0-5]\d$"),
 ) -> ExperimentSession:
     """Create an isolated mock-provider session; it does not start cognitive cycles."""
     try:
-        return await request.app.state.live_demo.create_session(scenario=scenario)
+        return await request.app.state.live_demo.create_session(scenario=scenario, start_time=start_time)
     except RuntimeBusy as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
@@ -261,10 +277,13 @@ async def _live_snapshot(request: Request, session_id: str) -> dict | None:
         return None
     if controller.runtime.memory.session_id != session_id:
         return None
-    state = await controller.session_state()
-    records = await controller.runtime.memory.list_cognitive_cycles(limit=1, session_id=session_id)
-    last_cycle = records[0] if records else None
-    return {
+    async with controller.runtime._execution_lock:
+        await controller.runtime._ensure_simulation_clock()
+        state = await controller.session_state()
+        records = await controller.runtime.memory.list_cognitive_cycles(limit=1, session_id=session_id)
+        last_cycle = records[0] if records else None
+        simulation_time = await controller.runtime.memory.simulation_clock_state()
+        payload = {
         "status": "active", "agent_id": state.agent_id,
         "fox_position": state.perception.fox_position.model_dump(mode="json"),
         "fox_heading_degrees": state.perception.fox_heading_degrees,
@@ -313,7 +332,10 @@ async def _live_snapshot(request: Request, session_id: str) -> dict | None:
             if last_cycle else None
         ),
         "last_sequence": request.app.state.live_events.last_sequence(session_id),
-    }
+        }
+        if simulation_time is not None:
+            payload["simulation_time"] = simulation_time
+        return payload
 
 
 @router.websocket("/ws/sessions/{session_id}")
@@ -327,6 +349,12 @@ async def live_session_websocket(websocket: WebSocket, session_id: str) -> None:
     if not is_local:
         await websocket.close(code=1008, reason="Local connections only")
         return
+    expected_token = getattr(websocket.app.state, "observatory_token", None)
+    if expected_token is not None:
+        scheme, _, supplied = websocket.headers.get("authorization", "").partition(" ")
+        if scheme.lower() != "bearer" or not supplied or not hmac.compare_digest(supplied, expected_token):
+            await websocket.close(code=1008, reason="Session authorization required")
+            return
     if len(session_id) != 32 or any(char not in "0123456789abcdef" for char in session_id.lower()):
         await websocket.close(code=1008, reason="Invalid session identifier")
         return

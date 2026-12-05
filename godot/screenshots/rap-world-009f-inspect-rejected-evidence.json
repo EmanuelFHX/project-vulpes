@@ -1,0 +1,839 @@
+{
+  "coordinate_system": "godot_xz_to_python_xy_v2",
+  "cycles": [
+    {
+      "action_availability": [
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": null,
+          "kind": "wait",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": 1.5,
+          "kind": "observe",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "rock-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 1.5,
+          "kind": "inspect",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": 1.5,
+          "target": {
+            "object_id": "rock-01"
+          }
+        },
+        {
+          "available": true,
+          "distance_m": 1.5,
+          "kind": "approach",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": {
+            "object_id": "rock-01"
+          }
+        },
+        {
+          "available": false,
+          "distance_m": null,
+          "kind": "rest",
+          "memory_object_id": null,
+          "position": null,
+          "reason_code": "action_not_available",
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": 3.0,
+          "exploration": true,
+          "kind": "approach",
+          "memory_object_id": null,
+          "position": {
+            "x": 19.7005203435596,
+            "y": 53.3117796564404
+          },
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": 3.0,
+          "exploration": true,
+          "kind": "approach",
+          "memory_object_id": null,
+          "position": {
+            "x": 20.5792,
+            "y": 55.4331
+          },
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        },
+        {
+          "available": true,
+          "distance_m": 3.0,
+          "exploration": true,
+          "kind": "approach",
+          "memory_object_id": null,
+          "position": {
+            "x": 19.7005203435596,
+            "y": 57.5544203435596
+          },
+          "reason_code": null,
+          "required_reach_m": null,
+          "target": null
+        }
+      ],
+      "action_available_at_decision": false,
+      "action_id": null,
+      "action_kind": "inspect",
+      "action_parameters": {
+        "target": {
+          "object_id": "rock-02"
+        }
+      },
+      "active_goal": {
+        "agent_id": "fox-live-demo",
+        "goal_id": "exploration",
+        "goal_type": "exploration",
+        "intensity": 20.0,
+        "last_evidence": {
+
+        },
+        "lifecycle": "active",
+        "objective": "Explorar o ambiente perceptível e obter informações novas.",
+        "origin": "internal",
+        "priority": 20.0,
+        "satisfaction": {
+          "discovery_recorded": true
+        },
+        "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+        "updated_at": "2026-12-01T14:31:27.094464+00:00",
+        "updated_tick": 0.0
+      },
+      "agent_id": "fox-live-demo",
+      "behavior_profile": {
+        "caution": 50.0,
+        "curiosity": 50.0,
+        "familiarity": 50.0,
+        "flexibility": 50.0,
+        "persistence": 50.0
+      },
+      "behavior_updates": [],
+      "biological_transition": null,
+      "completed_at": "2026-12-01T14:31:27.112565Z",
+      "context_metrics": {
+        "behavior_context_delta_chars": 213.0,
+        "behavior_profile_chars": 80.0,
+        "context_active_goal_chars": 400.0,
+        "context_available_actions_chars": 1589.0,
+        "context_behavior_profile_chars": 80.0,
+        "context_behavior_profile_note_chars": 88.0,
+        "context_chars": 5121.0,
+        "context_chars_without_behavior_profile": 4908.0,
+        "context_goal_chars": 60.0,
+        "context_learning_chars": 31.0,
+        "context_limit_chars": 12000.0,
+        "context_memory_context_chars": 2.0,
+        "context_memory_summaries_chars": 2.0,
+        "context_motivations_chars": 100.0,
+        "context_pending_hypotheses_chars": 2.0,
+        "context_perception_chars": 600.0,
+        "context_previously_rejected_actions_chars": 2.0,
+        "context_prior_action_results_chars": 2.0,
+        "context_recent_biological_events_chars": 2.0,
+        "context_recent_experiences_chars": 2.0,
+        "context_related_discoveries_chars": 2.0,
+        "context_spatial_memory_chars": 110.0,
+        "evidence_candidates": 0.0,
+        "evidence_details_omitted": 0.0,
+        "evidence_details_selected": 0.0,
+        "experiences_candidates": 0.0,
+        "experiences_omitted": 0.0,
+        "experiences_selected": 0.0,
+        "knowledge_candidates": 0.0,
+        "knowledge_context_chars": 31.0,
+        "learning_context_chars": 31.0,
+        "learning_records_selected": 0.0,
+        "procedural_candidates": 0.0,
+        "procedural_omitted": 0.0,
+        "procedural_selected": 0.0,
+        "semantic_candidates": 0.0,
+        "semantic_omitted": 0.0,
+        "semantic_selected": 0.0,
+        "spatial_candidates": 0.0,
+        "spatial_context_chars": 110.0,
+        "spatial_omitted": 0.0,
+        "spatial_selected": 0.0
+      },
+      "cycle_id": "ed18feb9-dd55-53b1-afc7-a8160e7f50da",
+      "discoveries": [],
+      "experiment_id": "live-d47cf1c336c2460da57f267f3beff7c1",
+      "finish_reason": "mock",
+      "goal_transitions": [
+        {
+          "agent_id": "fox-live-demo",
+          "evidence": {
+
+          },
+          "from_lifecycle": "candidate",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "occurred_at": "2026-12-01T14:31:27.095253+00:00",
+          "origin": "internal",
+          "priority": 20.0,
+          "reason": "deterministic motivation selection",
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+          "tick": 0.0,
+          "to_lifecycle": "active",
+          "transition_id": "203e67b802a3493da5584f2c24200778"
+        }
+      ],
+      "hypothesis_id": null,
+      "hypothesis_statement": null,
+      "learning_classification": "precondition_failed",
+      "learning_context": {
+        "procedural": [],
+        "semantic": []
+      },
+      "learning_updates": [],
+      "memories_used": [],
+      "memory_context": [],
+      "memory_summaries": [],
+      "motivation_snapshot": [
+        {
+          "active": true,
+          "critical": false,
+          "intensity": 20.0,
+          "kind": "exploration",
+          "priority": 20.0,
+          "score": 4.0
+        }
+      ],
+      "objective": "RAP-WORLD-009F mock inspect-rejected",
+      "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+      "perception": {
+        "biology": {
+          "critical_need_ticks": 0.0,
+          "energy": 100.0,
+          "health": 100.0,
+          "hunger": 20.0,
+          "incapacitated": false,
+          "levels": {
+            "energy": "normal",
+            "health": "normal",
+            "hunger": "normal",
+            "incapacitated": false,
+            "thirst": "moderado"
+          },
+          "thirst": 25.0
+        },
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "fox_heading_degrees": 0.0,
+        "fox_position": {
+          "x": 17.5792,
+          "y": 55.4331
+        },
+        "resources": [],
+        "tick": 0.0,
+        "visible_objects": [
+          {
+            "apparent_properties": {
+              "tipo": "rock"
+            },
+            "apparent_state": {
+
+            },
+            "appearance": "Rocha de formato irregular.",
+            "bearing_degrees": 0.0,
+            "discovered_properties": [],
+            "distance_m": 1.5,
+            "object_ref": {
+              "object_id": "rock-01"
+            }
+          }
+        ]
+      },
+      "perception_tick": 0.0,
+      "post_action_evaluated": false,
+      "post_action_goal": null,
+      "post_action_motivations": [],
+      "provider_context": null,
+      "provider_error_type": null,
+      "provider_id": "mock.scripted",
+      "provider_latency_ms": 0.0,
+      "rejected_action_history": [],
+      "replanning_required": true,
+      "response_length": 249.0,
+      "result_error": "Ação indisponível no estado perceptível atual. Nenhuma ação foi executada.",
+      "result_error_code": "action_not_available",
+      "result_perception": null,
+      "result_status": "rejected",
+      "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+      "simulation_time": {
+        "contract_id": "simulation_time",
+        "contract_version": 1.0,
+        "day": 1.0,
+        "day_fraction": 0.25,
+        "day_length_microseconds": 86400000000.0,
+        "elapsed_simulation_microseconds": 0.0,
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "last_action_duration_microseconds": 0.0,
+        "last_action_id": null,
+        "last_cycle_id": null,
+        "origin": "backend_action_commit",
+        "revision": 0.0,
+        "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+        "solar_boundaries": {
+          "amanhecer_end_hour": 7.0,
+          "entardecer_end_hour": 19.0,
+          "madrugada_end_hour": 5.0,
+          "manha_end_hour": 12.0,
+          "tarde_end_hour": 17.0
+        },
+        "solar_period": "amanhecer",
+        "start_day": 1.0,
+        "start_time_microseconds": 21600000000.0,
+        "time_of_day_microseconds": 21600000000.0
+      },
+      "spatial_context": {
+        "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+        "remembered_places_outside_current_perception": []
+      },
+      "started_at": "2026-12-01T14:31:27.086423Z",
+      "status": "rejected",
+      "token_usage": null,
+      "validation_error_type": "ActionNotAllowed",
+      "validation_fields": []
+    }
+  ],
+  "diagnostics_after_reconnect": {
+    "action_visual": {
+      "action": "",
+      "action_id": "",
+      "animation": "Idle",
+      "provisional": false,
+      "reason": "snapshot reset; history not replayed",
+      "result": "",
+      "state": "unknown"
+    },
+    "authoritative_godot": {
+      "x": 17.5792007446289,
+      "y": 0.0,
+      "z": -55.4331016540527
+    },
+    "authoritative_heading": 0.0,
+    "authoritative_python": {
+      "x": 17.5792007446289,
+      "y": 55.4331016540527
+    },
+    "connection": "sincronizado",
+    "coordinate_system": "godot_xz_to_python_xy_v2",
+    "entities": {
+      "convention": "godot_xz_to_python_xy_v2",
+      "entities": 1,
+      "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+      "markers_visible": false,
+      "positioned_resources": 0,
+      "rejected": 0,
+      "resources": 0,
+      "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+      "stale": 0
+    },
+    "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+    "error": "",
+    "interpolated_godot": {
+      "x": 17.5791988372803,
+      "y": 3.99198770523071,
+      "z": -55.4330978393555
+    },
+    "last_sequence": 9,
+    "last_snapshot": "2026-12-01T14:31:27.717796Z",
+    "protocol_version": 1,
+    "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+    "simulation_time": {
+      "age_milliseconds": 240,
+      "contract_version": 1.0,
+      "day": 1.0,
+      "divergence_fraction": 0.0,
+      "elapsed_simulation_microseconds": 0,
+      "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+      "last_action_duration_microseconds": 0.0,
+      "presentation_fraction": 0.25,
+      "revision": 0.0,
+      "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+      "solar_period": "amanhecer",
+      "source": "snapshot",
+      "status": "sincronizado por snapshot",
+      "time": "06:00"
+    },
+    "spatial_divergence": "",
+    "sync_state": "sincronizado",
+    "visual_yaw": 1.55527176077542
+  },
+  "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+  "events_received": [
+    {
+      "action": "",
+      "event_type": "session.snapshot",
+      "result": "active",
+      "sequence": 0.0
+    },
+    {
+      "action": "",
+      "event_type": "operation.started",
+      "result": "",
+      "sequence": 1.0
+    },
+    {
+      "action": "",
+      "event_type": "goal.transitioned",
+      "result": "",
+      "sequence": 2.0
+    },
+    {
+      "action": "",
+      "event_type": "motivation.assessed",
+      "result": "",
+      "sequence": 3.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.started",
+      "result": "",
+      "sequence": 4.0
+    },
+    {
+      "action": "",
+      "event_type": "spatial.observed",
+      "result": "",
+      "sequence": 5.0
+    },
+    {
+      "action": "",
+      "event_type": "learning.experience.recorded",
+      "result": "",
+      "sequence": 6.0
+    },
+    {
+      "action": {
+        "id": "dfa23d86-cabc-4538-8eb4-9a64299d1762",
+        "kind": "inspect",
+        "parameters": {
+          "target": {
+            "object_id": "rock-02"
+          }
+        }
+      },
+      "event_type": "action.rejected",
+      "result": "",
+      "sequence": 7.0
+    },
+    {
+      "action": "",
+      "event_type": "cycle.completed",
+      "result": "rejected",
+      "sequence": 8.0
+    },
+    {
+      "action": "",
+      "event_type": "operation.completed",
+      "result": "stopped",
+      "sequence": 9.0
+    },
+    {
+      "action": "",
+      "event_type": "session.snapshot",
+      "result": "active",
+      "sequence": 9.0
+    }
+  ],
+  "job": {
+    "completed_at": "2026-12-01T14:31:27.125689Z",
+    "completed_cycles": 1.0,
+    "error": null,
+    "job_id": "e080abc9-0674-4756-b49c-4410a318882d",
+    "requested_cycles": 3.0,
+    "results": [
+      {
+        "action_availability": [
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": null,
+            "kind": "wait",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": 1.5,
+            "kind": "observe",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "rock-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 1.5,
+            "kind": "inspect",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": 1.5,
+            "target": {
+              "object_id": "rock-01"
+            }
+          },
+          {
+            "available": true,
+            "distance_m": 1.5,
+            "kind": "approach",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": {
+              "object_id": "rock-01"
+            }
+          },
+          {
+            "available": false,
+            "distance_m": null,
+            "kind": "rest",
+            "memory_object_id": null,
+            "position": null,
+            "reason_code": "action_not_available",
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": 3.0,
+            "exploration": true,
+            "kind": "approach",
+            "memory_object_id": null,
+            "position": {
+              "x": 19.7005203435596,
+              "y": 53.3117796564404
+            },
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": 3.0,
+            "exploration": true,
+            "kind": "approach",
+            "memory_object_id": null,
+            "position": {
+              "x": 20.5792,
+              "y": 55.4331
+            },
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          },
+          {
+            "available": true,
+            "distance_m": 3.0,
+            "exploration": true,
+            "kind": "approach",
+            "memory_object_id": null,
+            "position": {
+              "x": 19.7005203435596,
+              "y": 57.5544203435596
+            },
+            "reason_code": null,
+            "required_reach_m": null,
+            "target": null
+          }
+        ],
+        "action_available_at_decision": false,
+        "action_id": null,
+        "action_kind": "inspect",
+        "action_parameters": {
+          "target": {
+            "object_id": "rock-02"
+          }
+        },
+        "active_goal": {
+          "agent_id": "fox-live-demo",
+          "goal_id": "exploration",
+          "goal_type": "exploration",
+          "intensity": 20.0,
+          "last_evidence": {
+
+          },
+          "lifecycle": "active",
+          "objective": "Explorar o ambiente perceptível e obter informações novas.",
+          "origin": "internal",
+          "priority": 20.0,
+          "satisfaction": {
+            "discovery_recorded": true
+          },
+          "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+          "updated_at": "2026-12-01T14:31:27.094464+00:00",
+          "updated_tick": 0.0
+        },
+        "agent_id": "fox-live-demo",
+        "behavior_profile": {
+          "caution": 50.0,
+          "curiosity": 50.0,
+          "familiarity": 50.0,
+          "flexibility": 50.0,
+          "persistence": 50.0
+        },
+        "behavior_updates": [],
+        "biological_transition": null,
+        "completed_at": "2026-12-01T14:31:27.112565Z",
+        "context_metrics": {
+          "behavior_context_delta_chars": 213.0,
+          "behavior_profile_chars": 80.0,
+          "context_active_goal_chars": 400.0,
+          "context_available_actions_chars": 1589.0,
+          "context_behavior_profile_chars": 80.0,
+          "context_behavior_profile_note_chars": 88.0,
+          "context_chars": 5121.0,
+          "context_chars_without_behavior_profile": 4908.0,
+          "context_goal_chars": 60.0,
+          "context_learning_chars": 31.0,
+          "context_limit_chars": 12000.0,
+          "context_memory_context_chars": 2.0,
+          "context_memory_summaries_chars": 2.0,
+          "context_motivations_chars": 100.0,
+          "context_pending_hypotheses_chars": 2.0,
+          "context_perception_chars": 600.0,
+          "context_previously_rejected_actions_chars": 2.0,
+          "context_prior_action_results_chars": 2.0,
+          "context_recent_biological_events_chars": 2.0,
+          "context_recent_experiences_chars": 2.0,
+          "context_related_discoveries_chars": 2.0,
+          "context_spatial_memory_chars": 110.0,
+          "evidence_candidates": 0.0,
+          "evidence_details_omitted": 0.0,
+          "evidence_details_selected": 0.0,
+          "experiences_candidates": 0.0,
+          "experiences_omitted": 0.0,
+          "experiences_selected": 0.0,
+          "knowledge_candidates": 0.0,
+          "knowledge_context_chars": 31.0,
+          "learning_context_chars": 31.0,
+          "learning_records_selected": 0.0,
+          "procedural_candidates": 0.0,
+          "procedural_omitted": 0.0,
+          "procedural_selected": 0.0,
+          "semantic_candidates": 0.0,
+          "semantic_omitted": 0.0,
+          "semantic_selected": 0.0,
+          "spatial_candidates": 0.0,
+          "spatial_context_chars": 110.0,
+          "spatial_omitted": 0.0,
+          "spatial_selected": 0.0
+        },
+        "cycle_id": "ed18feb9-dd55-53b1-afc7-a8160e7f50da",
+        "discoveries": [],
+        "experiment_id": "live-d47cf1c336c2460da57f267f3beff7c1",
+        "finish_reason": "mock",
+        "goal_transitions": [
+          {
+            "agent_id": "fox-live-demo",
+            "evidence": {
+
+            },
+            "from_lifecycle": "candidate",
+            "goal_id": "exploration",
+            "goal_type": "exploration",
+            "intensity": 20.0,
+            "objective": "Explorar o ambiente perceptível e obter informações novas.",
+            "occurred_at": "2026-12-01T14:31:27.095253+00:00",
+            "origin": "internal",
+            "priority": 20.0,
+            "reason": "deterministic motivation selection",
+            "satisfaction": {
+              "discovery_recorded": true
+            },
+            "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+            "tick": 0.0,
+            "to_lifecycle": "active",
+            "transition_id": "203e67b802a3493da5584f2c24200778"
+          }
+        ],
+        "hypothesis_id": null,
+        "hypothesis_statement": null,
+        "learning_classification": "precondition_failed",
+        "learning_context": {
+          "procedural": [],
+          "semantic": []
+        },
+        "learning_updates": [],
+        "memories_used": [],
+        "memory_context": [],
+        "memory_summaries": [],
+        "motivation_snapshot": [
+          {
+            "active": true,
+            "critical": false,
+            "intensity": 20.0,
+            "kind": "exploration",
+            "priority": 20.0,
+            "score": 4.0
+          }
+        ],
+        "objective": "RAP-WORLD-009F mock inspect-rejected",
+        "operational_rationale": "Ação roteirizada finita; validação permanece no backend.",
+        "perception": {
+          "biology": {
+            "critical_need_ticks": 0.0,
+            "energy": 100.0,
+            "health": 100.0,
+            "hunger": 20.0,
+            "incapacitated": false,
+            "levels": {
+              "energy": "normal",
+              "health": "normal",
+              "hunger": "normal",
+              "incapacitated": false,
+              "thirst": "moderado"
+            },
+            "thirst": 25.0
+          },
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "fox_heading_degrees": 0.0,
+          "fox_position": {
+            "x": 17.5792,
+            "y": 55.4331
+          },
+          "resources": [],
+          "tick": 0.0,
+          "visible_objects": [
+            {
+              "apparent_properties": {
+                "tipo": "rock"
+              },
+              "apparent_state": {
+
+              },
+              "appearance": "Rocha de formato irregular.",
+              "bearing_degrees": 0.0,
+              "discovered_properties": [],
+              "distance_m": 1.5,
+              "object_ref": {
+                "object_id": "rock-01"
+              }
+            }
+          ]
+        },
+        "perception_tick": 0.0,
+        "post_action_evaluated": false,
+        "post_action_goal": null,
+        "post_action_motivations": [],
+        "provider_context": null,
+        "provider_error_type": null,
+        "provider_id": "mock.scripted",
+        "provider_latency_ms": 0.0,
+        "rejected_action_history": [],
+        "replanning_required": true,
+        "response_length": 249.0,
+        "result_error": "Ação indisponível no estado perceptível atual. Nenhuma ação foi executada.",
+        "result_error_code": "action_not_available",
+        "result_perception": null,
+        "result_status": "rejected",
+        "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+        "simulation_time": {
+          "contract_id": "simulation_time",
+          "contract_version": 1.0,
+          "day": 1.0,
+          "day_fraction": 0.25,
+          "day_length_microseconds": 86400000000.0,
+          "elapsed_simulation_microseconds": 0.0,
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "last_action_duration_microseconds": 0.0,
+          "last_action_id": null,
+          "last_cycle_id": null,
+          "origin": "backend_action_commit",
+          "revision": 0.0,
+          "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+          "solar_boundaries": {
+            "amanhecer_end_hour": 7.0,
+            "entardecer_end_hour": 19.0,
+            "madrugada_end_hour": 5.0,
+            "manha_end_hour": 12.0,
+            "tarde_end_hour": 17.0
+          },
+          "solar_period": "amanhecer",
+          "start_day": 1.0,
+          "start_time_microseconds": 21600000000.0,
+          "time_of_day_microseconds": 21600000000.0
+        },
+        "spatial_context": {
+          "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+          "remembered_places_outside_current_perception": []
+        },
+        "started_at": "2026-12-01T14:31:27.086423Z",
+        "status": "rejected",
+        "token_usage": null,
+        "validation_error_type": "ActionNotAllowed",
+        "validation_fields": []
+      }
+    ],
+    "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+    "started_at": "2026-12-01T14:31:27.081599Z",
+    "status": "stopped",
+    "stop_requested": false
+  },
+  "profile": "inspect-rejected",
+  "protocol_version": 1,
+  "session_id": "d47cf1c336c2460da57f267f3beff7c1",
+  "snapshot_after_reconnect": "2026-12-01T14:31:27.717796Z"
+}

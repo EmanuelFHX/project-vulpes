@@ -13,7 +13,7 @@ from app.simulation.world import create_biological_clearing
 
 async def save_cycle(store, *, discoveries=None, action_kind="inspect", status="completed",
                      result_status="succeeded", goal_id="goal-explore", target="water-01",
-                     action_delta=None, result_error_code=None):
+                     action_delta=None, result_error_code=None, plan_status=None, plan_step=None):
     world = create_biological_clearing()
     state = world.perceive()
     normalized_discoveries = [
@@ -33,6 +33,7 @@ async def save_cycle(store, *, discoveries=None, action_kind="inspect", status="
         result_status=result_status, discoveries=normalized_discoveries,
         result_error_code=result_error_code,
         active_goal={"goal_id": goal_id, "goal_type": "exploration"},
+        strategic_plan_status=plan_status, strategic_plan_step=plan_step,
         biological_transition={"action_delta": action_delta or {}},
     )
     await store.save_cognitive_cycle(cycle)
@@ -189,7 +190,7 @@ async def test_reconcile_atomically_persists_profile_with_committed_cycle(tmp_pa
                 assert (await cursor.fetchone())[0] == 2
         assert reconciled_cycle.behavior_profile["curiosity"] == 51
         assert {item["trait"] for item in reconciled_cycle.behavior_updates} == {
-            "curiosity", "familiarity", "persistence",
+            "curiosity", "familiarity",
         }
         assert len(recovered) == 1
         assert await store.reconcile_behavior_profile() == []
@@ -277,7 +278,7 @@ async def test_distinct_authoritative_signals_gradually_update_and_record_proven
         profile = await store.behavior_profile()
         assert profile["compact"]["curiosity"] == 51
         assert profile["compact"]["familiarity"] == 51
-        assert profile["compact"]["persistence"] == 51
+        assert profile["compact"]["persistence"] == 50
         assert profile["recent_changes"][0]["experience_id"] == str(cycles[-1].cycle_id)
 
         # Provider/contract failures and a successful but ordinary non-discovery
@@ -288,6 +289,31 @@ async def test_distinct_authoritative_signals_gradually_update_and_record_proven
         )
         unchanged = await store.behavior_profile()
         assert unchanged["compact"]["curiosity"] == 51
+    finally:
+        await store.close()
+
+
+@pytest.mark.asyncio
+async def test_persistence_evidence_requires_completed_multi_action_plan(tmp_path):
+    store = await SQLiteMemoryStore.open(tmp_path / "behavior-plan-evidence.sqlite3", agent_id="fox-plan")
+    try:
+        ordinary = await save_cycle(store, action_kind="approach", discoveries=[])
+        await store.adapt_behavior_from_cycle(str(ordinary.cycle_id))
+        another_step = await save_cycle(store, action_kind="approach", discoveries=[])
+        await store.adapt_behavior_from_cycle(str(another_step.cycle_id))
+        assert (await store.behavior_profile())["compact"]["persistence"] == 50
+
+        completed = await save_cycle(
+            store, action_kind="approach", discoveries=[], plan_status="completed", plan_step=3,
+        )
+        first_evidence = await store.adapt_behavior_from_cycle(str(completed.cycle_id))
+        assert first_evidence["profile"]["compact"]["persistence"] == 50
+        completed_again = await save_cycle(
+            store, action_kind="approach", discoveries=[], plan_status="completed", plan_step=3,
+        )
+        result = await store.adapt_behavior_from_cycle(str(completed_again.cycle_id))
+        assert result["profile"]["compact"]["persistence"] == 51
+        assert [item["trait"] for item in result["updates"]] == ["persistence"]
     finally:
         await store.close()
 

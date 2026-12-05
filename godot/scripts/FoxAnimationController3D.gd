@@ -1,6 +1,8 @@
 extends Node3D
 class_name FoxAnimationController3D
 
+signal visual_animation_finished(animation_name: StringName)
+
 @export var fox_path: NodePath = NodePath("FoxVisual3D")
 @export var camera_path: NodePath = NodePath("PreviewCamera")
 @export var show_controls := true
@@ -36,6 +38,7 @@ func _ready() -> void:
 	_build_animation_tree()
 	if _tree == null:
 		return
+	_player.animation_finished.connect(_on_visual_animation_finished)
 	if show_controls:
 		_build_controls()
 	if manage_camera:
@@ -188,6 +191,27 @@ func set_locomotion(animation_name: StringName, playback_speed: float = 1.0) -> 
 	_tree.active = true
 	_current_animation = animation_name
 	return true
+
+func play_visual_animation(animation_name: StringName, looping: bool = false, playback_speed: float = 1.0) -> bool:
+	if _playback == null or _tree == null or _player == null or not _animation_names.has(animation_name):
+		return false
+	var animation := _player.get_animation(animation_name)
+	if animation == null:
+		return false
+	animation.loop_mode = Animation.LOOP_LINEAR if looping else Animation.LOOP_NONE
+	if _current_animation != animation_name:
+		_playback.travel(animation_name)
+	_player.speed_scale = maxf(playback_speed, 0.0)
+	_tree.active = true
+	_current_animation = animation_name
+	return true
+
+func get_available_animations() -> Array[StringName]:
+	return _animation_names.duplicate()
+
+func _on_visual_animation_finished(animation_name: StringName) -> void:
+	if animation_name == _current_animation:
+		visual_animation_finished.emit(animation_name)
 
 func get_current_animation() -> StringName:
 	return _current_animation

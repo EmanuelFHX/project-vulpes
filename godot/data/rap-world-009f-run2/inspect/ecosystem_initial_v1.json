@@ -1,0 +1,1269 @@
+{
+  "ecosystem_contract_version": 1,
+  "environment_id": "rap-world-001-geography-v2-ecosystem-v1",
+  "geography_environment_id": "rap-world-001-geography-v2",
+  "functional_content_revision": "ecosystem-v1",
+  "coordinate_system": "godot_xz_to_python_xy_v2",
+  "geography_manifest": "world3d_vulpes_v2.json",
+  "objects": [
+    {
+      "object_id": "water-river-01",
+      "category": "water",
+      "kind": "water",
+      "position": {
+        "x": 65.8562622070313,
+        "y": 0.338014364242554,
+        "z": -15.0
+      },
+      "interaction_position": {
+        "x": 64.3562622070313,
+        "y": -0.7536728027280435,
+        "z": -15.0
+      },
+      "visual_reference": {
+        "kind": "water-surface-derived",
+        "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=-15.0",
+        "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo."
+      },
+      "accessibility": {
+        "sector": "D3",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+      "apparent_properties": {
+        "tipo": "água",
+        "local": "margem"
+      },
+      "hidden_properties": {},
+      "inspection_stages": [],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach",
+        "drink"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": "water",
+      "quantity": 8.0,
+      "unit_size": 1.0
+    },
+    {
+      "object_id": "water-river-02",
+      "category": "water",
+      "kind": "water",
+      "position": {
+        "x": 78.9848937988281,
+        "y": 0.402116745710373,
+        "z": 25.0
+      },
+      "interaction_position": {
+        "x": 77.4848937988281,
+        "y": -0.5776043949326767,
+        "z": 25.0
+      },
+      "visual_reference": {
+        "kind": "water-surface-derived",
+        "reference": "GeographyTerrain3D.river_center_x(z), river_half_width_at(z); borda derivada; z=25.0",
+        "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo."
+      },
+      "accessibility": {
+        "sector": "E4",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+      "apparent_properties": {
+        "tipo": "água",
+        "local": "margem"
+      },
+      "hidden_properties": {},
+      "inspection_stages": [],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach",
+        "drink"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": "water",
+      "quantity": 8.0,
+      "unit_size": 1.0
+    },
+    {
+      "object_id": "water-lake-01",
+      "category": "water",
+      "kind": "water",
+      "position": {
+        "x": 48.8802871704102,
+        "y": 0.449999988079071,
+        "z": 95.0057754516602
+      },
+      "interaction_position": {
+        "x": 47.4448776245117,
+        "y": 0.6774963799721584,
+        "z": 95.4412002563477
+      },
+      "visual_reference": {
+        "kind": "water-surface-derived",
+        "reference": "GeographyTerrain3D.lake_edge_point(angle); angle_rad=2.84706834231575",
+        "interaction_validation": "Superfície e terreno medidos na bancada Godot; validação visual, sem física/consumo."
+      },
+      "accessibility": {
+        "sector": "D5",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Ponto de acesso à água junto à margem; a superfície aquática é a referência visual.",
+      "apparent_properties": {
+        "tipo": "água",
+        "local": "margem"
+      },
+      "hidden_properties": {},
+      "inspection_stages": [],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach",
+        "drink"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": "water",
+      "quantity": 8.0,
+      "unit_size": 1.0
+    },
+    {
+      "object_id": "food-berries-01",
+      "category": "food",
+      "kind": "food",
+      "position": {
+        "x": 16.0,
+        "y": 1.17342722415924,
+        "z": -2.0
+      },
+      "interaction_position": {
+        "x": 17.35,
+        "y": 1.171130990982059,
+        "z": -2.0
+      },
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+        "candidate_id": "food-berries-01"
+      },
+      "accessibility": {
+        "sector": "C3",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Arbusto individual com frutos visíveis; disponibilidade e quantidade são autoritativas no backend.",
+      "apparent_properties": {
+        "tipo": "arbusto com frutos"
+      },
+      "hidden_properties": {},
+      "inspection_stages": [],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach",
+        "eat"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": "food",
+      "quantity": 5.0,
+      "unit_size": 1.0
+    },
+    {
+      "object_id": "food-berries-02",
+      "category": "food",
+      "kind": "food",
+      "position": {
+        "x": 19.0,
+        "y": 2.41838192939758,
+        "z": -44.0
+      },
+      "interaction_position": {
+        "x": 20.35,
+        "y": 2.526873314380644,
+        "z": -44.0
+      },
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+        "candidate_id": "food-berries-02"
+      },
+      "accessibility": {
+        "sector": "C2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Arbusto individual com frutos visíveis; disponibilidade e quantidade são autoritativas no backend.",
+      "apparent_properties": {
+        "tipo": "arbusto com frutos"
+      },
+      "hidden_properties": {},
+      "inspection_stages": [],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach",
+        "eat"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": "food",
+      "quantity": 5.0,
+      "unit_size": 1.0
+    },
+    {
+      "object_id": "food-berries-03",
+      "category": "food",
+      "kind": "food",
+      "position": {
+        "x": -32.0,
+        "y": 5.0069637298584,
+        "z": -67.0
+      },
+      "interaction_position": {
+        "x": -30.65,
+        "y": 5.041563785076138,
+        "z": -67.0
+      },
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_1.tscn",
+        "candidate_id": "food-berries-03"
+      },
+      "accessibility": {
+        "sector": "B2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Arbusto individual com frutos visíveis; disponibilidade e quantidade são autoritativas no backend.",
+      "apparent_properties": {
+        "tipo": "arbusto com frutos"
+      },
+      "hidden_properties": {},
+      "inspection_stages": [],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach",
+        "eat"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": "food",
+      "quantity": 5.0,
+      "unit_size": 1.0
+    },
+    {
+      "object_id": "food-berries-04",
+      "category": "food",
+      "kind": "food",
+      "position": {
+        "x": 52.0,
+        "y": 4.5303750038147,
+        "z": -100.0
+      },
+      "interaction_position": {
+        "x": 52.349405710888405,
+        "y": 4.897280229818954,
+        "z": -98.69600013450976
+      },
+      "visual_reference": {
+        "kind": "planning_preview_instance",
+        "asset_path": "res://scenes/natures/library/bushes/bushberries_2.tscn",
+        "candidate_id": "food-berries-04"
+      },
+      "accessibility": {
+        "sector": "D1",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Arbusto individual com frutos visíveis; disponibilidade e quantidade são autoritativas no backend.",
+      "apparent_properties": {
+        "tipo": "arbusto com frutos"
+      },
+      "hidden_properties": {},
+      "inspection_stages": [],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach",
+        "eat"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": "food",
+      "quantity": 5.0,
+      "unit_size": 1.0
+    },
+    {
+      "object_id": "rock-01",
+      "category": "investigable",
+      "kind": "rock",
+      "position": {
+        "x": 17.7292,
+        "y": 4.00523,
+        "z": -55.4331
+      },
+      "interaction_position": {
+        "x": 19.0792,
+        "y": 4.1231210406007754,
+        "z": -55.4331
+      },
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "rock_1_467001",
+        "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+        "authored_transform": {
+          "position": [
+            17.7292,
+            4.00523,
+            -55.4331
+          ],
+          "scale": [
+            1.1477450275130796,
+            1.14775,
+            1.1477450275130796
+          ],
+          "rotation_basis": [
+            [
+              0.9864995908136025,
+              0.0,
+              0.16376372408013593
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.16376372408013593,
+              0.0,
+              0.9864995908136025
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "d89812b786c7c17a05a3ddd224d888ea63c0f2ab1061a804dd1d5d210313778b",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "rock_1_467001",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "rock-01",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "accessibility": {
+        "sector": "C2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Rocha de formato irregular.",
+      "apparent_properties": {
+        "tipo": "rock"
+      },
+      "hidden_properties": {
+        "forma": "irregular"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "forma",
+            "value": "irregular",
+            "description": "Rocha de formato irregular."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "rock-02",
+      "category": "investigable",
+      "kind": "rock",
+      "position": {
+        "x": 53.375,
+        "y": 2.21403,
+        "z": -19.7718
+      },
+      "interaction_position": {
+        "x": 54.725,
+        "y": 2.026648618710043,
+        "z": -19.7718
+      },
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "rock_1_529026",
+        "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+        "authored_transform": {
+          "position": [
+            53.375,
+            2.21403,
+            -19.7718
+          ],
+          "scale": [
+            0.7903241674654774,
+            0.790325,
+            0.7903241674654774
+          ],
+          "rotation_basis": [
+            [
+              -0.878889990454887,
+              0.0,
+              0.4770245116115194
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.4770245116115194,
+              0.0,
+              -0.878889990454887
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "0d722103c0e4c3e7bc7d4bf9bea28988df6b4f997920426e73f61cf234b845cf",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/rocks/rock_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "rock_1_529026",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "rock-02",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "accessibility": {
+        "sector": "D3",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Rocha de formato irregular.",
+      "apparent_properties": {
+        "tipo": "rock"
+      },
+      "hidden_properties": {
+        "forma": "irregular"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "forma",
+            "value": "irregular",
+            "description": "Rocha de formato irregular."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "fallen-log-01",
+      "category": "investigable",
+      "kind": "fallen_log",
+      "position": {
+        "x": 29.336,
+        "y": 2.09649,
+        "z": -27.7923
+      },
+      "interaction_position": {
+        "x": 30.686,
+        "y": 2.2188445688605305,
+        "z": -27.7923
+      },
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "woodlog_699025",
+        "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+        "authored_transform": {
+          "position": [
+            29.336,
+            2.09649,
+            -27.7923
+          ],
+          "scale": [
+            1.1266664448868617,
+            1.12667,
+            1.1266664448868617
+          ],
+          "rotation_basis": [
+            [
+              -0.8675726559852909,
+              0.0,
+              0.4973104529231496
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.4973104529231496,
+              0.0,
+              -0.8675726559852909
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "c8e2e3e11061d94839497f4d3398eb7c802874796999a92741a90bee778e2b25",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "woodlog_699025",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "fallen-log-01",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "accessibility": {
+        "sector": "D2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Tronco caído com superfície de madeira exposta.",
+      "apparent_properties": {
+        "tipo": "fallen_log"
+      },
+      "hidden_properties": {
+        "superficie": "madeira exposta"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "superficie",
+            "value": "madeira exposta",
+            "description": "Tronco caído com superfície de madeira exposta."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "fallen-log-02",
+      "category": "investigable",
+      "kind": "fallen_log",
+      "position": {
+        "x": -24.954,
+        "y": 1.37697,
+        "z": -32.5804
+      },
+      "interaction_position": {
+        "x": -23.604,
+        "y": 1.2927234097024907,
+        "z": -32.5804
+      },
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "woodlog_674012",
+        "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+        "authored_transform": {
+          "position": [
+            -24.954,
+            1.37697,
+            -32.5804
+          ],
+          "scale": [
+            1.0728132637602874,
+            1.07281,
+            1.0728132637602874
+          ],
+          "rotation_basis": [
+            [
+              0.9440878801684071,
+              0.0,
+              0.3296939103458286
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.3296939103458286,
+              0.0,
+              0.9440878801684071
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "06821bf9c8a18dbbe263d516b45fe01fd4f7d100ada5844eb4b6c358d314d50f",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/logs/woodlog.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "woodlog_674012",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "fallen-log-02",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "accessibility": {
+        "sector": "C2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Tronco caído com superfície de madeira exposta.",
+      "apparent_properties": {
+        "tipo": "fallen_log"
+      },
+      "hidden_properties": {
+        "superficie": "madeira exposta"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "superficie",
+            "value": "madeira exposta",
+            "description": "Tronco caído com superfície de madeira exposta."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "tree-01",
+      "category": "investigable",
+      "kind": "tree",
+      "position": {
+        "x": -22.2909,
+        "y": 3.2787,
+        "z": 45.1732
+      },
+      "interaction_position": {
+        "x": -20.9409,
+        "y": 3.2820889876007997,
+        "z": 45.1732
+      },
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "pinetree_1_08128",
+        "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+        "authored_transform": {
+          "position": [
+            -22.2909,
+            3.2787,
+            45.1732
+          ],
+          "scale": [
+            2.2761817328368137,
+            2.27618,
+            2.2761817328368137
+          ],
+          "rotation_basis": [
+            [
+              0.1464206461162624,
+              0.0,
+              0.9892224190700979
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.9892224190700979,
+              0.0,
+              0.1464206461162624
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "04bc735ffcd2cc59ee80a4f565870473b73dd014e399fe658afaf2cb2f8c8b62",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/trees/pinetree_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "pinetree_1_08128",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "tree-01",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "accessibility": {
+        "sector": "C4",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Conífera alta com copa verde.",
+      "apparent_properties": {
+        "tipo": "tree"
+      },
+      "hidden_properties": {
+        "asset_visual": "conífera"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "asset_visual",
+            "value": "conífera",
+            "description": "Conífera alta com copa verde."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "tree-02",
+      "category": "investigable",
+      "kind": "tree",
+      "position": {
+        "x": 37.2171,
+        "y": 6.07063,
+        "z": -55.377
+      },
+      "interaction_position": {
+        "x": 38.5671,
+        "y": 6.131030818557744,
+        "z": -55.377
+      },
+      "visual_reference": {
+        "kind": "vegetation_painter_authored_root",
+        "source_scene": "res://scenes/WorldGeography3DDecorated.tscn",
+        "parent_path": "Vegetation/PaintedByVegetationPainter",
+        "node_name": "birchtree_1_83001",
+        "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+        "authored_transform": {
+          "position": [
+            37.2171,
+            6.07063,
+            -55.377
+          ],
+          "scale": [
+            2.3947537764872613,
+            2.39475,
+            2.3947537764872613
+          ],
+          "rotation_basis": [
+            [
+              -0.816476424089022,
+              0.0,
+              0.5773787742087543
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ],
+            [
+              -0.5773787742087543,
+              0.0,
+              -0.816476424089022
+            ]
+          ]
+        },
+        "transform_fingerprint_sha256": "b3f6bcb840cf28346087b0146543a51e28a122fb59f85d32626ddbf0da97957a",
+        "optimized_bake_match": {
+          "asset_path": "res://scenes/natures/library/trees/birchtree_1.tscn",
+          "association": "asset path plus exact position; no MultiMesh index used",
+          "authored_node_name": "birchtree_1_83001",
+          "headless_readback": "serialized MultiMesh.buffer translation because get_instance_transform returns identity with dummy renderer",
+          "id": "tree-02",
+          "match": true,
+          "position_error_m": 0.0
+        }
+      },
+      "accessibility": {
+        "sector": "D2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Árvore de casca clara e copa verde.",
+      "apparent_properties": {
+        "tipo": "tree"
+      },
+      "hidden_properties": {
+        "casca": "clara"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "casca",
+            "value": "clara",
+            "description": "Árvore de casca clara e copa verde."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "cave-01",
+      "category": "structure",
+      "kind": "cave",
+      "position": {
+        "x": -89.0,
+        "y": 5.16385936737061,
+        "z": -65.8000030517578
+      },
+      "interaction_position": {
+        "x": -89.0,
+        "y": 5.52149486541748,
+        "z": -64.3000030517578
+      },
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/Cave01/Entrance"
+      },
+      "accessibility": {
+        "sector": "A2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Abertura escura na entrada rochosa.",
+      "apparent_properties": {
+        "tipo": "cave"
+      },
+      "hidden_properties": {
+        "aparência_da_entrada": "abertura escura"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "aparência_da_entrada",
+            "value": "abertura escura",
+            "description": "Abertura escura na entrada rochosa."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "burrow-01",
+      "category": "structure",
+      "kind": "burrow",
+      "position": {
+        "x": -78.0,
+        "y": 2.20446252822876,
+        "z": 27.8500003814697
+      },
+      "interaction_position": {
+        "x": -78.0,
+        "y": 2.11260318756104,
+        "z": 26.3500003814697
+      },
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/Burrow01/Entrance"
+      },
+      "accessibility": {
+        "sector": "A4",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Abertura baixa na estrutura de terra.",
+      "apparent_properties": {
+        "tipo": "burrow"
+      },
+      "hidden_properties": {
+        "formato_da_entrada": "abertura baixa"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "formato_da_entrada",
+            "value": "abertura baixa",
+            "description": "Abertura baixa na estrutura de terra."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "burrow-02",
+      "category": "structure",
+      "kind": "burrow",
+      "position": {
+        "x": -92.0,
+        "y": 3.22475051879883,
+        "z": 103.849998474121
+      },
+      "interaction_position": {
+        "x": -92.0,
+        "y": 3.12580823898315,
+        "z": 102.349998474121
+      },
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/Burrow02/Entrance"
+      },
+      "accessibility": {
+        "sector": "A5",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Abertura baixa na estrutura de terra.",
+      "apparent_properties": {
+        "tipo": "burrow"
+      },
+      "hidden_properties": {
+        "formato_da_entrada": "abertura baixa"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "formato_da_entrada",
+            "value": "abertura baixa",
+            "description": "Abertura baixa na estrutura de terra."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "hollow-log-01",
+      "category": "structure",
+      "kind": "hollow_log",
+      "position": {
+        "x": -94.0,
+        "y": 2.27328968048096,
+        "z": 37.8499984741211
+      },
+      "interaction_position": {
+        "x": -94.0,
+        "y": 2.18873572349548,
+        "z": 36.3499984741211
+      },
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/HollowLog01/Entrance"
+      },
+      "accessibility": {
+        "sector": "A4",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Abertura visível na extremidade do tronco.",
+      "apparent_properties": {
+        "tipo": "hollow_log"
+      },
+      "hidden_properties": {
+        "extremidade": "aberta"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "extremidade",
+            "value": "aberta",
+            "description": "Abertura visível na extremidade do tronco."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "hollow-log-02",
+      "category": "structure",
+      "kind": "hollow_log",
+      "position": {
+        "x": 23.0,
+        "y": 2.62663054466248,
+        "z": 83.8499984741211
+      },
+      "interaction_position": {
+        "x": 23.0,
+        "y": 2.54547333717346,
+        "z": 82.3499984741211
+      },
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/HollowLog02/Entrance"
+      },
+      "accessibility": {
+        "sector": "C5",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Abertura visível na extremidade do tronco.",
+      "apparent_properties": {
+        "tipo": "hollow_log"
+      },
+      "hidden_properties": {
+        "extremidade": "aberta"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "extremidade",
+            "value": "aberta",
+            "description": "Abertura visível na extremidade do tronco."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "rock-shelter-01",
+      "category": "structure",
+      "kind": "rock_shelter",
+      "position": {
+        "x": -53.0,
+        "y": 2.58295917510986,
+        "z": -44.1500015258789
+      },
+      "interaction_position": {
+        "x": -53.0,
+        "y": 2.47410178184509,
+        "z": -45.6500015258789
+      },
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/RockShelter01/Entrance"
+      },
+      "accessibility": {
+        "sector": "B2",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": true,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Recesso sob uma formação rochosa.",
+      "apparent_properties": {
+        "tipo": "rock_shelter"
+      },
+      "hidden_properties": {
+        "formato": "recesso sob rochas"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "formato",
+            "value": "recesso sob rochas",
+            "description": "Recesso sob uma formação rochosa."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    },
+    {
+      "object_id": "rock-shelter-02",
+      "category": "structure",
+      "kind": "rock_shelter",
+      "position": {
+        "x": 114.0,
+        "y": 2.62155294418335,
+        "z": 29.8500003814697
+      },
+      "interaction_position": {
+        "x": 114.0,
+        "y": 2.50753712654114,
+        "z": 28.3500003814697
+      },
+      "visual_reference": {
+        "kind": "natural_structure_id + scene_node_path",
+        "reference": "NaturalStructuresRAP005/RockShelter02/Entrance"
+      },
+      "accessibility": {
+        "sector": "E4",
+        "local_walkable": true,
+        "connected_to_spawn_by_validated_grid": false,
+        "physical_clearance_certified": false
+      },
+      "appearance": "Recesso sob uma formação rochosa.",
+      "apparent_properties": {
+        "tipo": "rock_shelter"
+      },
+      "hidden_properties": {
+        "formato": "recesso sob rochas"
+      },
+      "inspection_stages": [
+        [
+          {
+            "property_key": "formato",
+            "value": "recesso sob rochas",
+            "description": "Recesso sob uma formação rochosa."
+          }
+        ]
+      ],
+      "simulation_enabled": true,
+      "usable_actions": [
+        "observe",
+        "inspect",
+        "approach"
+      ],
+      "collision_radius_m": 0.0,
+      "blocks_movement": false,
+      "blocks_vision": false,
+      "resource_type": null,
+      "quantity": null,
+      "unit_size": null
+    }
+  ]
+}
