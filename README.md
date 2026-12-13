@@ -16,6 +16,8 @@ Clique na capa para abrir o vídeo da demonstração cognitiva real supervisiona
 
 O vídeo tem 71 segundos, 1920 × 1080, 30 FPS e formato H.264. Ele foi montado a partir de uma sessão real supervisionada com NVIDIA NIM. A sessão registrou decisões aceitas e rejeitadas e deslocamentos; **não** demonstrou consumo de alimento ou água, investigação bem-sucedida, descoberta consolidada ou aprendizado generalizável. A publicação permanece sujeita à aprovação humana final. Mais detalhes no [relatório de produção](artifacts/social-media/linkedin/current-stage/rap-media-004-production-report.md).
 
+O GitHub exibe a capa no README, mas não reproduz este MP4 inline. [Baixar o vídeo](https://raw.githubusercontent.com/EmanuelFHX/project-vulpes/main/artifacts/social-media/linkedin/current-stage/project-vulpes-linkedin-final.mp4) ou abra a capa e use **View raw** na página do arquivo.
+
 ## Imagens do projeto
 
 ### O mundo tridimensional
