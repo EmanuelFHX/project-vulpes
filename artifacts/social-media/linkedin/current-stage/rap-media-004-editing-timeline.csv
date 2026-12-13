@@ -1,0 +1,11 @@
+﻿output_start_s,output_end_s,source_start_s,source_end_s,scene,evidence_and_edit_note
+0,4,29,33,Abertura,Imagem real da raposa no ambiente; identificação da execução real supervisionada.
+4,15,33,44,Exploração 1,Primeira decisão aceita e plano de três aproximações; coordenadas confirmadas no backend.
+15,21,44,50,Percepção e validação,Arbusto perceptível e resposta incompatível rejeitada; sem investigação.
+21,29,50,58,Exploração 2,Segunda decisão de exploração e conclusão do plano de aproximações.
+29,34,58,63,Decisão de descanso,A decisão aceita seleciona repouso para recuperar energia.
+34,43,75,84,Repouso progressivo A,Trecho real do repouso; a montagem omite o intervalo anterior.
+43,52,120,129,Repouso progressivo B,Trecho posterior do mesmo repouso; o intervalo entre trechos foi omitido.
+52,61,180,189,Repouso progressivo C,Trecho posterior do mesmo repouso; a raposa permanece visualmente em pé.
+61,67,225,231,Resultados,"Estado final; teto de tempo simulado atingido, meta fisiológica não alcançada."
+67,71,231,235,Encerramento,Quadro real do fim da gravação com cartão de encerramento.

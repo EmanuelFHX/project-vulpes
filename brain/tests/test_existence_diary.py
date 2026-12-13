@@ -37,6 +37,7 @@ async def test_diary_is_derived_ordered_and_keeps_provenance(store):
     assert [entry.source for entry in entries] == ["cycle", "goal_transition", "biology"]
     assert [entry.occurred_at for entry in entries] == sorted(entry.occurred_at for entry in entries)
     assert entries[0].source_id == str(cycle.cycle_id)
+    assert entries[0].text == "A raposa aguardou por um intervalo."
     assert entries[0].day == 4
     assert entries[1].evidence["goal_id"] == "goal-1"
     assert entries[1].evidence["objective"] == "Beber água"

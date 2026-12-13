@@ -37,6 +37,51 @@ def test_live_event_contract_and_monotonic_session_sequences():
     assert LiveEvent.model_validate(first.model_dump(mode="json")) == first
 
 
+@pytest.mark.asyncio
+async def test_playback_telemetry_backpressures_only_while_authenticated_viewer_is_current():
+    hub = LiveEventHub()
+    queue = hub.subscribe("session")
+    stop = asyncio.Event()
+    assert hub.report_playback_depth("session", queue, 1, 3_600_000_000)
+    task = asyncio.create_task(hub.wait_for_playback_capacity(
+        "session", stop, asyncio.get_running_loop().time() + 2
+    ))
+    await asyncio.sleep(0.25)
+    assert not task.done()
+    assert hub.report_playback_depth("session", queue, 0, 0)
+    assert await task
+    assert not hub.report_playback_depth("other", queue, 0)
+    assert not hub.report_playback_depth("session", queue, True)
+    assert not hub.report_playback_depth("session", queue, 0, 1)
+    assert hub.report_playback_depth("session", queue, 1, 3_600_000_000)
+    hub.unsubscribe("session", queue)
+    assert await hub.wait_for_playback_capacity(
+        "session", stop, asyncio.get_running_loop().time() + 1
+    )
+
+
+@pytest.mark.asyncio
+async def test_playback_backpressure_reserves_steps_between_heartbeats():
+    hub = LiveEventHub()
+    queue = hub.subscribe("session")
+    stop = asyncio.Event()
+    assert hub.report_playback_depth("session", queue, 0)
+    deadline = asyncio.get_running_loop().time() + 2
+    for _ in range(1):
+        assert await hub.wait_for_playback_capacity("session", stop, deadline)
+    blocked = asyncio.create_task(hub.wait_for_playback_capacity("session", stop, deadline))
+    await asyncio.sleep(0.25)
+    assert not blocked.done()
+    assert hub.report_playback_depth("session", queue, 0, 0)
+    assert await blocked
+    waiting = asyncio.create_task(hub.wait_for_playback_capacity("session", stop, deadline))
+    await asyncio.sleep(0.25)
+    assert not waiting.done()
+    stop.set()
+    assert not await waiting
+    hub.unsubscribe("session", queue)
+
+
 def test_restarted_event_stream_has_an_explicit_epoch_and_nonrepeating_ids():
     session_id = "persistent-session"
     old_hub = LiveEventHub()

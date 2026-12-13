@@ -10,7 +10,7 @@ import secrets
 from contextlib import asynccontextmanager
 from ipaddress import ip_address
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any, Callable, Literal
 from uuid import UUID, uuid4
 
 from fastapi import FastAPI, HTTPException, Query, Request, Response
@@ -46,6 +46,15 @@ NIM_ENDPOINT = "https://integrate.api.nvidia.com/v1"
 class RunRequest(ContractModel):
     cycles: int = Field(strict=True, ge=1, le=MAX_CYCLES_PER_RUN)
     timeout_seconds: float = Field(default=3600, gt=0, le=3600)
+    presentation_mode: Literal["live", "accelerated"] = "live"
+    simulation_speed: Literal[0.5, 1.0, 2.0, 5.0, 10.0] = 1.0
+    passive_activity_acceleration: bool = False
+
+
+class PresentationUpdate(ContractModel):
+    presentation_mode: Literal["live", "accelerated"] | None = None
+    simulation_speed: Literal[0.5, 1.0, 2.0, 5.0, 10.0] | None = None
+    passive_activity_acceleration: bool | None = None
 
 
 class RunOperation(ContractModel):
@@ -53,6 +62,7 @@ class RunOperation(ContractModel):
     session_id: str
     status: str
     requested_cycles: int
+    presentation_mode: Literal["live", "accelerated"] = "live"
     cycles_completed: int = 0
     stop_reason: str | None = None
     error: str | None = None
@@ -154,6 +164,7 @@ def create_app(
                     max_total_cycles=max_total_cycles,
                     max_total_inferences=max_total_inferences,
                     event_publisher=request.app.state.live_events.publish,
+                    presentation_gate=request.app.state.live_events.wait_for_playback_capacity,
                 )
             except (ValueError, MemoryStoreError, OSError) as exc:
                 raise HTTPException(409, str(exc)) from None
@@ -176,6 +187,7 @@ def create_app(
                 runtime = await PersistentWorld3DRuntime.resume(
                     db_path, session_id, scenario_path=world_path, settings=safe_settings,
                     event_publisher=request.app.state.live_events.publish,
+                    presentation_gate=request.app.state.live_events.wait_for_playback_capacity,
                 )
             except (ValueError, MemoryStoreError, OSError) as exc:
                 raise HTTPException(409, "No compatible durable existence is available.") from None
@@ -220,11 +232,15 @@ def create_app(
             "completed_at": item.completed_at.isoformat() if item.completed_at else None,
             "status": item.status,
             "objective": item.objective,
+            "declared_intention": item.declared_intention,
+            "declared_intention_source": item.declared_intention_source,
             "operational_rationale": item.operational_rationale,
             "action_kind": item.action_kind,
             "action_parameters": item.action_parameters,
             "result_status": item.result_status,
             "result_error": item.result_error,
+            "validation_reason_code": item.validation_reason_code,
+            "decision_diagnostics": item.decision_diagnostics,
             "simulation_time": item.simulation_time,
             "perception_tick": item.perception_tick,
             "discoveries": item.discoveries,
@@ -263,7 +279,8 @@ def create_app(
             ):
                 raise HTTPException(409, "Existence is already running.")
             operation = RunOperation(operation_id=uuid4(), session_id=session_id,
-                                     status="running", requested_cycles=payload.cycles)
+                                     status="running", requested_cycles=payload.cycles,
+                                     presentation_mode=payload.presentation_mode)
             request.app.state.existence_operations[str(operation.operation_id)] = operation
             task = asyncio.create_task(
                 _run_operation(runtime, operation, payload), name=f"vulpes-v1-{operation.operation_id}"
@@ -292,6 +309,18 @@ def create_app(
                          if not task.done()), None)
         if task is not None:
             await task
+        return await runtime.snapshot()
+
+    @app.post("/v1/existences/{session_id}/presentation")
+    async def update_existence_presentation(session_id: str, payload: PresentationUpdate,
+                                             request: Request) -> dict[str, Any]:
+        runtime = request.app.state.existence_runtime
+        if runtime is None or runtime.session_id != session_id:
+            raise HTTPException(404, "Existence is not active in this process.")
+        try:
+            runtime.update_presentation(**payload.model_dump(exclude_unset=True))
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from None
         return await runtime.snapshot()
 
     @app.post("/v1/existences/{session_id}/plans/cancel")
@@ -338,6 +367,7 @@ def create_app(
             max_real_seconds=payload.max_real_seconds,
             max_simulation_us=payload.max_simulation_seconds * 1_000_000,
             max_actions=payload.max_actions,
+            request_timeout_seconds=safe_settings.nvidia_timeout_seconds,
         )
         try:
             stored = await runtime.memory.prepare_persistent_real_operation(scope.as_record())
@@ -368,7 +398,8 @@ def create_app(
             real_settings = Settings()
             if (real_settings.nvidia_model != scope.model
                     or real_settings.nvidia_base_url.rstrip("/") != scope.endpoint
-                    or real_settings.nvidia_max_tokens != scope.max_output_tokens):
+                    or real_settings.nvidia_max_tokens != scope.max_output_tokens
+                    or real_settings.nvidia_timeout_seconds != scope.request_timeout_seconds):
                 raise RealExecutionBlocked("Provider model or endpoint changed after the scope was prepared.")
             provider = request.app.state.real_provider_factory(real_settings)
             if type(provider) is not NvidiaNimProvider:
@@ -504,7 +535,10 @@ class _SnapshotAdapter:
 async def _run_operation(runtime: PersistentWorld3DRuntime, operation: RunOperation,
                          payload: RunRequest) -> None:
     try:
-        result = await runtime.run(cycles=payload.cycles, timeout_seconds=payload.timeout_seconds)
+        result = await runtime.run(cycles=payload.cycles, timeout_seconds=payload.timeout_seconds,
+                                   presentation_mode=payload.presentation_mode,
+                                   simulation_speed=payload.simulation_speed,
+                                   passive_activity_acceleration=payload.passive_activity_acceleration)
         operation.cycles_completed = result["cycles_completed"]
         operation.stop_reason = result["stop_reason"]
         operation.result = {key: value for key, value in result.items() if key != "cycles"}
@@ -519,12 +553,14 @@ async def _run_operation(runtime: PersistentWorld3DRuntime, operation: RunOperat
 
 
 def _public_real_operation(stored: dict[str, Any]) -> dict[str, Any]:
-    return {key: stored[key] for key in (
+    public = {key: stored[key] for key in (
         "operation_id", "session_id", "environment_id", "provider", "model", "status",
         "max_calls", "calls_reserved", "max_tokens", "max_output_tokens", "tokens_reserved", "tokens_reported",
         "max_real_seconds", "active_real_seconds", "max_simulation_us", "max_actions",
         "actions_reserved", "max_consecutive_failures", "authorized_at",
     )}
+    public["request_timeout_seconds"] = json.loads(stored["scope_json"]).get("request_timeout_seconds", 60.0)
+    return public
 
 
 async def _run_real_operation(runtime: PersistentWorld3DRuntime, operation_id: str,
@@ -541,6 +577,7 @@ async def _run_real_operation(runtime: PersistentWorld3DRuntime, operation_id: s
             "real_time_limit": "limit_reached", "simulation_time_limit": "limit_reached",
             "action_budget_exhausted": "limit_reached", "inference_budget_exhausted": "limit_reached",
             "budget_exhausted": "limit_reached", "real_provider_budget_exhausted": "limit_reached",
+            "provider_timeout": "failed", "provider_unavailable": "failed",
             "incapacitated": "completed",
             "failure_limit": "failed",
         }.get(reason, "completed")

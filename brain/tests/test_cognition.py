@@ -136,6 +136,34 @@ async def test_context_offers_intermediate_approach_then_inspection(store):
 
 
 @pytest.mark.asyncio
+async def test_approach_completion_publishes_only_the_authoritative_executed_segment(store):
+    published = []
+    runtime = CognitiveOrchestrator(
+        create_experimental_clearing(), store,
+        FakeProvider([response({"kind": "approach", "parameters": {"target": {"object_id": "stone-01"}}})]),
+        Settings(_env_file=None),
+        event_publisher=lambda session_id, event_type, payload:
+            published.append((event_type, payload)),
+    )
+
+    cycle = await runtime.run_manual()
+    event = next(payload for kind, payload in published if kind == "action.completed")
+    inference_events = [(kind, payload) for kind, payload in published if kind.startswith("cognition.inference.")]
+
+    assert cycle.action_kind == "approach"
+    assert [kind for kind, _ in inference_events] == [
+        "cognition.inference.started", "cognition.inference.finished",
+    ]
+    assert inference_events[1][1]["status"] == "response_received"
+    assert inference_events[1][1]["elapsed_ms"] >= 0
+    assert len(event["movement_path"]) == 1
+    segment = event["movement_path"][0]
+    assert segment["from"] == {"x": 0.0, "y": 0.0}
+    assert segment["to"]["x"] == pytest.approx(2.05)
+    assert segment["to"]["y"] == pytest.approx(0.0)
+
+
+@pytest.mark.asyncio
 async def test_biology_and_persisted_resource_experience_reach_later_cycle(store):
     provider = FakeProvider([
         response({"kind": "approach", "parameters": {"target": {"object_id": "water-01"}}}),

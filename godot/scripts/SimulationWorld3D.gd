@@ -40,11 +40,19 @@ var _diagnostics_visible := false
 var _runtime_toolbar: PanelContainer
 var _runtime_camera_picker: OptionButton
 var _connection_badge: Label
+var _playback_picker: OptionButton
+var _simulation_speed_picker: OptionButton
+var _playback_pause_button: Button
+var _presentation_mode_picker: OptionButton
+var _rest_acceleration_button: Button
+var _connection_text := "Demonstração visual"
+var _presentation_paused := false
 
 func _ready() -> void:
 	_preview = get_node_or_null(preview_path) as Node3D
 	assert(_preview != null, "SimulationWorld3D requer a prévia integrada 007C")
 	_movement = _preview.get_node("MovementRoot") as FoxMovementController3D
+	_movement.visual_playback_changed.connect(_on_visual_playback_changed)
 	_camera = _preview.get_node("PreviewCamera") as Camera3D
 	_camera_controller = get_node_or_null("CameraController")
 	_live_adapter = get_node_or_null("LiveAdapter")
@@ -116,7 +124,9 @@ func _process(_delta: float) -> void:
 		var action_result := str(action.get("result", ""))
 		_diagnostics.text += "\nAção %s (%s) | estado %s | resultado %s | animação %s%s%s" % [action_name if not action_name.is_empty() else "desconhecida", action.get("action_id", "n/d") if not action.get("action_id", "").is_empty() else "n/d", action.get("state", "desconhecido"), action_result if not action_result.is_empty() else "desconhecido", action.get("animation", "nenhuma"), " [provisório]" if action.get("provisional", false) else "", " | " + str(action.get("reason", "")) if not str(action.get("reason", "")).is_empty() else ""]
 		var temporal: Dictionary = live.get("simulation_time", {})
+		var playback: Dictionary = live.get("visual_playback", {})
 		_refresh_entity_diagnostics(live.get("entities", {}))
+		_diagnostics.text += "\nPlayback %s | ações pendentes %s | autoridade %s | visual %s | velocidade %.1f× | pausa %s" % [playback.get("state", "ocioso"), playback.get("pending_actions", 0), playback.get("authoritative_position", "n/d"), playback.get("visual_position", "n/d"), float(playback.get("speed_multiplier", 1.0)), playback.get("paused", false)]
 		_diagnostics.text += "\nTempo %s | origem %s | contrato %s | dia %s %s | acumulado %s µs | última ação %s µs | período %s | divergência %.4f | idade %s ms" % [temporal.get("status", "indisponível"), temporal.get("source", "n/d"), temporal.get("contract_version", "n/d"), temporal.get("day", "n/d"), temporal.get("time", "n/d"), temporal.get("elapsed_simulation_microseconds", "n/d"), temporal.get("last_action_duration_microseconds", "n/d"), temporal.get("solar_period", "n/d"), float(temporal.get("divergence_fraction", 0.0)), temporal.get("age_milliseconds", "n/d")]
 	visual_state_changed.emit(state)
 
@@ -204,6 +214,27 @@ func apply_authoritative_pose(local_position: Vector3, yaw: float) -> String:
 	if not _integrated:
 		return "Pose recusada: modo integrado inativo."
 	return _movement.apply_authoritative_visual_pose(local_position, yaw)
+
+func reconcile_authoritative_pose(local_position: Vector3, yaw: float) -> String:
+	if not _integrated:
+		return "Pose recusada: modo integrado inativo."
+	return _movement.reconcile_authoritative_visual_pose(local_position, yaw)
+
+func enqueue_authoritative_action(action: String, animation: StringName, looping: bool,
+		status: String, path: Array[Dictionary], duration_us: int = 0) -> bool:
+	if not _integrated:
+		return false
+	return _movement.enqueue_authoritative_action(action, animation, looping, status, path, duration_us)
+
+func set_virtual_time_scale(virtual_seconds_per_real_second: float) -> void:
+	if _movement != null:
+		_movement.set_virtual_time_scale(virtual_seconds_per_real_second)
+
+func get_visual_playback_diagnostics() -> Dictionary:
+	return _movement.get_visual_playback_diagnostics() if _movement != null else {}
+
+func is_visual_playback_pending() -> bool:
+	return _movement != null and _movement.is_visual_playback_pending()
 
 func apply_action_visual_command(command: Dictionary) -> void:
 	if _movement == null or not _integrated:
@@ -428,6 +459,38 @@ func _build_runtime_toolbar() -> void:
 	_runtime_camera_picker.item_selected.connect(_on_runtime_camera_selected)
 	_runtime_camera_picker.select(CAMERA_CONTROLLER_SCRIPT.MODES.find(_camera_controller.call("get_mode")))
 	row.add_child(_runtime_camera_picker)
+	_playback_picker = OptionButton.new()
+	_playback_picker.custom_minimum_size = Vector2(78.0, 34.0)
+	for label in ["0,5×", "1×", "1,5×", "2×"]:
+		_playback_picker.add_item(label)
+	_playback_picker.item_selected.connect(_on_playback_speed_selected)
+	_playback_picker.select(1)
+	_movement.set_presentation_speed(1.0)
+	row.add_child(_playback_picker)
+	_simulation_speed_picker = OptionButton.new()
+	_simulation_speed_picker.custom_minimum_size = Vector2(100.0, 34.0)
+	for label in ["Tempo 0,5×", "Tempo 1×", "Tempo 2×", "Tempo 5×", "Tempo 10×"]:
+		_simulation_speed_picker.add_item(label)
+	_simulation_speed_picker.select(1)
+	_simulation_speed_picker.item_selected.connect(func(index: int):
+		var speeds := [0.5, 1.0, 2.0, 5.0, 10.0]
+		if index >= 0 and index < speeds.size() and _observatory != null:
+			_observatory.call("set_simulation_speed", speeds[index])
+	)
+	_simulation_speed_picker.tooltip_text = "Meta de ritmo virtual: 1 dia em 4 h, 2 h, 1 h, 24 min ou 12 min. A caminhada física e latência podem tornar o dia real mais longo; fisiologia e relógio continuam autoritativos."
+	row.add_child(_simulation_speed_picker)
+	_rest_acceleration_button = _add_button(row, "⏩ Repouso ×10", _toggle_rest_acceleration)
+	_rest_acceleration_button.toggle_mode = true
+	_rest_acceleration_button.tooltip_text = "Acelerar somente atividades passivas: repouso até 10×. Volta ao ritmo selecionado quando terminarem."
+	_presentation_mode_picker = OptionButton.new()
+	_presentation_mode_picker.custom_minimum_size = Vector2(105.0, 34.0)
+	_presentation_mode_picker.add_item("Ao vivo")
+	_presentation_mode_picker.add_item("Acelerada")
+	_presentation_mode_picker.item_selected.connect(_on_presentation_mode_selected)
+	_presentation_mode_picker.tooltip_text = "Ao vivo aplica contrapressão pela fila visual; acelerada não espera a reprodução."
+	row.add_child(_presentation_mode_picker)
+	_playback_pause_button = _add_button(row, "Ⅱ", _toggle_presentation_pause)
+	_playback_pause_button.tooltip_text = "Pausa a apresentação. Em modo ao vivo, a contrapressão também aguarda a fila; use Pausar existência para pausar explicitamente a cognição."
 	var observatory_button := _add_button(row, "◉", func(): _observatory.call("toggle_panel"))
 	observatory_button.tooltip_text = "Mostrar ou ocultar Observatório · F8"
 	var diagnostics_button := _add_button(row, "⋯", func(): _toggle_diagnostics())
@@ -446,6 +509,33 @@ func _layout_runtime_toolbar() -> void:
 func _on_runtime_camera_selected(index: int) -> void:
 	if index >= 0 and index < CAMERA_CONTROLLER_SCRIPT.MODES.size():
 		set_camera_mode(CAMERA_CONTROLLER_SCRIPT.MODES[index])
+
+func _on_playback_speed_selected(index: int) -> void:
+	var speeds := [0.5, 1.0, 1.5, 2.0]
+	if index >= 0 and index < speeds.size():
+		_movement.set_presentation_speed(float(speeds[index]))
+
+func _on_presentation_mode_selected(index: int) -> void:
+	if _observatory != null and _observatory.has_method("set_presentation_mode"):
+		_observatory.call("set_presentation_mode", "live" if index == 0 else "accelerated")
+
+func _toggle_rest_acceleration() -> void:
+	if _observatory != null:
+		_observatory.call("set_passive_activity_acceleration", _rest_acceleration_button.button_pressed)
+
+func _toggle_presentation_pause() -> void:
+	_presentation_paused = not _presentation_paused
+	_movement.set_presentation_paused(_presentation_paused)
+	_playback_pause_button.text = "▶" if _presentation_paused else "Ⅱ"
+	_playback_pause_button.tooltip_text = "Retomar apresentação visual" if _presentation_paused else "Pausar somente a apresentação visual"
+
+func _on_visual_playback_changed(state: String, pending: int) -> void:
+	if _connection_badge == null:
+		return
+	var suffix := " · apresentação %s (%d)" % [state, pending] if pending > 0 else ""
+	_connection_badge.text = _connection_text + suffix
+	if _observatory != null and _observatory.has_method("set_visual_playback_status"):
+		_observatory.call("set_visual_playback_status", state, pending)
 
 func _toggle_diagnostics() -> void:
 	_diagnostics_visible = not _diagnostics_visible
@@ -587,16 +677,30 @@ func _on_camera_mode_changed(mode: StringName, label: String) -> void:
 func _on_observatory_snapshot(snapshot: Dictionary) -> void:
 	var display_snapshot := snapshot.duplicate(true)
 	display_snapshot["_stream_sequence"] = int(_live_adapter.get_diagnostics().get("last_sequence", -1))
+	var speeds := [0.5, 1.0, 2.0, 5.0, 10.0]
+	var selected_speed := speeds.find(float(snapshot.get("selected_simulation_speed", 1.0)))
+	if _simulation_speed_picker != null and selected_speed >= 0:
+		_simulation_speed_picker.select(selected_speed)
+	if _rest_acceleration_button != null:
+		_rest_acceleration_button.set_pressed_no_signal(bool(snapshot.get("passive_activity_acceleration", false)))
+	if _presentation_mode_picker != null:
+		_presentation_mode_picker.select(0 if snapshot.get("presentation_mode", "live") == "live" else 1)
 	_observatory.call("consume_snapshot", display_snapshot)
 
 func _on_observatory_event(event: Dictionary) -> void:
+	if str(event.get("event_type", "")) == "presentation.mode" and _presentation_mode_picker != null:
+		var event_payload: Dictionary = event.get("payload", {}) if event.get("payload") is Dictionary else {}
+		_presentation_mode_picker.select(0 if event_payload.get("mode", "live") == "live" else 1)
 	_observatory.call("consume_event", event)
 
 func _on_observatory_diagnostics(state: Dictionary) -> void:
 	var sync_state := str(state.get("sync_state", "desconectado"))
-	_observatory.call("set_connection_status", _friendly_sync_state(sync_state))
+	_connection_text = _friendly_sync_state(sync_state)
+	_observatory.call("set_connection_status", _connection_text)
 	if _connection_badge != null:
-		_connection_badge.text = str(state.get("error", "")) if not str(state.get("error", "")).is_empty() else _friendly_sync_state(sync_state)
+		_connection_badge.text = str(state.get("error", "")) if not str(state.get("error", "")).is_empty() else _connection_text
+		_on_visual_playback_changed(str(_movement.get_visual_playback_diagnostics().get("state", "ociosa")),
+			int(_movement.get_visual_playback_diagnostics().get("pending_actions", 0)))
 
 func _friendly_sync_state(value: String) -> String:
 	var labels := {

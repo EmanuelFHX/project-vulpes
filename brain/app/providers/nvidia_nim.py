@@ -58,6 +58,7 @@ class NvidiaNimProvider:
         self.last_reasoning_content_present: bool | None = None
         self.last_sanitized_final_response_excerpt: str | None = None
         self.last_error_type: str | None = None
+        self.last_error_stage: str | None = None
         self.used_fallback = False
 
     async def complete(self, prompt: str) -> ModelFinalResponse:
@@ -73,20 +74,23 @@ class NvidiaNimProvider:
         self.last_reasoning_content_present = None
         self.last_sanitized_final_response_excerpt = None
         self.last_error_type = None
+        self.last_error_stage = None
         self.used_fallback = False
         api_key = self._settings.nvidia_api_key
         assert api_key is not None  # Garantido por _validate_configuration.
 
+        timeout = self.request_timeout_seconds
+        http_timeout = httpx.Timeout(timeout, connect=min(timeout, 10.0))
         http_client = httpx.AsyncClient(
             transport=self._test_transport,
-            timeout=self._settings.nvidia_timeout_seconds,
+            timeout=http_timeout,
             follow_redirects=False,
             trust_env=False,
         )
         client = AsyncOpenAI(
             api_key=api_key.get_secret_value(),
             base_url=self._base_url,
-            timeout=self._settings.nvidia_timeout_seconds,
+            timeout=http_timeout,
             max_retries=0,
             http_client=http_client,
         )
@@ -105,6 +109,19 @@ class NvidiaNimProvider:
                 )
             except OpenAIError as exc:
                 self.last_error_type = type(exc).__name__
+                cause = exc.__cause__ or exc.__context__
+                while cause is not None:
+                    if isinstance(cause, httpx.ConnectTimeout):
+                        self.last_error_stage = "connect"
+                    elif isinstance(cause, httpx.ReadTimeout):
+                        self.last_error_stage = "read"
+                    elif isinstance(cause, httpx.WriteTimeout):
+                        self.last_error_stage = "write"
+                    elif isinstance(cause, httpx.PoolTimeout):
+                        self.last_error_stage = "pool"
+                    if self.last_error_stage is not None:
+                        break
+                    cause = cause.__cause__ or cause.__context__
                 logger.warning("Falha NVIDIA NIM (tipo=%s).", type(exc).__name__)
                 raise ProviderRequestError("A requisição ao NVIDIA NIM falhou.") from None
             finally:
@@ -145,7 +162,8 @@ class NvidiaNimProvider:
                     if not isinstance(value, str) or not value.strip():
                         raise ValueError("legacy_envelope_final_response_invalid")
                     final_text = value
-                elif {"objective", "action", "operational_rationale"}.issubset(parsed):
+                elif ("strategy" in parsed or
+                      {"objective", "action", "operational_rationale"}.issubset(parsed)):
                     final_text = json.dumps(parsed, ensure_ascii=False, separators=(",", ":"))
                 else:
                     self.last_validation_error_type = "MissingRequiredDecisionFields"
@@ -183,6 +201,10 @@ class NvidiaNimProvider:
     @property
     def base_url(self) -> str:
         return self._base_url
+
+    @property
+    def request_timeout_seconds(self) -> float:
+        return self._settings.nvidia_timeout_seconds
 
     def validate_configuration(self) -> None:
         """Performs a no-network preflight without returning credential contents."""
@@ -226,4 +248,4 @@ def _sanitize_final_excerpt(content: str, api_key: str | None) -> str:
     content = re.sub(r"nvapi-[A-Za-z0-9_-]+", "[redacted]", content)
     if api_key:
         content = content.replace(api_key, "[redacted]")
-    return content[:256]
+    return content[:2048]

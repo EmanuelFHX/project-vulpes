@@ -12,7 +12,7 @@ from app.memory.sqlite_store import SQLiteMemoryStore
 from app.memory.sqlite_store import PersistentRealBudgetExceeded
 from app.providers.admission import _reserved_provider_call
 from app.providers.base import AIProvider, RealExecutionBlocked
-from app.providers.nvidia_nim import NvidiaNimProvider
+from app.providers.nvidia_nim import NvidiaNimProvider, ProviderRequestError
 from app.schemas.contracts import ModelFinalResponse
 
 
@@ -33,6 +33,7 @@ class PersistentRealOperationScope:
     max_actions: int
     max_consecutive_failures: int = 5
     max_concurrent_operations: int = 1
+    request_timeout_seconds: float = 60.0
 
     @property
     def experiment_id(self) -> str:
@@ -49,6 +50,7 @@ class PersistentRealOperationScope:
         data = asdict(self)
         data["scope_json"] = json.dumps(data, sort_keys=True, separators=(",", ":"))
         data["scope_hash"] = hashlib.sha256(data["scope_json"].encode()).hexdigest()
+        data.pop("request_timeout_seconds")
         return data
 
 
@@ -86,7 +88,7 @@ class PersistentRealNimProvider:
             "last_latency_ms": None, "last_token_usage": None, "last_finish_reason": None,
             "last_validation_error_type": None, "last_validation_fields": [],
             "last_response_length": None, "last_reasoning_content_present": None,
-            "last_sanitized_final_response_excerpt": None,
+            "last_sanitized_final_response_excerpt": None, "last_error_stage": None,
             "last_error_type": None, "used_fallback": False,
         }.items():
             setattr(self._provider, name, value)
@@ -109,14 +111,27 @@ class PersistentRealNimProvider:
             self.last_limit_reason = exc.limit
             raise RealExecutionBlocked("Persistent real operation budget exhausted before provider transport.") from None
         self.last_limit_reason = None
+        request_deadline = asyncio.timeout(min(remaining, self._provider.request_timeout_seconds + 0.25))
         try:
             with _reserved_provider_call(
                 experiment_id=self.operation_id, session_id=self._store.session_id,
                 execution_owner=self.operation_id, ordinal=ordinal,
                 model=self.model, base_url=self.base_url,
             ):
-                async with asyncio.timeout(min(remaining, 60.0)):
+                # A short grace lets the HTTP client classify its timeout before the hard wall.
+                async with request_deadline:
                     response = await self._provider.complete(prompt)
+        except Exception as exc:
+            deadline_expired = request_deadline.expired()
+            await self._store.finish_persistent_real_call(
+                self.operation_id, ordinal, outcome="failed", reported_tokens=None,
+            )
+            # SDKs may translate cancellation at the hard deadline into APIConnectionError.
+            if deadline_expired:
+                self._provider.last_error_type = "RequestDeadlineExceeded"
+                self._provider.last_error_stage = "overall_request"
+                raise ProviderRequestError("O prazo total da requisição ao NVIDIA NIM foi excedido.") from None
+            raise exc
         except BaseException:
             await self._store.finish_persistent_real_call(
                 self.operation_id, ordinal, outcome="failed", reported_tokens=None,

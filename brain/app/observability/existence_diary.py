@@ -47,8 +47,7 @@ async def existence_diary(
         DiaryEntry(
             session_id=session_id, source="cycle", source_id=str(cycle.cycle_id),
             occurred_at=cycle.completed_at or cycle.started_at, tick=cycle.perception_tick,
-            text=(f"Ciclo {cycle.status}: {cycle.action_kind or 'sem ação registrada'}"
-                  f"{f' — {cycle.objective}' if cycle.objective else ''}"),
+            text=_cycle_diary_text(cycle),
             evidence={"status": cycle.status, "action_kind": cycle.action_kind,
                       "result_status": cycle.result_status},
             day=cycle_days.get(str(cycle.cycle_id)),
@@ -117,6 +116,32 @@ async def existence_diary(
 def _format_time(time_us: int) -> str:
     seconds = time_us // 1_000_000
     return f"{seconds // 3600:02d}:{seconds % 3600 // 60:02d}:{seconds % 60:02d}"
+
+
+def _cycle_diary_text(cycle: Any) -> str:
+    action = cycle.action_kind
+    result = cycle.result_status
+    if result == "succeeded":
+        return {
+            "approach": "A raposa concluiu um deslocamento.",
+            "observe": "A raposa observou o ambiente.",
+            "inspect": "A raposa concluiu uma investigação.",
+            "eat": "A raposa concluiu uma alimentação.",
+            "drink": "A raposa concluiu uma hidratação.",
+            "rest": "A raposa concluiu um período de descanso.",
+            "wait": "A raposa aguardou por um intervalo.",
+        }.get(action, "A atividade foi concluída.")
+    if result in {"rejected", "failed", "interrupted"}:
+        return {
+            "rejected": "A ação solicitada não foi executada.",
+            "failed": "A ação foi interrompida antes da conclusão.",
+            "interrupted": "A ação foi interrompida.",
+        }[result]
+    if cycle.status == "invalid_response":
+        return "A decisão recebida não passou pela validação."
+    if cycle.status == "provider_error":
+        return "Não foi possível obter uma decisão do provedor."
+    return "Um ciclo cognitivo foi encerrado sem ação confirmada."
 
 
 def _diary_sort_key(item: DiaryEntry) -> tuple[Any, ...]:

@@ -5,6 +5,7 @@ from unittest.mock import AsyncMock
 from types import SimpleNamespace
 
 import pytest
+from uuid import uuid4
 
 from app.experiments.persistent_world3d import DEFAULT_SCENARIO, PersistentWorld3DRuntime
 from app.memory.sqlite_store import MemoryStoreError
@@ -12,6 +13,98 @@ from app.live.events import LiveEventHub
 from app.providers.offline_policy import OfflinePolicyProvider
 from app.schemas.contracts import ModelFinalResponse
 from app.simulation.biology_v2 import BiologyStateV2
+from app.schemas.contracts import WorldPosition
+from app.perception.sensor import distance_between
+
+
+@pytest.mark.parametrize(("strategy", "target_id", "expected_action"), [
+    ("explore", None, "approach"),
+    ("observe", None, "observe"),
+    ("investigate", "rock-01", "inspect"),
+    ("seek_water", "water-01", "drink"),
+    ("seek_food", "food-01", "eat"),
+    ("return_known", "known-place", "approach"),
+    ("rest", None, "rest"),
+    ("reconsider", None, "observe"),
+])
+def test_high_level_strategies_resolve_only_to_authorized_options(strategy, target_id, expected_action):
+    from app.cognition.models import CognitiveDecision
+    from app.cognition.orchestrator import _resolve_high_level_decision
+
+    options = [
+        {"kind": "observe", "heading_degrees": 0, "scan": True, "scan_rank": 0, "available": True},
+        {"kind": "inspect", "target": {"object_id": "rock-01"}, "available": True},
+        {"kind": "drink", "target": {"object_id": "water-01"}, "available": True},
+        {"kind": "eat", "target": {"object_id": "food-01"}, "available": True},
+        {"kind": "approach", "position": {"x": 2.0, "y": 1.0},
+         "memory_object_id": "known-place", "remembered": True, "available": True},
+        {"kind": "rest", "available": True},
+        {"kind": "approach", "position": {"x": 3.0, "y": 0.0},
+         "exploration": True, "exploration_rank": 0,
+         "exploration_direction_degrees": 0, "available": True},
+    ]
+    decision = CognitiveDecision(strategy=strategy, target_id=target_id)
+    resolved, plan = _resolve_high_level_decision(
+        decision, options=options, tick=0, provider_id="offline-test",
+        cycle_id=uuid4(), goal_kind=None, fox_heading_degrees=0,
+        visible_resources=[
+            {"object_id": "water-01", "type": "water", "available": True},
+            {"object_id": "food-01", "type": "food", "available": True},
+        ],
+    )
+    assert resolved.action.kind == expected_action
+    if strategy == "explore":
+        assert plan is not None and plan.max_actions == 3
+    elif strategy == "rest":
+        assert plan is not None and plan.max_actions == 8
+        assert all(step.action == "rest" for step in plan.actions)
+        assert "critical_goal_changed" in plan.actions[0].interruption_criteria
+    else:
+        assert plan is None
+
+
+def test_high_level_strategy_cannot_invent_a_target():
+    from app.cognition.models import CognitiveDecision
+    from app.cognition.orchestrator import StrategicPlanValidationError, _resolve_high_level_decision
+
+    with pytest.raises(StrategicPlanValidationError, match="strategy-has-no-authorized-action"):
+        _resolve_high_level_decision(
+            CognitiveDecision(strategy="investigate", target_id="hidden-target"),
+            options=[], tick=0, provider_id="offline-test", cycle_id=uuid4(),
+            goal_kind=None, fox_heading_degrees=0, visible_resources=[],
+        )
+
+
+def test_explicit_observation_direction_is_not_silently_replaced():
+    from app.cognition.models import CognitiveDecision
+    from app.cognition.orchestrator import StrategicPlanValidationError, _resolve_high_level_decision
+
+    with pytest.raises(StrategicPlanValidationError, match="observation-direction-not-authorized"):
+        _resolve_high_level_decision(
+            CognitiveDecision(strategy="observe", direction_degrees=91),
+            options=[{"kind": "observe", "heading_degrees": 0, "scan": True, "available": True}],
+            tick=0, provider_id="offline-test", cycle_id=uuid4(),
+            goal_kind=None, fox_heading_degrees=0, visible_resources=[],
+        )
+
+
+@pytest.mark.asyncio
+async def test_real_ecosystem_has_no_functional_object_in_sensor_range_at_operation_position(tmp_path: Path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "perception-range.sqlite3")
+    try:
+        fox = runtime.world._objects["fox-01"]
+        fox.position = WorldPosition(x=0, y=-3)
+        fox.heading_degrees = -135
+        perception = runtime.world.perceive()
+        distances = [
+            distance_between(fox.position, item.interaction_position or item.position)
+            for object_id, item in runtime.world._objects.items()
+            if object_id != "fox-01"
+        ]
+        assert perception.visible_objects == []
+        assert min(distances) > runtime.world.sensor_max_distance_m
+    finally:
+        await runtime.close()
 
 
 @pytest.mark.asyncio
@@ -61,6 +154,41 @@ async def test_snapshot_keeps_events_published_during_capture_after_its_boundary
         assert snapshot["last_sequence"] == 0
         assert hub.last_sequence(runtime.session_id) == 1
         assert queue.get_nowait().sequence == 1
+    finally:
+        await runtime.close()
+
+
+def test_configurable_existence_speed_matches_requested_virtual_day_scale():
+    from app.experiments.persistent_world3d import SIMULATION_SPEED_RATES
+
+    expected_real_seconds_per_day = {0.5: 14_400, 1.0: 7_200, 2.0: 3_600, 5.0: 1_440, 10.0: 720}
+    for speed, virtual_seconds_per_real_second in SIMULATION_SPEED_RATES.items():
+        assert 86_400 / virtual_seconds_per_real_second == expected_real_seconds_per_day[speed]
+
+
+@pytest.mark.asyncio
+async def test_presentation_mode_event_is_published_only_when_value_changes(tmp_path: Path):
+    published: list[tuple[str, dict[str, object]]] = []
+    runtime = await PersistentWorld3DRuntime.create(
+        tmp_path / "presentation-mode-change.sqlite3",
+        event_publisher=lambda _session, kind, payload: published.append((kind, payload)),
+    )
+    try:
+        runtime.update_presentation(presentation_mode="live")
+        runtime.update_presentation(presentation_mode="accelerated")
+        runtime.update_presentation(presentation_mode="accelerated")
+        mode_events = [payload for kind, payload in published if kind == "presentation.mode"]
+        assert mode_events == [{"mode": "accelerated"}]
+    finally:
+        await runtime.close()
+
+
+@pytest.mark.asyncio
+async def test_runtime_rejects_boolean_as_simulation_speed(tmp_path: Path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "invalid-speed.sqlite3")
+    try:
+        with pytest.raises(ValueError, match="simulation_speed"):
+            await runtime.run(cycles=1, timeout_seconds=1, simulation_speed=True)
     finally:
         await runtime.close()
 
@@ -213,8 +341,10 @@ async def test_strategic_plan_executes_across_resume_without_another_provider_ca
         "action": first,
         "operational_rationale": "Plano curto de validação offline.",
         "hypothesis": None,
-        "plan": [{"action": first, "preconditions": ["observação permitida"]},
-                 {"action": second, "preconditions": ["agente ativo"]}],
+        # Regressão do formato emitido na terceira operação real: etapa espelhando
+        # o objeto action diretamente, sem envelope aninhado.
+        "plan": [{**first, "preconditions": ["observação permitida"]},
+                 {**second, "preconditions": ["agente ativo"]}],
     }))
     provider = SimpleNamespace(provider_id="test.plan", complete=AsyncMock(return_value=completion))
     runtime.orchestrator.provider = provider
@@ -246,6 +376,213 @@ async def test_strategic_plan_executes_across_resume_without_another_provider_ca
     assert second_run["snapshot"]["strategic_plan"]["status"] == "completed"
     assert resumed_provider.complete.await_count == 0
     await resumed.close()
+
+
+@pytest.mark.asyncio
+async def test_continuous_rest_commits_minute_intervals_and_resumes_without_new_actions(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+):
+    import app.cognition.orchestrator as orchestrator_module
+
+    monkeypatch.setattr(orchestrator_module, "CONTINUOUS_REST_DURATION_US", 240_000_000)
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "persistent-rest-plan.sqlite3")
+    runtime.world._biology_v2 = BiologyStateV2(**(runtime.world._biology_v2.to_dict() | {"energy": 20.0}))
+    decision = ModelFinalResponse(final_response=json.dumps({
+        "strategy": "rest", "objective": "Recuperar energia",
+        "declared_intention": "Quero descansar até recuperar forças.",
+        "operational_rationale": "Pausa solicitada pela estratégia.",
+    }))
+    provider = SimpleNamespace(provider_id="test.rest", complete=AsyncMock(return_value=decision))
+    runtime.orchestrator.provider = provider
+    resumed = None
+    progress_events = 0
+
+    def pause_after_two_rest_commits(session_id: str, event_type: str, payload: dict[str, object]) -> None:
+        nonlocal progress_events
+        if event_type == "activity.progress":
+            progress_events += 1
+            if progress_events == 2:
+                runtime._stop.set()
+
+    runtime.event_publisher = pause_after_two_rest_commits
+    runtime.orchestrator.event_publisher = pause_after_two_rest_commits
+    try:
+        first = await runtime.run(cycles=1, timeout_seconds=10, simulation_speed=10)
+        plan = first["snapshot"]["strategic_plan"]
+        assert plan is not None and plan["status"] == "active" and plan["index"] == 0
+        assert len(plan["actions"]) == 1 and plan["declared_intention"] == "Quero descansar até recuperar forças."
+        assert first["snapshot"]["active_activity"]["elapsed_simulation_microseconds"] == 120_000_000
+        assert first["snapshot"]["simulation_time"]["elapsed_simulation_microseconds"] == 120_000_000
+        assert first["cycles_completed"] == 1
+        budget_before_resume = await runtime.memory.persistent_cycle_budget()
+        energy_after_pause = runtime.world._biology_v2.energy
+        session_id = runtime.session_id
+        await runtime.close()
+        resumed = await PersistentWorld3DRuntime.resume(tmp_path / "persistent-rest-plan.sqlite3", session_id)
+        resumed_provider = SimpleNamespace(
+            provider_id="test.no-reinference",
+            complete=AsyncMock(side_effect=AssertionError("provider called during active rest plan")),
+        )
+        resumed.orchestrator.provider = resumed_provider
+        followup = await resumed.run(cycles=1, timeout_seconds=5, simulation_speed=10)
+        assert followup["snapshot"]["strategic_plan"]["status"] == "completed"
+        assert followup["snapshot"]["simulation_time"]["elapsed_simulation_microseconds"] == 240_000_000
+        assert followup["snapshot"]["biology"]["energy"] > energy_after_pause
+        assert await resumed.memory.persistent_cycle_budget() == budget_before_resume
+        events = await resumed.memory.recent_existence_lifecycle_events(limit=10)
+        rest_steps = [event for event in events if event["kind"] == "rest_progress"]
+        assert len(rest_steps) == 4
+        assert all(event["duration_us"] <= 60_000_000 for event in rest_steps)
+        assert provider.complete.await_count == 1 and resumed_provider.complete.await_count == 0
+        explore = ModelFinalResponse(final_response=json.dumps({
+            "strategy": "explore", "objective": "Conhecer uma nova região",
+            "declared_intention": "Quero seguir explorando.",
+        }))
+        resumed_provider.complete.side_effect = None
+        resumed_provider.complete.return_value = explore
+        position_before = followup["snapshot"]["fox_position"]
+        movement = await resumed.run(cycles=1, timeout_seconds=5, simulation_speed=10)
+        assert movement["last_cycle_completed"]["action_kind"] == "approach"
+        assert movement["snapshot"]["fox_position"] != position_before
+    finally:
+        if resumed is not None:
+            await resumed.close()
+        else:
+            await runtime.close()
+
+
+@pytest.mark.asyncio
+async def test_passive_rest_acceleration_is_temporary_and_finishes_at_energy_target(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+):
+    import app.cognition.orchestrator as orchestrator_module
+
+    monkeypatch.setattr(orchestrator_module, "CONTINUOUS_REST_DURATION_US", 8 * 60 * 60 * 1_000_000)
+    events: list[tuple[str, dict[str, object]]] = []
+    runtime = await PersistentWorld3DRuntime.create(
+        tmp_path / "rest-acceleration.sqlite3",
+        event_publisher=lambda _session, kind, payload: events.append((kind, payload)),
+    )
+    runtime.world._biology_v2 = BiologyStateV2(
+        **(runtime.world._biology_v2.to_dict() | {"energy": 79.95})
+    )
+    decision = ModelFinalResponse(final_response=json.dumps({
+        "strategy": "rest", "objective": "Recuperar energia",
+        "declared_intention": "Quero repousar até recuperar energia suficiente.",
+    }))
+    provider = SimpleNamespace(provider_id="test.rest-acceleration", complete=AsyncMock(return_value=decision))
+    runtime.orchestrator.provider = provider
+    try:
+        result = await runtime.run(
+            cycles=1, timeout_seconds=5, simulation_speed=1.0,
+            passive_activity_acceleration=True,
+        )
+        snapshot = result["snapshot"]
+        assert snapshot["strategic_plan"]["status"] == "completed"
+        assert snapshot["biology"]["energy"] >= 80.0
+        assert snapshot["simulation_time"]["elapsed_simulation_microseconds"] < 60_000_000
+        assert provider.complete.await_count == 1
+        time_scales = [payload for kind, payload in events if kind == "presentation.time_scale"]
+        assert any(item["simulation_speed"] == 10.0 and item["passive_activity_active"] for item in time_scales)
+        assert time_scales[-1]["simulation_speed"] == 1.0
+        assert time_scales[-1]["selected_simulation_speed"] == 1.0
+    finally:
+        await runtime.close()
+
+
+def test_rest_physiology_is_invariant_to_sixty_second_subdivision():
+    from app.simulation.biology_v2 import BiologyActionV2, apply_action_v2
+
+    initial = BiologyStateV2(health=40, energy=63, hunger=89.9, thirst=89.8)
+    whole = apply_action_v2(initial, BiologyActionV2("single-rest", "rest", 1), 3_600_000_000)
+    divided_state = initial
+    for index in range(60):
+        divided_state = apply_action_v2(
+            divided_state, BiologyActionV2(f"rest-{index}", "rest", index + 1), 60_000_000,
+        ).state_after
+    for field in ("health", "energy", "hunger", "thirst"):
+        assert getattr(divided_state, field) == pytest.approx(getattr(whole.state_after, field), abs=1e-9)
+    assert divided_state.critical_duration_us == whole.state_after.critical_duration_us
+
+
+def test_plan_step_flat_provider_shape_normalizes_but_keeps_strict_validation():
+    from pydantic import ValidationError
+
+    from app.cognition.models import ProposedPlanStep
+
+    flat = ProposedPlanStep.model_validate({"kind": "observe", "parameters": {"heading_degrees": -45}})
+    nested = ProposedPlanStep.model_validate({"action": {"kind": "observe", "parameters": {"heading_degrees": -45}}})
+    assert flat.action == nested.action
+    with pytest.raises(ValidationError):
+        ProposedPlanStep.model_validate({"kind": "observe", "parameters": {}, "unexpected": True})
+    with pytest.raises(ValidationError):
+        ProposedPlanStep.model_validate({
+            "kind": "observe", "parameters": {}, "action": {"kind": "wait", "parameters": {}}
+        })
+
+
+@pytest.mark.parametrize(("kind", "parameters"), [
+    ("observe", {"heading_degrees": 0}),
+    ("inspect", {"target": {"object_id": "perceived-object"}}),
+    ("approach", {"position": {"x": 3, "y": 0}}),
+    ("wait", {"ticks": 1}),
+    ("drink", {"target": {"object_id": "perceived-water"}}),
+    ("eat", {"target": {"object_id": "perceived-food"}}),
+    ("rest", {"ticks": 1}),
+])
+def test_flat_plan_steps_cover_supported_actions_and_still_require_authorized_options(kind, parameters):
+    from app.cognition.models import ProposedPlanStep
+    from app.cognition.orchestrator import _decision_action_is_available
+    from app.schemas.contracts import ACTION_REQUEST_ADAPTER
+
+    step = ProposedPlanStep.model_validate({"kind": kind, "parameters": parameters})
+    ACTION_REQUEST_ADAPTER.validate_python({"kind": step.action.kind, "parameters": step.action.parameters})
+    available = {"available": True, "kind": kind, **parameters}
+    assert _decision_action_is_available(kind, parameters, [available])
+    assert not _decision_action_is_available(kind, parameters, [])
+
+
+@pytest.mark.parametrize(("failure", "expected_code"), [
+    ("first_step", "plan-first-step-mismatch"),
+    ("unauthorized_future", "plan-step-not-authorized"),
+    ("unobserved_resource", "plan-resource-not-observed"),
+])
+def test_strategic_plan_rejections_keep_specific_safe_reason_code(failure, expected_code):
+    from uuid import uuid4
+
+    from app.cognition.models import CognitiveDecision
+    from app.cognition.orchestrator import StrategicPlanValidationError, _build_strategic_plan
+
+    observe_zero = {"kind": "observe", "parameters": {"heading_degrees": 0}}
+    observe_45 = {"kind": "observe", "parameters": {"heading_degrees": 45}}
+    drink = {"kind": "drink", "parameters": {"target": {"object_id": "perceived-water"}}}
+    options = [
+        {"available": True, "kind": "observe", "target": None, "position": None,
+         "memory_object_id": None, "heading_degrees": 0},
+        {"available": True, "kind": "observe", "target": None, "position": None,
+         "memory_object_id": None, "heading_degrees": 45},
+    ]
+    visible_resources = []
+    if failure == "first_step":
+        action, steps = observe_zero, [observe_45]
+    elif failure == "unauthorized_future":
+        action, steps = observe_zero, [observe_zero, observe_45]
+        options = options[:1]
+    else:
+        action, steps = drink, [drink]
+        options = [{"available": True, "kind": "drink", "target": {"object_id": "perceived-water"},
+                    "position": None, "memory_object_id": None, "heading_degrees": None}]
+
+    decision = CognitiveDecision(
+        objective="Explorar a percepção atual", action=action,
+        operational_rationale="A decisão considera as informações disponíveis.", plan=steps,
+    )
+    with pytest.raises(StrategicPlanValidationError) as error:
+        _build_strategic_plan(
+            decision, tick=1, options=options, provider_id="mock", cycle_id=uuid4(),
+            goal_kind=None, visible_resources=visible_resources,
+        )
+    assert str(error.value) == expected_code
 
 
 @pytest.mark.asyncio
@@ -295,6 +632,91 @@ async def test_v3_movement_applies_authoritative_physiology_and_checkpoint(tmp_p
     finally:
         if not runtime._closed:
             await runtime.close()
+
+
+@pytest.mark.asyncio
+async def test_high_level_exploration_executes_bounded_steps_and_discovers_visible_entity(tmp_path: Path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "strategic-exploration.sqlite3")
+    calls = []
+
+    class StrategicProvider:
+        provider_id = "offline.strategic-exploration"
+
+        async def complete(self, prompt: str):
+            context = json.loads(prompt.partition("CONTEXTO:")[2].lstrip())
+            calls.append(context)
+            if len(calls) == 1:
+                assert context["perception"]["visible_objects"] == []
+                assert "food-berries-01" not in prompt
+                assert 0 in context["exploration_directions_degrees"]
+                payload = {"strategy": "explore", "direction_degrees": 0,
+                           "declared_intention": "Quero conhecer melhor o entorno."}
+            else:
+                assert any(item["object_ref"]["object_id"] == "food-berries-01"
+                           for item in context["perception"]["visible_objects"])
+                payload = {"strategy": "observe", "direction_degrees": 0,
+                           "declared_intention": "Quero observar o que percebi."}
+            return ModelFinalResponse(final_response=json.dumps(payload))
+
+    runtime.orchestrator.provider = StrategicProvider()
+    try:
+        first_three = await runtime.run(cycles=3, timeout_seconds=15)
+        assert first_three["cycles_completed"] == 3
+        assert len(calls) == 1
+        cycles = await runtime.memory.list_cognitive_cycles(limit=3, session_id=runtime.session_id)
+        assert [cycle.action_kind for cycle in cycles] == ["approach"] * 3
+        assert first_three["snapshot"]["fox_position"]["x"] >= 8.9
+        assert any(item["object_id"] == "food-berries-01"
+                   for item in first_three["snapshot"]["spatial"]["known_places"])
+
+        fourth = await runtime.run(cycles=1, timeout_seconds=15)
+        assert fourth["cycles_completed"] == 1
+        assert len(calls) == 2
+        assert fourth["last_cycle_completed"]["action_kind"] == "observe"
+        assert fourth["last_cycle_completed"]["declared_intention"] == "Quero observar o que percebi."
+        plan = await runtime.memory.current_strategic_plan()
+        assert plan["provenance"]["strategy"] == "explore"
+        assert plan["actions_executed"] == 3
+    finally:
+        await runtime.close()
+
+
+@pytest.mark.asyncio
+async def test_invalid_strategic_direction_persists_bounded_diagnostics_without_action(tmp_path: Path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "invalid-strategy.sqlite3")
+    runtime.orchestrator.execute_fallback_on_error = False
+
+    class InvalidStrategyProvider:
+        provider_id = "offline.invalid-strategy"
+        operation_id = "offline-operation-fixture"
+        last_sanitized_final_response_excerpt = '{"strategy":"explore","direction_degrees":91}'
+        last_finish_reason = "stop"
+        last_token_usage = {"prompt_tokens": 10, "completion_tokens": 8, "total_tokens": 18}
+
+        async def complete(self, prompt: str):
+            return ModelFinalResponse(final_response=json.dumps({
+                "strategy": "explore", "direction_degrees": 91,
+            }))
+
+    runtime.orchestrator.provider = InvalidStrategyProvider()
+    try:
+        before = await runtime.snapshot()
+        result = await runtime.run(cycles=1, timeout_seconds=10)
+        cycle = result["last_cycle_completed"]
+        assert cycle["status"] == "invalid_response"
+        assert cycle["action_kind"] is None
+        assert result["snapshot"]["tick"] == before["tick"]
+        diagnostics = cycle["decision_diagnostics"]
+        assert diagnostics["contract_version"] == "strategic-choice-v1"
+        assert diagnostics["prompt_version"] == "persistent-world-strategy-v3"
+        assert diagnostics["operation_id"] == "offline-operation-fixture"
+        assert diagnostics["rule_violated"] == "exploration-direction-not-authorized"
+        assert diagnostics["rejected_decision"]["direction_degrees"] == 91
+        assert diagnostics["authorized_options"]
+        assert "food-berries-01" not in json.dumps(diagnostics["authorized_options"])
+        assert diagnostics["sanitized_final_response"]
+    finally:
+        await runtime.close()
 
 
 @pytest.mark.asyncio
@@ -386,7 +808,8 @@ async def test_unavailable_persisted_plan_step_is_interrupted_before_provider_re
 
 @pytest.mark.asyncio
 async def test_invalid_future_plan_step_does_not_execute_selected_action(tmp_path: Path):
-    runtime = await PersistentWorld3DRuntime.create(tmp_path / "invalid-plan.sqlite3")
+    database = tmp_path / "invalid-plan.sqlite3"
+    runtime = await PersistentWorld3DRuntime.create(database)
     initial_tick = runtime.world.perceive().tick
     observe = {"kind": "observe", "parameters": {}}
     hidden_approach = {"kind": "approach", "parameters": {"target": {"object_id": "hidden"}}}
@@ -394,16 +817,68 @@ async def test_invalid_future_plan_step_does_not_execute_selected_action(tmp_pat
         "objective": "Proposta inválida", "action": observe,
         "operational_rationale": "A segunda etapa usa alvo não perceptível.",
         "hypothesis": None,
-        "plan": [{"action": observe}, {"action": hidden_approach}],
+        "plan": [observe, hidden_approach],
     }))
     provider = SimpleNamespace(provider_id="test.invalid-plan", complete=AsyncMock(return_value=response))
     runtime.orchestrator.provider = provider
 
     result = await runtime.run(cycles=1, timeout_seconds=10)
     assert result["last_cycle_completed"]["status"] == "invalid_response"
+    assert result["last_cycle_completed"]["result_error"] == (
+        "Uma etapa do plano não estava autorizada pela percepção atual; nenhuma ação foi executada."
+    )
+    assert result["last_cycle_completed"]["validation_reason_code"] == "plan-step-not-authorized"
     assert result["last_cycle_completed"]["action_kind"] is None
     assert result["snapshot"]["tick"] == initial_tick
     assert result["snapshot"]["strategic_plan"] is None
+    session_id = runtime.session_id
+    await runtime.close()
+    resumed = await PersistentWorld3DRuntime.resume(database, session_id)
+    assert (await resumed.snapshot())["last_cycle_completed"]["validation_reason_code"] == "plan-step-not-authorized"
+    await resumed.close()
+
+
+@pytest.mark.asyncio
+async def test_plan_rejection_diagnostics_do_not_leak_to_next_cycle_through_provider_proxy(tmp_path: Path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "provider-diagnostics.sqlite3")
+    observe = {"kind": "observe", "parameters": {"heading_degrees": 0}}
+    invalid = ModelFinalResponse(final_response=json.dumps({
+        "objective": "Explorar o entorno", "action": observe,
+        "operational_rationale": "A etapa seguinte excede a percepção atual.",
+        "plan": [observe, {"kind": "approach", "parameters": {"target": {"object_id": "hidden"}}}],
+    }))
+    valid = ModelFinalResponse(final_response=json.dumps({
+        "objective": "Observar outra direção", "action": {"kind": "observe", "parameters": {"heading_degrees": 45}},
+        "operational_rationale": "A direção atual pode mostrar outra parte do entorno.",
+    }))
+
+    class ProviderProxy:
+        provider_id = "test.provider-proxy"
+
+        def __init__(self):
+            self._provider = SimpleNamespace(last_validation_error_type=None, last_validation_fields=[])
+            self.responses = iter([invalid, valid])
+
+        def __getattr__(self, name):
+            return getattr(self._provider, name, None)
+
+        def bind_cycle(self, _cycle_id):
+            self._provider.last_validation_error_type = None
+            self._provider.last_validation_fields = []
+
+        async def complete(self, _prompt):
+            return next(self.responses)
+
+        async def mark_decision_invalid(self, **_kwargs):
+            return None
+
+    runtime.orchestrator.provider = ProviderProxy()
+    result = await runtime.run(cycles=2, timeout_seconds=10)
+    cycles = await runtime.memory.list_cognitive_cycles(limit=2, session_id=runtime.session_id)
+    latest = next(item for item in cycles if item.status == "completed")
+    assert result["last_cycle_completed"]["result_status"] == "succeeded"
+    assert latest.validation_error_type is None
+    assert latest.validation_reason_code is None
     await runtime.close()
 
 
@@ -571,6 +1046,20 @@ async def test_offline_policy_recovers_energy_before_attempting_forbidden_moveme
     }
     decision = json.loads((await provider.complete("CONTEXTO:\n" + json.dumps(context))).final_response)
     assert decision["action"]["kind"] == "rest"
+
+
+@pytest.mark.asyncio
+async def test_offline_policy_uses_continuous_rest_strategy_for_v3():
+    provider = OfflinePolicyProvider()
+    context = {
+        "perception": {"biology": {"energy": 0, "life_contract_version": 1}, "resources": []},
+        "motivations": [{"kind": "rest", "critical": True, "priority": 50,
+                         "score": 50, "intensity": 100}],
+        "available_actions": [{"kind": "rest", "available": True}],
+    }
+    decision = json.loads((await provider.complete("CONTEXTO:\n" + json.dumps(context))).final_response)
+    assert decision["strategy"] == "rest"
+    assert "action" not in decision and "plan" not in decision
 
 
 @pytest.mark.asyncio

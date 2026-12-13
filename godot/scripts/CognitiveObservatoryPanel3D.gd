@@ -18,9 +18,19 @@ var _session_id := ""
 var _base_url := ""
 var _authorization_header := ""
 var _runtime_mode := ""
+var _connection_status := "Aguardando conexão"
+var _visual_playback_status := ""
+var _presentation_mode := "live"
+var _simulation_speed := 1.0
+var _passive_activity_acceleration := false
+var _presentation_waiting := false
+var _inference_state := ""
+var _inference_started_msec := 0
+var _inference_error_stage := ""
 var _poll_elapsed := 0.0
 var _request_busy := false
 var _request_kind := "history"
+var _pending_controls: Array[Dictionary] = []
 var _diagnostics_visible := false
 var _collapsed := false
 var _hidden_by_user := false
@@ -31,6 +41,7 @@ var _resize_origin_width := 0.0
 var _resizing := false
 var _payload: Dictionary = {}
 var _live_event: Dictionary = {}
+var _activity_progress: Dictionary = {}
 var _latest_snapshot_sequence := -1
 
 var _panel: PanelContainer
@@ -78,6 +89,8 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	if _inference_state == "running":
+		_refresh_operation_status()
 	if _session_id.is_empty() or _hidden_by_user or _request_busy:
 		return
 	_poll_elapsed += delta
@@ -120,7 +133,33 @@ func request_resume() -> void:
 	if _runtime_mode != "offline":
 		set_connection_status("Retomada real requer nova autorização no terminal")
 		return
-	_request_control("/v1/existences/%s/runs" % _session_id, JSON.stringify({"cycles": 25, "timeout_seconds": 300}))
+	_request_control("/v1/existences/%s/runs" % _session_id, JSON.stringify({
+		"cycles": 25, "timeout_seconds": 3600, "presentation_mode": _presentation_mode,
+		"simulation_speed": _simulation_speed,
+		"passive_activity_acceleration": _passive_activity_acceleration,
+	}))
+
+
+func set_presentation_mode(mode: String) -> void:
+	if mode in ["live", "accelerated"]:
+		_presentation_mode = mode
+		_send_presentation_update()
+
+func set_simulation_speed(speed: float) -> void:
+	if speed in [0.5, 1.0, 2.0, 5.0, 10.0]:
+		_simulation_speed = speed
+		_send_presentation_update()
+
+func set_passive_activity_acceleration(enabled: bool) -> void:
+	_passive_activity_acceleration = enabled
+	_send_presentation_update()
+
+func _send_presentation_update() -> void:
+	_request_control("/v1/existences/%s/presentation" % _session_id, JSON.stringify({
+		"presentation_mode": _presentation_mode,
+		"simulation_speed": _simulation_speed,
+		"passive_activity_acceleration": _passive_activity_acceleration,
+	}))
 
 
 func request_interrupt() -> void:
@@ -137,10 +176,12 @@ func request_interrupt() -> void:
 
 
 func consume_snapshot(snapshot: Dictionary) -> void:
+	var authoritative_snapshot: Dictionary = snapshot.get("snapshot", snapshot) if snapshot.get("snapshot", snapshot) is Dictionary else {}
 	if snapshot.get("snapshot") is Dictionary:
 		_payload = snapshot.duplicate(true)
 	else:
 		_payload["snapshot"] = snapshot.duplicate(true)
+	_activity_progress = authoritative_snapshot.get("active_activity", {}).duplicate(true) if authoritative_snapshot.get("active_activity") is Dictionary else {}
 	var sequence := int(snapshot.get("_stream_sequence", snapshot.get("sequence", -1)))
 	if sequence >= 0:
 		_latest_snapshot_sequence = maxi(_latest_snapshot_sequence, sequence)
@@ -163,13 +204,41 @@ func consume_event(event: Dictionary) -> void:
 	if sequence >= 0 and sequence <= _latest_snapshot_sequence:
 		return
 	_live_event = event.duplicate(true)
+	var event_payload: Dictionary = event.get("payload", {}) if event.get("payload") is Dictionary else {}
+	var event_type := str(event.get("event_type", ""))
+	if event_type == "cognition.inference.started":
+		_inference_state = "running"
+		_inference_started_msec = Time.get_ticks_msec()
+		_inference_error_stage = ""
+	elif event_type == "cognition.inference.finished":
+		_inference_state = "response_received" if event_payload.get("status") == "response_received" else str(event_payload.get("status", "provider_error"))
+		_inference_error_stage = str(event_payload.get("error_stage", ""))
+	elif event_type == "presentation.mode":
+		var mode := str(event_payload.get("mode", "live"))
+		if mode in ["live", "accelerated"]:
+			_presentation_mode = mode
+	elif event_type == "presentation.backpressure":
+		_presentation_waiting = bool(event_payload.get("waiting", false))
+	elif event_type == "presentation.time_scale":
+		if _activity_progress.get("kind") == "rest":
+			_activity_progress["simulation_speed"] = float(event_payload.get("simulation_speed", _simulation_speed))
+			_activity_progress["virtual_seconds_per_real_second"] = float(event_payload.get("virtual_seconds_per_real_second", 12.0))
+	elif event_type == "activity.progress":
+		_activity_progress = event_payload.duplicate(true)
+	elif event_type in ["activity.completed", "activity.interrupted"]:
+		_activity_progress = event_payload.duplicate(true)
+		_activity_progress["status"] = "completed" if event_type == "activity.completed" else "interrupted"
 	_refresh_display()
 
 
 func set_connection_status(status: String) -> void:
-	if is_instance_valid(_status_label):
-		var mode_prefix := "Offline" if _runtime_mode == "offline" else "IA supervisionada" if _runtime_mode == "real" else ""
-		_status_label.text = "%s · %s" % [mode_prefix, status] if not mode_prefix.is_empty() else status
+	_connection_status = status
+	_refresh_operation_status()
+
+func set_visual_playback_status(state: String, pending: int) -> void:
+	var label := "Apresentação pausada" if state == "pausada" else "Mundo reproduzindo" if state == "reproduzindo" else "Mundo apresentando ações"
+	_visual_playback_status = "%s (%d pendentes)" % [label, pending] if pending > 0 else ""
+	_refresh_operation_status()
 
 
 func set_diagnostics_visible(visible: bool) -> void:
@@ -228,6 +297,8 @@ func _build_interface() -> void:
 
 	_status_label = Label.new()
 	_status_label.text = "Aguardando conexão"
+	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status_label.add_theme_color_override("font_color", GREEN)
 	_status_label.add_theme_font_size_override("font_size", 12)
 	column.add_child(_status_label)
@@ -393,7 +464,9 @@ func _layout_panel() -> void:
 	_resize_grip.offset_left = -width - 15.0
 	_resize_grip.offset_right = -width - 3.0
 	for button in _tabs.get_children():
-		button.add_theme_font_size_override("font_size", 10 if viewport.x < 1450.0 else 11)
+		var full_tab_name := str(button.tooltip_text)
+		button.text = str({"Pensamentos": "Pens.", "Memórias": "Mem.", "Descobertas": "Desc.", "Diário": "Diário", "Perfil": "Perfil"}.get(full_tab_name, full_tab_name)) if viewport.x < 400.0 else full_tab_name
+		button.add_theme_font_size_override("font_size", 9 if viewport.x < 400.0 else 10 if viewport.x < 1450.0 else 11)
 	_apply_tab_styles()
 
 
@@ -408,11 +481,24 @@ func _request_history() -> void:
 		_request_busy = false
 		set_connection_status("Falha ao iniciar consulta")
 		_diagnostics_label.text = "Erro HTTPRequest: %s" % error
+		call_deferred("_flush_pending_control")
 
 
 func _request_control(path: String, body: String) -> void:
-	if _request_busy or _session_id.is_empty() or _base_url.is_empty() or _authorization_header.is_empty():
+	if _session_id.is_empty() or _base_url.is_empty() or _authorization_header.is_empty():
 		return
+	if _request_busy:
+		if path.ends_with("/presentation"):
+			for index in range(_pending_controls.size() - 1, -1, -1):
+				if str(_pending_controls[index].get("path", "")).ends_with("/presentation"):
+					_pending_controls[index] = {"path": path, "body": body}
+					return
+		_pending_controls.append({"path": path, "body": body})
+		return
+	_send_control_now(path, body)
+
+
+func _send_control_now(path: String, body: String) -> void:
 	var headers := PackedStringArray([_authorization_header])
 	if not body.is_empty():
 		headers.append("Content-Type: application/json")
@@ -422,6 +508,14 @@ func _request_control(path: String, body: String) -> void:
 	if error != OK:
 		_request_busy = false
 		set_connection_status("Não foi possível enviar o controle")
+		call_deferred("_flush_pending_control")
+
+
+func _flush_pending_control() -> void:
+	if _request_busy or _pending_controls.is_empty():
+		return
+	var next: Dictionary = _pending_controls.pop_front()
+	_send_control_now(str(next.get("path", "")), str(next.get("body", "")))
 
 
 func _on_request_completed(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
@@ -429,10 +523,12 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 	if result != HTTPRequest.RESULT_SUCCESS or response_code < 200 or response_code >= 300:
 		set_connection_status("Sem conexão · HTTP %d" % response_code)
 		_diagnostics_label.text = "Resultado HTTPRequest: %d · código HTTP: %d" % [result, response_code]
+		call_deferred("_flush_pending_control")
 		return
 	var parsed: Variant = JSON.parse_string(body.get_string_from_utf8())
 	if not parsed is Dictionary:
 		set_connection_status("Resposta inválida")
+		call_deferred("_flush_pending_control")
 		return
 	if _request_kind == "control":
 		if parsed.has("biology"):
@@ -441,10 +537,13 @@ func _on_request_completed(result: int, response_code: int, _headers: PackedStri
 			set_connection_status("Controle · %s" % _friendly_status(parsed.get("status", "")))
 		_poll_elapsed = POLL_INTERVAL
 		_request_kind = "history"
+		call_deferred("_flush_pending_control")
 		return
 	consume_snapshot(parsed)
 	set_connection_status("Conectado · histórico atualizado")
+	_refresh_operation_status()
 	_diagnostics_label.text = "Consulta histórica · HTTP %d" % response_code
+	call_deferred("_flush_pending_control")
 
 
 func _refresh_display() -> void:
@@ -470,6 +569,17 @@ func _refresh_display() -> void:
 		var goal: Variant = snapshot.get("active_goal", snapshot.get("current_goal", ""))
 		activity = goal.get("objective", "") if goal is Dictionary else goal
 	var activity_text := _optional_string(activity)
+	if _activity_progress.get("status") == "in_progress" and _activity_progress.get("kind") == "rest":
+		var energy := float(_activity_progress.get("energy_current", levels.get("energy", 0.0)))
+		var target := float(_activity_progress.get("energy_target", energy))
+		var progress_value: Variant = _activity_progress.get("energy_progress")
+		var progress := "recuperação não registrada" if not (progress_value is int or progress_value is float) else "recuperação %.0f%%" % (clampf(float(progress_value), 0.0, 1.0) * 100.0)
+		var speed := float(_activity_progress.get("simulation_speed", snapshot.get("simulation_speed", _simulation_speed)))
+		activity_text = "Repouso · transcorrido %s · até %s · Energia %.1f/%.1f%% · %s · %.1f×" % [
+			_format_virtual_duration(int(_activity_progress.get("elapsed_simulation_microseconds", 0))),
+			_format_virtual_duration(int(_activity_progress.get("total_simulation_microseconds", 0))),
+			energy, target, progress, speed,
+		]
 	_activity_label.text = "Atividade · %s" % (_friendly_action(activity_text) if not activity_text.is_empty() else "Não informada")
 	var clock: Dictionary = snapshot.get("simulation_time", {}) if snapshot.get("simulation_time") is Dictionary else {}
 	_time_label.text = "Dia %s · %s" % [str(clock.get("day", "—")), _friendly_time(clock)]
@@ -482,6 +592,100 @@ func _refresh_display() -> void:
 	_thought_flow.visible = showing_thoughts
 	_content_label.visible = not showing_thoughts
 	_diagnostics_label.visible = _diagnostics_visible
+	_refresh_operation_status()
+
+
+func _refresh_operation_status() -> void:
+	if not is_instance_valid(_status_label):
+		return
+	var snapshot: Dictionary = _payload.get("snapshot", {}) if _payload.get("snapshot") is Dictionary else {}
+	var operation: Dictionary = snapshot.get("real_operation", {}) if snapshot.get("real_operation") is Dictionary else {}
+	var cycles: Array = _payload.get("cycles", []) if _payload.get("cycles") is Array else []
+	var latest: Dictionary = cycles.back() if not cycles.is_empty() and cycles.back() is Dictionary else {}
+	var live_data: Variant = _live_event.get("payload", _live_event.get("data", _live_event))
+	if live_data is Dictionary and live_data.has("status"):
+		latest = live_data
+	var operation_status := str(operation.get("status", snapshot.get("operation_status", ""))).to_lower()
+	var cycle_status := str(latest.get("status", "")).to_lower()
+	var detail := "Conectado · aguardando execução cognitiva"
+	if operation_status == "failed":
+		var failure := _friendly_cycle_failure(latest)
+		detail = "Conectado · operação encerrada" + (": " + failure.trim_suffix("; nenhuma ação foi executada.") if not failure.is_empty() else " após falhas")
+	elif operation_status == "limit_reached":
+		var limit_reason := "limite operacional"
+		if str(latest.get("result_error_code", "")) == "simulation_time_limit":
+			limit_reason = "tempo simulado disponível insuficiente para a próxima ação"
+		elif int(operation.get("max_actions", 0)) > 0 and int(operation.get("actions_reserved", 0)) >= int(operation.get("max_actions", 0)):
+			limit_reason = "limite de ações"
+		elif int(operation.get("max_calls", 0)) > 0 and int(operation.get("calls_reserved", 0)) >= int(operation.get("max_calls", 0)):
+			limit_reason = "limite de inferências"
+		elif int(operation.get("max_tokens", 0)) > 0 and int(operation.get("tokens_reserved", 0)) >= int(operation.get("max_tokens", 0)):
+			limit_reason = "limite de tokens"
+		detail = "Operação encerrada · %s atingido" % limit_reason
+	elif operation_status == "budget_exhausted":
+		detail = "Operação encerrada · orçamento esgotado"
+	elif operation_status == "interrupted":
+		detail = "Operação interrompida"
+	elif operation_status == "paused":
+		detail = "Operação pausada"
+	elif operation_status == "completed":
+		detail = "Operação concluída"
+	elif operation_status == "cancelled":
+		detail = "Operação cancelada"
+	elif cycle_status == "invalid_response":
+		detail = "Decisão rejeitada · execução continua" if operation_status == "running" else "Última decisão rejeitada"
+	elif cycle_status == "provider_error":
+		detail = "Falha do provedor · operação ativa" if operation_status == "running" else "Falha do provedor"
+	elif cycle_status == "budget_exhausted":
+		detail = "Limite de tempo simulado atingido" if str(latest.get("result_error_code", "")) == "simulation_time_limit" else "Orçamento encerrado"
+	elif cycle_status == "interrupted":
+		detail = "Operação interrompida"
+	elif cycle_status == "paused":
+		detail = "Operação pausada"
+	elif cycle_status in ["started", "execution_started"]:
+		detail = "Decisão em andamento" if cycle_status == "started" else "Executando plano"
+	elif operation_status == "running":
+		detail = "Execução cognitiva ativa"
+	if operation_status == "running":
+		if _inference_state == "running":
+			var elapsed := maxi(0, int((Time.get_ticks_msec() - _inference_started_msec) / 1000))
+			detail = "Aguardando decisão da IA · %02d:%02d" % [elapsed / 60, elapsed % 60]
+		elif _inference_state == "response_received":
+			detail = "Resposta recebida · validando decisão"
+		elif _inference_state == "provider_error":
+			var phase := _friendly_inference_stage(_inference_error_stage)
+			detail = "Tempo limite da %s excedido · nenhuma ação executada" % phase if not _inference_error_stage.is_empty() else "Provedor indisponível · nenhuma ação executada"
+		elif _inference_state == "blocked":
+			detail = "Inferência bloqueada pelos limites da operação"
+		elif _inference_state == "interrupted":
+			detail = "Inferência interrompida"
+	if operation_status == "running" and _presentation_waiting:
+		detail = "Aguardando a fila visual; próximo ciclo cognitivo em espera"
+	var connection := _connection_status
+	if connection.begins_with("Conectado ·") or connection == "sincronizado":
+		connection = "Conectado"
+	var status_parts := PackedStringArray()
+	if _runtime_mode == "offline":
+		status_parts.append("Offline")
+	elif _runtime_mode == "real":
+		status_parts.append("IA supervisionada")
+	status_parts.append("Observação ao vivo" if _presentation_mode == "live" else "Simulação acelerada")
+	if not connection.is_empty():
+		status_parts.append(connection)
+	if not _visual_playback_status.is_empty():
+		status_parts.append(_visual_playback_status)
+	var existence_status := str(snapshot.get("status", "")).to_lower()
+	if existence_status == "active":
+		status_parts.append("Existência ativa")
+	elif existence_status == "closed":
+		status_parts.append("Existência encerrada")
+	status_parts.append(detail)
+	_status_label.text = " · ".join(status_parts)
+
+
+func _friendly_inference_stage(stage: String) -> String:
+	return {"connect": "conexão", "read": "leitura", "write": "envio",
+		"pool": "conexão disponível", "overall_request": "requisição"}.get(stage, "requisição")
 
 
 func _refresh_intent(snapshot: Dictionary, cycles: Array) -> void:
@@ -490,16 +694,18 @@ func _refresh_intent(snapshot: Dictionary, cycles: Array) -> void:
 	if live_data is Dictionary and (live_data.has("operational_rationale") or live_data.has("objective")):
 		latest = live_data
 	var intention := _optional_string(latest.get("declared_intention", ""))
+	var plan: Variant = snapshot.get("strategic_plan", {})
+	if intention.is_empty() and plan is Dictionary and plan.get("status", "") == "active":
+		intention = _optional_string(plan.get("declared_intention", ""))
 	if intention.is_empty():
 		intention = "Relato natural não disponível na política offline." if _runtime_mode == "offline" else "Aguardando relato declarado."
 	_intention_label.text = intention
-	_intention_label.add_theme_color_override("font_color", TEXT_COLOR if latest.has("declared_intention") else MUTED_COLOR)
+	_intention_label.add_theme_color_override("font_color", TEXT_COLOR if not intention.is_empty() and (latest.has("declared_intention") or plan is Dictionary and plan.get("status", "") == "active") else MUTED_COLOR)
 	var active_goal: Variant = snapshot.get("active_goal", snapshot.get("current_goal", {}))
 	var objective := _optional_string(active_goal.get("objective", "")) if active_goal is Dictionary else _optional_string(active_goal)
 	if objective.is_empty():
 		objective = _optional_string(latest.get("objective", ""))
 	_objective_label.text = "Objetivo · %s" % objective if not objective.is_empty() else "Sem objetivo ativo informado"
-	var plan: Variant = snapshot.get("strategic_plan", {})
 	if plan is Dictionary and not plan.is_empty():
 		_strategy_label.text = "Plano · %s · %s" % [_friendly_text(plan.get("objective", "")), _friendly_status(plan.get("status", ""))]
 	else:
@@ -528,22 +734,23 @@ func _render_thought_flow(cycles: Array) -> void:
 		if _optional_string(action).is_empty() and cycle.get("action") is Dictionary:
 			action = cycle["action"].get("kind", "")
 		var result := _optional_string(cycle.get("result_status", ""))
+		var failure := _friendly_cycle_failure(cycle)
 		var plan_id := _optional_string(cycle.get("strategic_plan_id", cycle.get("plan_id", "")))
-		var key := "%s|%s|%s|%s|%s" % [intention, rationale, _optional_string(action), result, plan_id]
+		var key := "%s|%s|%s|%s|%s|%s" % [intention, rationale, _optional_string(action), result, failure, plan_id]
 		var time := _short_virtual_time(cycle.get("simulation_time", {}))
 		if not groups.is_empty() and groups.back()["key"] == key:
 			groups.back()["count"] += 1
 			groups.back()["oldest_time"] = time
 		else:
 			groups.append({"key": key, "count": 1, "intention": intention, "rationale": rationale, "action": action,
-				"result": result, "newest_time": time, "oldest_time": time})
+				"result": result, "failure": failure, "newest_time": time, "oldest_time": time})
 	for group in groups:
 		var time_range := str(group["newest_time"])
 		if group["oldest_time"] != group["newest_time"]:
 			time_range = "%s–%s" % [group["oldest_time"], group["newest_time"]]
 		var count := int(group["count"])
 		var rationale := str(group["rationale"])
-		if not (str(group["intention"]) == live_intention and group == groups.front()):
+		if live_intention.is_empty() or not (str(group["intention"]) == live_intention and group == groups.front()):
 			var intention := str(group["intention"])
 			var category := "Intenção declarada" if not intention.is_empty() else "Decisão offline" if _runtime_mode == "offline" else "Decisão"
 			var report := intention if not intention.is_empty() else _friendly_action(group["action"])
@@ -556,6 +763,8 @@ func _render_thought_flow(cycles: Array) -> void:
 		if not result.is_empty():
 			var confirmed := "%s · %s" % [_friendly_action(group["action"]), _friendly_status(result)]
 			_add_timeline_entry("Resultado confirmado", confirmed + (" · %d ações" % count if count > 1 else ""), {"time_of_day": time_range} if not time_range.is_empty() else {}, HEALTH)
+		if not str(group["failure"]).is_empty():
+			_add_timeline_entry("Decisão rejeitada", str(group["failure"]) + (" · %d tentativas" % count if count > 1 else ""), {"time_of_day": time_range} if not time_range.is_empty() else {}, ORANGE)
 	if _thought_flow.get_child_count() == 0:
 		var empty := Label.new()
 		empty.text = "O fluxo será preenchido quando houver decisões e resultados registrados."
@@ -913,6 +1122,47 @@ func _friendly_status(value: Variant) -> String:
 	return str(labels.get(raw.to_lower(), _friendly_text(value)))
 
 
+func _friendly_cycle_failure(cycle: Dictionary) -> String:
+	var reason_code := str(cycle.get("validation_reason_code", ""))
+	var plan_reasons := {
+		"exploration-direction-not-authorized": "A direção escolhida não estava entre as rotas seguras atuais.",
+		"exploration-route-unavailable": "Não havia rota exploratória autorizada neste estado.",
+		"strategy-has-no-authorized-action": "A estratégia não tinha uma ação compatível com a percepção atual.",
+		"observation-direction-not-authorized": "A direção pedida não estava entre as orientações de observação disponíveis.",
+		"plan-first-step-mismatch": "A primeira etapa do plano não corresponde à ação escolhida; nenhuma ação foi executada.",
+		"plan-step-not-authorized": "Uma etapa do plano não estava autorizada pela percepção atual; nenhuma ação foi executada.",
+		"plan-resource-not-observed": "O plano incluiu um recurso não observado como disponível; nenhuma ação foi executada.",
+	}
+	if plan_reasons.has(reason_code):
+		return str(plan_reasons[reason_code])
+	var error_message := str(cycle.get("result_error", ""))
+	if error_message.begins_with("Formato das etapas do plano incompatível"):
+		return error_message
+	if str(cycle.get("status", "")) == "invalid_response":
+		return "Decisão rejeitada pelo contrato; nenhuma ação foi executada."
+	if str(cycle.get("status", "")) == "provider_error":
+		if not error_message.is_empty():
+			return error_message
+		return "Falha do provedor; nenhuma ação foi executada."
+	var error_type := str(cycle.get("validation_error_type", ""))
+	if error_type == "CognitiveDecisionValidationError":
+		var fields: Variant = cycle.get("validation_fields", [])
+		if fields is Array:
+			for field in fields:
+				if str(field).begins_with("plan."):
+					return "Formato das etapas do plano incompatível; nenhuma ação foi executada."
+		return "A decisão não corresponde ao formato esperado; nenhuma ação foi executada."
+	if error_type == "StrategicPlanValidationError":
+		return "Plano incompatível com as opções percebidas; nenhuma ação foi executada."
+	if error_type == "ActionNotAvailable":
+		return "A ação solicitada não estava disponível; nenhuma ação foi executada."
+	if error_type == "ActionParametersValidationError":
+		return "Parâmetros da ação incompatíveis; nenhuma ação foi executada."
+	if str(cycle.get("status", "")) == "provider_error":
+		return "Falha de comunicação com o provedor; nenhuma ação foi executada."
+	return ""
+
+
 func _memory_type(value: Variant) -> String:
 	var labels := {"episodic": "Memória episódica", "semantic": "Memória semântica", "procedural": "Memória procedural", "spatial": "Memória espacial", "hypothesis": "Hipótese"}
 	var raw := str(value)
@@ -937,6 +1187,11 @@ func _friendly_time(value: Variant) -> String:
 		var seconds := int(float(value["time_of_day_microseconds"]) / day_length * 86400.0) % 86400
 		return "%02d:%02d:%02d" % [seconds / 3600, (seconds / 60) % 60, seconds % 60]
 	return "Horário virtual não informado"
+
+
+func _format_virtual_duration(duration_us: int) -> String:
+	var minutes := maxi(0, duration_us / 60_000_000)
+	return "%dh %02dmin" % [minutes / 60, minutes % 60] if minutes >= 60 else "%dmin" % minutes
 
 
 func _button(text_value: String) -> Button:

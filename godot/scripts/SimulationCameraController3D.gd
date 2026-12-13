@@ -34,6 +34,7 @@ func _ready() -> void:
 	_terrain = get_node_or_null(terrain_path) as Node3D
 	assert(_target != null and _camera != null, "Gerenciador requer alvo e Camera3D existentes")
 	_camera.make_current()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_camera.near = 0.05
 	var preview := _target.get_parent()
 	if preview.has_method("set_camera_mode"):
@@ -99,6 +100,8 @@ func _process(delta: float) -> void:
 			_camera.fov = 48.0
 
 func _unhandled_input(event: InputEvent) -> void:
+	var hovered := get_viewport().gui_get_hovered_control()
+	var pointer_over_ui := hovered != null
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode >= KEY_1 and event.keycode <= KEY_8:
 			_set_mode(MODES[event.keycode - KEY_1])
@@ -106,18 +109,20 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.keycode == KEY_R:
 			restore_defaults()
 			get_viewport().set_input_as_handled()
-		elif event.keycode == KEY_ESCAPE and _free_mouse_look:
+		elif event.keycode == KEY_ESCAPE:
 			_free_mouse_look = false
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			get_viewport().set_input_as_handled()
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_RIGHT:
-			_free_mouse_look = event.pressed
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _free_mouse_look else Input.MOUSE_MODE_VISIBLE
-			get_viewport().set_input_as_handled()
-		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
+			if not pointer_over_ui or not event.pressed:
+				_free_mouse_look = event.pressed
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _free_mouse_look else Input.MOUSE_MODE_VISIBLE
+				get_viewport().set_input_as_handled()
+		elif not pointer_over_ui and event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_adjust_zoom(0.88)
 			get_viewport().set_input_as_handled()
-		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		elif not pointer_over_ui and event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			_adjust_zoom(1.14)
 			get_viewport().set_input_as_handled()
 	if event is InputEventMouseMotion and _free_mouse_look:
@@ -170,6 +175,8 @@ func restore_defaults() -> void:
 func _set_mode(mode: StringName) -> void:
 	if not MODES.has(mode) or _camera == null:
 		return
+	_free_mouse_look = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_mode = mode
 	if _mode == &"estatica":
 		_static_position = _camera.global_position

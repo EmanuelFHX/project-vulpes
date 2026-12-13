@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     nvidia_api_key: SecretStr | None = None
     nvidia_base_url: str = "https://integrate.api.nvidia.com/v1"
     nvidia_model: str = "nvidia/nemotron-3-ultra-550b-a55b"
-    nvidia_timeout_seconds: float = 60.0
+    nvidia_timeout_seconds: float = Field(default=60.0, gt=0, le=3600)
     nvidia_max_tokens: int = Field(default=768, ge=1, le=2048)
     memory_db_path: Path = Field(
         default_factory=lambda: Path(__file__).resolve().parents[2]

@@ -396,6 +396,12 @@ class SimulationWorld:
         self, visited_positions: Sequence[WorldPosition] = (),
     ) -> list[WorldPosition]:
         """Offer safe first steps toward lightly observed frontiers, not hidden objects."""
+        return [waypoint for _, waypoint in self.exploration_options(visited_positions)[:3]]
+
+    def exploration_options(
+        self, visited_positions: Sequence[WorldPosition] = (),
+    ) -> list[tuple[int, WorldPosition]]:
+        """Return authorized frontier bearings and safe next steps, without target data."""
         if not self.can_exert:
             return []
         fox = self._objects[FOX_ID]
@@ -405,20 +411,17 @@ class SimulationWorld:
                 min(self._bounds.max_x - self._bounds.min_x,
                     self._bounds.max_y - self._bounds.min_y) * 0.4),
         )
-        options: dict[tuple[float, float], tuple[int, float, WorldPosition]] = {}
+        options: dict[tuple[float, float], tuple[int, float, int, WorldPosition]] = {}
         for degrees_ in range(-180, 180, 45):
             angle = math.radians(fox.heading_degrees + degrees_)
+            direction = round((fox.heading_degrees + degrees_) % 360) % 360
             frontier = WorldPosition(
                 x=fox.position.x + frontier_distance * math.cos(angle),
                 y=fox.position.y + frontier_distance * math.sin(angle),
             )
             if not self._bounds.contains(frontier):
                 continue
-            direct_step = WorldPosition(
-                x=fox.position.x + self.navigation_step_m * math.cos(angle),
-                y=fox.position.y + self.navigation_step_m * math.sin(angle),
-            )
-            step = direct_step if self._path_is_clear(fox.position, direct_step, None) else None
+            step = self._approach_step(frontier, None)
             if (step is None or step == fox.position
                     or not self._is_visible(step, None)):
                 continue
@@ -431,11 +434,11 @@ class SimulationWorld:
                 + (step.y - fox.position.y) * math.sin(math.radians(fox.heading_degrees))
             )
             key = (round(step.x, 3), round(step.y, 3))
-            option = (observed, -forward, step)
+            option = (observed, -forward, direction, step)
             if key not in options or option[:2] < options[key][:2]:
                 options[key] = option
         ranked = sorted(options.values(), key=lambda option: (option[0], option[1]))
-        return [option[2] for option in ranked[:3]]
+        return [(option[2], option[3]) for option in ranked]
 
     @staticmethod
     def _action_availability(
@@ -600,6 +603,35 @@ class SimulationWorld:
         payload = {"to": self._continuous_life.status.value,
                    "state": self._continuous_life.to_dict(), "artificial_stabilization": True}
         return payload
+
+    def advance_continuous_rest(self, duration_us: int, transition_id: str) -> dict[str, Any]:
+        """Advance one V3 rest interval; the runtime owns pacing and durable clock commit."""
+        if self._biology_v2 is None or self.physiology_contract_version != 3:
+            raise ValueError("progressive rest requires physiology V3")
+        if duration_us <= 0 or not transition_id:
+            raise ValueError("rest interval and transition identity are required")
+        action_uuid = uuid4()
+        action_id = str(action_uuid)
+        result = ActionExecutionResult(
+            action_id=action_uuid, status=ActionStatus.SUCCEEDED, state=self.perceive(),
+        )
+        self.apply_authoritative_biology_result(
+            result, kind="rest", action_id=action_id,
+            sequence=self._biology_v2.transition_sequence + 1,
+            duration_us=duration_us, distance_m=0.0,
+        )
+        state = self._biology_v2.to_dict()
+        event = self._record_event("rest.progress", None, {
+            "action_id": action_id, "transition_id": transition_id, "duration_us": duration_us,
+            "biology": state, "continuous_life": (
+                self._continuous_life.to_dict() if self._continuous_life is not None else None
+            ),
+        })
+        result.events.append(event)
+        result.state = self.perceive()
+        return {"state": state, "continuous_life": (
+            self._continuous_life.to_dict() if self._continuous_life is not None else None
+        ), "event": event.model_dump(mode="json")}
 
     def internal_snapshot(self) -> InternalWorldSnapshot:
         """Snapshot completo exclusivo para testes/depuração; nunca usado como percepção."""

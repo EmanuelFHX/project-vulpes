@@ -13,45 +13,31 @@ var _yaw := 0.0
 var _pitch := -0.35
 var _mouse_look := false
 var _follow_target: Node3D
-var _capture_requested := true
 
 func _ready() -> void:
 	if not follow_target_path.is_empty():
 		_follow_target = get_node_or_null(follow_target_path) as Node3D
 	rotation = Vector3(_pitch, _yaw, 0)
-	_mouse_look = true
-	# In F6 the game window can still be acquiring OS focus while _ready runs.
-	# Defer capture so that startup focus cannot discard the mouse mode change.
-	call_deferred("_capture_mouse")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_IN and _capture_requested and not follow_enabled:
-		call_deferred("_capture_mouse")
-
-func _capture_mouse() -> void:
-	if is_inside_tree() and _capture_requested and not follow_enabled:
-		_mouse_look = true
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
+	var hovered := get_viewport().gui_get_hovered_control()
+	var pointer_over_ui := hovered != null
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode == KEY_F:
 			follow_enabled = not follow_enabled
-			_capture_requested = not follow_enabled
 			if follow_enabled:
 				_mouse_look = false
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-			else:
-				call_deferred("_capture_mouse")
-		elif event.keycode == KEY_ESCAPE and _mouse_look:
+		elif event.keycode == KEY_ESCAPE:
 			_mouse_look = false
-			_capture_requested = false
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
-		follow_enabled = false
-		_capture_requested = true
-		_mouse_look = true
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			get_viewport().set_input_as_handled()
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT:
+		if not pointer_over_ui or not event.pressed:
+			_mouse_look = event.pressed
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _mouse_look else Input.MOUSE_MODE_VISIBLE
+			get_viewport().set_input_as_handled()
 	if event is InputEventMouseMotion and _mouse_look and not follow_enabled:
 		_yaw -= event.relative.x * mouse_sensitivity
 		_pitch = clampf(_pitch - event.relative.y * mouse_sensitivity, -1.45, 1.35)

@@ -74,9 +74,73 @@ def test_persistent_3d_existence_can_be_closed_and_resumed(tmp_path):
         with client.websocket_connect(f"/ws/sessions/{session_id}") as socket:
             event = socket.receive_json()
             assert event["event_type"] == "session.snapshot"
-            assert event["sequence"] == 0
+            assert event["sequence"] == 1  # resumed run publishes its selected time scale
             assert event["stream_epoch"] != first_stream_epoch
             assert event["event_id"] != first_snapshot_id
+
+
+def test_live_mode_backpressures_run_and_accelerated_mode_does_not(tmp_path):
+    app = create_app(database_path=tmp_path / "presentation-backpressure.sqlite3")
+    with _authorized_client(app, ("127.0.0.1", 45010)) as client:
+        created = client.post("/v1/existences")
+        session_id = created.json()["session_id"]
+        with client.websocket_connect(f"/ws/sessions/{session_id}") as socket:
+            assert socket.receive_json()["event_type"] == "session.snapshot"
+            socket.send_json({"type": "viewer.playback", "pending_actions": 1,
+                              "pending_virtual_microseconds": 3_600_000_000})
+
+            accelerated = client.post(
+                f"/v1/existences/{session_id}/runs",
+                json={"cycles": 1, "timeout_seconds": 20, "presentation_mode": "accelerated"},
+            )
+            assert accelerated.status_code == 200, accelerated.text
+            accelerated_id = accelerated.json()["operation_id"]
+            for _ in range(200):
+                accelerated_status = client.get(
+                    f"/v1/existences/{session_id}/runs/{accelerated_id}"
+                ).json()
+                if accelerated_status["status"] != "running":
+                    break
+                time.sleep(0.02)
+            assert accelerated_status["status"] == "completed"
+
+            live = client.post(
+                f"/v1/existences/{session_id}/runs",
+                json={"cycles": 1, "timeout_seconds": 20},
+            )
+            assert live.status_code == 200, live.text
+            live_id = live.json()["operation_id"]
+            time.sleep(0.3)
+            assert client.get(f"/v1/existences/{session_id}/runs/{live_id}").json()["status"] == "running"
+
+            socket.send_json({"type": "viewer.playback", "pending_actions": 0,
+                              "pending_virtual_microseconds": 0})
+            for _ in range(200):
+                live_status = client.get(f"/v1/existences/{session_id}/runs/{live_id}").json()
+                if live_status["status"] != "running":
+                    break
+                time.sleep(0.02)
+            assert live_status["status"] == "completed"
+
+
+def test_presentation_controls_require_auth_and_update_passive_speed(tmp_path):
+    app = create_app(database_path=tmp_path / "presentation-controls.sqlite3")
+    with _authorized_client(app, ("127.0.0.1", 45011)) as client:
+        session_id = client.post("/v1/existences").json()["session_id"]
+        client.headers.pop("Authorization")
+        assert client.post(
+            f"/v1/existences/{session_id}/presentation",
+            json={"simulation_speed": 5.0},
+        ).status_code == 401
+        client.headers["Authorization"] = f"Bearer {app.state.observatory_token}"
+        response = client.post(
+            f"/v1/existences/{session_id}/presentation",
+            json={"simulation_speed": 5.0, "passive_activity_acceleration": True},
+        )
+        assert response.status_code == 200, response.text
+        assert response.json()["selected_simulation_speed"] == 5.0
+        assert response.json()["passive_activity_acceleration"] is True
+
 
 
 def test_app_creates_and_resumes_v2_without_a_version_on_resume(tmp_path):

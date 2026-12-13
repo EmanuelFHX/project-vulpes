@@ -15,6 +15,11 @@ var auto_reconnect := false
 var was_open := false
 var awaiting_snapshot := true
 
+func send_playback_status(pending_actions: int, pending_virtual_microseconds: int = 0) -> void:
+	if peer.get_ready_state() == WebSocketPeer.STATE_OPEN:
+		peer.send_text(JSON.stringify({"type": "viewer.playback", "pending_actions": clampi(pending_actions, 0, 128),
+			"pending_virtual_microseconds": maxi(0, pending_virtual_microseconds)}))
+
 func connect_to_session(value: String, server_port := 8000) -> void:
 	auto_reconnect = true
 	session_id = value.strip_edges()

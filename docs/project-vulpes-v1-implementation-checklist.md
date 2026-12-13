@@ -2,11 +2,73 @@
 
 > Atualização 2026-12-04 — evolução cognitiva: 507 testes integrais aprovados após corrigir a regressão histórica E-003. Reserva interna, reconciliação de usage, contexto de planos, intenção declarada, fisiologia V3 e filtro de memórias foram validados offline. A existência real permanece intocada; zero chamadas NVIDIA. Consulte [relatório de evolução cognitiva](project-vulpes-v1-cognitive-evolution-2026-12-04.md). V1.0 segue parcial.
 
+> Atualização 2026-12-06 — confiabilidade cognitiva: a terceira operação real persistida teve cinco respostas `finish_reason=stop` com etapas planas incompatíveis com o schema de plano aninhado. O contrato normaliza os dois formatos e preserva a validação estrita; observabilidade e testes regressivos foram atualizados. Banco/ledger preservados; zero chamadas reais nesta correção. Ver [relatório](project-vulpes-v1-cognitive-reliability-2026-12-06.md). V1.0 continua parcial; nova operação exige autorização pessoal.
+
+### Continuação — controles de observação — 2026-12-07
+
+| Requisito | Estado | Evidência | Limitação |
+|---|---|---|---|
+| Cursor visível e interação da UI sem recaptura | IMPLEMENTADO | `FlyCamera3D` e `SimulationCameraController3D` usam somente eventos não tratados; clique esquerdo não captura; botão direito no cenário captura; soltura/Esc/troca de câmera liberam. Teste Godot headless `test_observation_mouse_controls.gd`. | Cliques/hover reais não observados nesta sessão por indisponibilidade do controle gráfico local. |
+| Controles de ritmo/repouso entregues sem perder requests | VALIDADO | Endpoint autenticado de apresentação, fila de controles do painel coalesce update de ritmo; testes Python/API e Godot cobrem update, auth e evento de modo sem echo request. | Requisições continuam locais ao loopback. |
+| Aceleração opcional de repouso e retorno à escala selecionada | VALIDADO | Toggle nativo “Repouso ×10”; backend aplica 10× apenas durante plano rest e volta ao ritmo selecionado ao terminar/interromper; commits <=60 s; retoma sem inferência extra; testes de runtime. | Sono ainda não existe; não habilitado. |
+| Progresso do descanso no Observatório | VALIDADO | Mostra transcorrido/máximo, energia atual/meta, progresso de recuperação se baseline existe e velocidade efetiva; horas/minutos explícitos. Plano legado sem baseline mostra que o valor não está registrado. | A meta/baseline ausentes do plano real antigo não são reconstruídas. |
+| Estado da existência real após operação 8 | VALIDADO | Banco V3 somente leitura, `integrity_check=ok`, checkpoint rev.88/tick50, posição (-44.548,-47.548), relógio dia2 00:44:36, repouso ativo há38min; operação 8 cancelada. | Sem escrita/execução; operação exige autorização pessoal para retomar. |
+| Verificação gráfica do mouse pelo operador | PENDENTE | Testes de código headless aprovados; revisão independente aprovada com ressalva. | Controle de desktop local indisponível; hover/scroll/uso real requer verificação na máquina. |
+
+Relatório: [controles de observação](project-vulpes-v1-observation-controls-2026-12-07.md). Suíte completa: **550 passed, 2.765 warnings**. Revisão independente aprovada com ressalvas. Banco real preservado, zero NVIDIA. V1.0 continua parcial.
+
+### Continuação — ritmo temporal natural — 2026-12-07
+
+| Requisito | Estado | Evidência | Limitação |
+|---|---|---|---|
+| Causa do avanço temporal da operação 7 | VALIDADO | 11 descansos = 11 h e 15 aproximações = 45 s; ação seguinte excederia o saldo virtual de 12 h por 45 s. Banco lido somente, integridade `ok`. | Análise histórica; banco não modificado. |
+| Escala virtual configurável 0,5×–10× | IMPLEMENTADO | Taxas backend 6/12/24/60/120 segundos virtuais por segundo de apresentação; snapshot e evento autoritativos. | Caminhada física e latência podem alongar o dia real. |
+| Contrapressão por duração no modo live | VALIDADO | WebSocket autenticado reporta ações e microssegundos pendentes; executor espera fila/duração zero, deadline/pausa/desconexão liberam. | Sem viewer recente, operação prossegue; aceleração pode acumular apresentação. |
+| Descanso persistente com intervalos <=60 s | VALIDADO | Plano `rest-progress-v1` persiste duração/alvo; cada commit coordena relógio, fisiologia, checkpoint e evento. Pausa/reinício retomam progresso sem novas inferências nem slots por intervalo; necessidade crítica/limite interrompem preservando progresso. Equivalência fisiológica 1h vs 60×60s. | Descanso validado; sono continua pendente. |
+| Evento legado sem trajetória A* | VALIDADO | Se `approach` legado omitir waypoints, viewer reconcilia a pose final autorizada e não inventa linha reta. Teste Godot de roteamento. | Versões legadas não fornecem caminho para reproduzir. |
+| Validação gráfica temporal desta continuação | VALIDADO | Godot integrado offline mostra repouso/head-low e progresso; dois commits de 60 s reais atravessaram 18:59→19:01, com mudança gradual medida em frames. Processo fechado/reaberto retomou o mesmo descanso. | Sem clipe deitado; outras escalas são metas de configuração, não medidas gráficas. |
+| Regressão integral após intervalos graduais | VALIDADO | 547 testes Python passaram; regressão Godot de roteamento, `compileall`, `pip check` e `git diff --check` passaram. | 2.747 warnings conhecidos; editor headless ainda emite erro ProgressDialog e encerramento gráfico relata texture GL leaks. |
+
+Relatório: [ritmo temporal natural](project-vulpes-v1-natural-time-2026-12-07.md). A seção histórica de contrapressão foi atualizada para substituir o watermark 8 pelo critério de fila/duração zeradas. Banco real V3 e ledgers preservados; nenhuma chamada NVIDIA.
+
+### Continuação — observação ao vivo — 2026-12-07
+
+| Requisito | Estado | Evidência | Limitação |
+|---|---|---|---|
+| Contrapressão entre backend e fila do Godot | VALIDADO | WebSocket autenticado aceita apenas telemetria de fila/duração; live espera a fila e duração pendentes zerarem, accelerated ignora gate. Testes cobrem duração, reconciliação e disconnect. | Sem telemetria recente, fail-open para não bloquear execução sem viewer. |
+| Separação live/acelerada e pausas | IMPLEMENTADO | Live é padrão; opção no toolbar entra no contrato da execução. Pausa visual explicitada e pausa cognitiva permanece separada. | Seleção acelerada pode produzir backlog e usar reconciliação de sobrecarga já existente. |
+| Observatório do backpressure | VALIDADO | Evento de espera aparece quando a fila visual atinge o watermark; execução gráfica offline e testes de integração cobrem o gate. | Profundidade vem do viewer autenticado e não é atestada contra cliente comprometido. |
+| Sessão integrada gráfica com fila drenada | VALIDADO | Launcher offline/Godot 4.4, 9 ciclos; capturas frame 00 e frame 01 3 s depois mostram movimento da cena e remoção do estado pendente. | Outra execução de 30 ciclos excedeu o timeout configurado em 180 s; reportada, não sucesso. |
+
+Relatório: [observação ao vivo](project-vulpes-v1-live-observation-2026-12-07.md). Estado V1.0 permanece parcial; nenhuma chamada real ou escrita em banco histórico.
+
+> Atualização 2026-12-06 — operação 4: dois planos de três observações concluídos (6 ações em 4 inferências); duas rejeições sem causa específica recuperável porque o histórico não persistiu o plano completo nem o reason code. Diagnóstico futuro, intenção do plano, contexto perceptivo de observações e status do Observatory receberam correções/testes offline. Nenhuma escrita deliberada no banco V3; zero chamadas reais. Ver relatório de confiabilidade cognitiva.
+
+> Validação desta continuação: 520 testes Python aprovados, `compileall`, `pip check`, `git diff --check` e teste headless de abas Godot aprovados. Revisão independente estática aprovada com ressalva de classificação genérica quando reserva de tokens falha antes de atingir o teto. Hash atual do banco foi anotado, mas difere do checkpoint anterior; não se declara identidade binária entre checkpoints. Sem escrita deliberada no banco e sem chamadas reais.
+
 > Atualização 2026-12-03: além da primeira operação falha, uma segunda terminou `limit_reached` por tokens reservados. Consulte [diagnóstico da segunda operação](project-vulpes-v1-second-real-operation-diagnosis.md). A existência e o ledger foram preservados. Correção offline do diagnóstico de esgotamento passou na suíte de 480 testes; próxima operação exige novo escopo e autorização pessoal.
 
-Este registro acompanha a missão V1 entre sessões. Estado indica evidência observável, não intenção. `VALIDADO` exige teste ou execução identificável; integração não demonstrada continua pendente. Última atualização: 2026-12-03.
+Este registro acompanha a missão V1 entre sessões. Estado indica evidência observável, não intenção. `VALIDADO` exige teste ou execução identificável; integração não demonstrada continua pendente. Última atualização: 2026-12-07.
 
 Legenda: **PENDENTE**, **EM IMPLEMENTAÇÃO**, **IMPLEMENTADO**, **VALIDADO**, **BLOQUEADO**.
+
+### Continuação — movimentação natural — 2026-12-07
+
+| Requisito | Estado | Evidência | Limitação |
+|---|---|---|---|
+| Ação de aproximação transporta segmentos realmente executados | VALIDADO | `action.completed.movement_path` deriva somente de eventos `approach`; teste Python verifica from/to | Só cobre segmentos reportados pelo backend |
+| Godot reproduz rota por waypoints sem sobrescrita por pose final | VALIDADO | Fila ordenada, conversão v2, validação por sampler; teste Godot confirma rota em curva de três segmentos, posição intermediária, heading final gradual, chegada e snapshot não elimina fila | Sem colisão individual de meshes decorativas |
+| Fila limitada e recuperação de sobrecarga | VALIDADO | Teto 128 ações pendentes (inclui a atual)/32 segmentos; teste cobre 1 em reprodução + 127 enfileiradas e reconcilia a próxima para pose autoritativa sem bloquear sync | Sobrecarga pode gerar salto visível, explicitado no diagnóstico |
+| Ritmo e estado de apresentação separados do tempo autoritativo | VALIDADO | 0,5×/1×/1,5×/2×; modo live limita ciclos ao backlog 8; acelerado ignora somente o gate; testes verificam pausa/retomada e separação temporal | Sem viewer/telemetria o gate libera; cliente autenticado pode reportar profundidade falsa |
+| Movimento contínuo no runtime gráfico integrado | VALIDADO | Launcher, backend local, Godot 4.4 e Observatório; 30 ciclos offline, 16 capturas sequenciais; quatro evidências no relatório | Política offline, não cognição real; vídeo não disponível |
+| Descanso | IMPLEMENTADO; VISUAL PARCIAL | `Idle_2_HeadLow` mantido 4 s; teste Godot verifica clipe | Modelo não tem clipe deitado; visual continua em pé |
+| Colapso/recuperação e câmera em GUI durante esta sessão | PENDENTE | Cobertura headless e códigos existentes | Não foram observados nesta sessão gráfica |
+| Diário amigável com horário virtual disponível | VALIDADO | Mapeia ação/resultados confirmados, preserva horário autoritativo opcional; teste do diário | Históricos sem hora virtual não são preenchidos |
+| Motivo da operação real 5 | VALIDADO | Banco em leitura: `exploration-direction-not-authorized`; `simulation_time_limit` bloqueou descanso de 1h com saldo 59m42s | Nenhuma reexecução/provider real |
+| Integridade da existência real | VALIDADO | `integrity_check=ok`; SHA-256 inicial e final iguais: `28cea742c857eb48d749701c1c9d012a6c0d703f5cb00a6563fdfc85d53c05df` | Sidecar SHM é temporário; banco não foi usado em runtime |
+| Revisão independente da movimentação | VALIDADO COM RESSALVAS | Estática, aprovada com ressalvas; identificou risco de descarte por snapshot/sobrecarga, sobrecarga recebeu reconciliação explícita | Revisor não executou testes nem recebeu caminho do DB da operação 5 |
+
+Suíte final desta continuação: **535 passed**, `compileall`, `pip check`, `git diff --check` e testes Godot de ações, abas e event routing aprovados. Relatório: [movimentação natural](project-vulpes-v1-natural-movement-2026-12-07.md). V1.0 continua parcial; zero chamadas NVIDIA.
 
 ## Base e preservação
 
@@ -60,7 +122,8 @@ Legenda: **PENDENTE**, **EM IMPLEMENTAÇÃO**, **IMPLEMENTADO**, **VALIDADO**, *
 |---|---|---|---|---|---|---|
 | F01 | VALIDADO | Contrato fisiológico versionado V2 usa duração simulada e preserva modelos históricos | Relógio, parâmetros aprovados | `brain/app/simulation/biology_v2.py`, `world.py`, `world3d.py`, runtime persistente | Testes puros, checkpoint V2, ciclo temporal e reabertura; regressão integral 439 passed | Parâmetros experimentais, sem validação biológica; V1 continua padrão e preserva checkpoints |
 | F02 | VALIDADO | Metabolismo basal, esforço de deslocamento, fome, sede, energia e saúde atualizados uma vez por transição | F01, executor | `biology_v2.py`, `world.py`, `orchestrator.py`, `sqlite_store.py` | Testes de duração, movimento, descanso, consumo, idempotência por sequência, gaps, SQLite e checkpoint; teste integrado de consumo V2 | Aplicado após resultado autoritativo e avanço do relógio; campanha prolongada ainda não validada |
-| F03 | PENDENTE | Descanso/sono com fadiga, duração, recuperação, interrupção e limites fisiológicos | F01–F02, plano | Simulação, animação Godot existente | Ações wait/rest já existem apenas sob contratos atuais | Sono funcional não implementado |
+| F03 | VALIDADO (repouso contínuo) | Plano V3 de descanso limitado, progressão temporal/fisiológica gradual, persistência, recuperação e interrupção | F01–F02, plano | `orchestrator.py`, `persistent_world3d.py`, `world.py`, Godot Observatory/adapters | Teste de subdivisão 1h = 60×60s; runtime pause/restart/resume; sessão gráfica em 1×; 547 testes | Usa pose em pé `Idle_2_HeadLow`; não cobre sono |
+| F03b | PENDENTE | Sono voluntário com duração, recuperação, interrupções e limites fisiológicos | F01–F03 | Runtime, fisiologia e animações existentes | Sem contrato/execução de sono validado | Não inferir que descanso implementa sono |
 | F04 | PENDENTE | Ecossistema versão/revisão nova com recuperação gradual de água/frutos e esgotamento temporário reproduzível | P05, relógio | `brain/app/simulation/ecosystem.py`, manifests | Ecosystem v1 finito testado | Histórico v1 deve permanecer imutável |
 | F05 | PENDENTE | Temperatura, luminosidade e chuva simplificadas afetam apenas regras explicitamente definidas | F01, clima | Clock/ecosystem, percepção | Atmosfera Godot visual existente | Clima não deve vazar estado global ao agente |
 | F06 | PENDENTE | Abrigos funcionais descobertos legitimamente, acessíveis e sem benefícios fora da posição válida | F03, F05, navegação | Entidades/ambiente/percepção | Estruturas atuais são referências | Sem abrigo funcional/benefício |
@@ -102,6 +165,19 @@ Legenda: **PENDENTE**, **EM IMPLEMENTAÇÃO**, **IMPLEMENTADO**, **VALIDADO**, *
 | V07 | VALIDADO | Atualizar documentação, estado, roadmap, índice e comandos somente com fatos validados | Todas | `docs/` | Checklist, estado, roadmap, índice, relatório V1 e guia operacional do provider atualizados | Revisão independente indisponível; reabrir após próximas verificações |
 
 ## Progresso nesta retomada
+
+### Confiabilidade cognitiva — 2026-12-06
+
+| ID | Estado | Requisito verificável | Evidência atual | Limitações |
+|---|---|---|---|---|
+| CR01 | VALIDADO | Diagnosticar a operação `43ab...` tentativa a tentativa sem nova chamada | Cinco respostas `stop`; 122–142 tokens de saída; paths `plan[0..3]` com `action` ausente e `kind`/`parameters` extras; 26.209 tokens reservados/reportados | Conteúdo final limitado ao excerpt sanitizado de 256 caracteres; prompt/build SHA não persistidos |
+| CR02 | VALIDADO | Aceitar plano direto `{kind, parameters}` e formato aninhado anterior, sem relaxar regras de ação/alvo | `ProposedPlanStep` normaliza formato direto; planner revalida etapa, primeira ação, disponibilidade, visibilidade e recurso | Não certifica futuras respostas reais |
+| CR03 | VALIDADO | Cobrir parser, plano multi-ação, sete ações, retomada e rejeições inseguras com mocks | 98 testes direcionados; plano/resume e alvo oculto rejeitado sem ação/tick; suíte total 516 passed | Nenhum modelo remoto foi chamado |
+| CR04 | VALIDADO | Exibir estado cognitivo encerrado e erro sanitizado sem confundir conectividade com execução | Snapshot carrega `result_error`; painel Godot indica operação encerrada e rejeição de etapa | Teste Godot headless, sem inspeção gráfica |
+| CR05 | PENDENTE | Habilitar structured output apenas após confirmação do endpoint/modelo NVIDIA exatos | NIM geral documenta `nvext.guided_json`, mas referência do modelo endpoint não confirma suporte | Provider continua sem `response_format`/`guided_json` |
+| CR06 | PENDENTE | Confirmar resposta real após correção com nova autorização pessoal | Operação antiga permanece `failed`; nova operação depende do operador | Não existe autorização ativa; nenhuma nova operação foi iniciada |
+
+Validação final de 2026-12-06: suíte Python completa **516 passed, 2.612 warnings**; `compileall`, `pip check`, `git diff --check` e `test_cognitive_observatory_tabs.gd` headless passaram. Os warnings são depreciações Starlette/pytest-asyncio. Revisão independente estática aprovada após corrigir dois achados de estado/diagnóstico do Observatório; revisor não executou testes. Zero chamadas NVIDIA. A operação real permanece suspensa até autorização pessoal nova.
 
 ### Integração do provider estratégico supervisionado — 2026-12-02
 
@@ -314,3 +390,39 @@ Relatório atualizado: [Cognitive Observatory nativo](project-vulpes-v1-native-o
 | Cognição real | PENDENTE | Provider permanece protegido por autorização e orçamento | Zero chamadas NVIDIA; próxima operação exige autorização pessoal específica |
 
 Suíte completa após correção da compatibilidade E-003: 507 passed / 2.603 warnings. `compileall`, `pip check` e Godot 4.4 headless passaram. Relatório: [evolução cognitiva](project-vulpes-v1-cognitive-evolution-2026-12-04.md). V1.0 continua parcial.
+
+### Continuação — percepção e exploração — 2026-12-06
+
+| Requisito | Estado | Evidência | Limitação |
+|---|---|---|---|
+| Sensor e ausência de objetos nas cinco observações reais | VALIDADO | Banco consultado read-only: alvos funcionais mais próximos a 18,06 m vs alcance 8 m; FOV 120°; cinco rumos sem visíveis são consistentes com distância | Renderização Godot sem registry funcional não é alvo cognitivo |
+| Exploração estratégica sem alvo conhecido | VALIDADO | `explore` usa direções autorizadas, plano limitado a 3 passos, A* e revalidação de percepção; teste de spawn vazio até berry perceptível | Demonstração usa decisão estratégica simulada, não LLM |
+| Estratégias alto nível | IMPLEMENTADO | `strategic-choice-v1` aceita estratégias compactas e mapeia-as a ações autorizadas, preservando decisões legadas | Qualidade das decisões NIM ainda requer operação futura autorizada |
+| Sem inferência por movimento elementar | VALIDADO | Demonstração: 1 decisão iniciou 3 aproximações, depois percepção atualizada e nova decisão | Limitado ao cenário testado |
+| Rumo explícito e observação frontal | VALIDADO | Rumos fora das opções são rejeitados; direção coincidente com a orientação usa observe frontal autorizado; runtime tests 60 passed | Revisor confirmou estático; não executou testes |
+| Diagnóstico persistente de rejeições | VALIDADO | Trecho final sanitizado (máx. 2.048 chars), versões de contrato/prompt, operation ID, reason code, validação, opções autorizadas | Excerpt não armazena raciocínio privado nem resposta bruta completa |
+| Intenção e eventos no Observatório | VALIDADO | Plano mantém intenção original; executor não fabrica relato; Godot headless cinco abas PASS | Sem nova captura gráfica desta continuação |
+| Integridade da existência real | VALIDADO | Banco V3 read-only, integrity_check `ok`, quatro operações presentes, sessão encerrada; hash/sidecars descritos no relatório de 06-12 | Hash antigo é de checkpoint menor; editor Godot aberto não foi encerrado |
+| V1.0 integral | PENDENTE | Ver relatório principal e itens pendentes anteriores | Campanha prolongada, clima/abrigo e outras exigências ainda não concluídas |
+
+### Timeout do provider real — 2026-12-07
+
+| Requisito | Estado | Evidência | Limitação |
+|---|---|---|---|
+| Timeout NIM configurável, reservado no escopo autorizado | VALIDADO | `NVIDIA_TIMEOUT_SECONDS`, exibido no escopo e comparado na autorização; teste de scope/API | Padrão permanece 60 s; timeout maior não garante disponibilidade |
+| Deadline real global prevalece sobre timeout da requisição | VALIDADO | Deadline usa menor entre saldo global e timeout + 250 ms; Mock testa cancelamento durante espera | Sem ensaio contra NVIDIA nesta tarefa |
+| Uso de tokens desconhecido não devolve reserva | VALIDADO | Testes assertam tentativa `failed`, `reported_tokens=NULL` e tokens reservados preservados inclusive em cancelamento do operador | Custo externo de uma resposta sem usage não pode ser reconciliado |
+| Operador distingue inferência, timeout/etapa e operação encerrada | VALIDADO | Eventos `cognition.inference.*`, status com elapsed e mensagem sanitizada; teste Godot headless do painel passou | Janela não foi observada graficamente nesta continuação |
+| Falha do provider não inicia outra inferência automaticamente | VALIDADO | Teste de runtime persistente confirma parada após um provider_error e somente um ciclo solicitado | Nova operação ainda requer autorização pessoal |
+| Estado da operação 6 preservado | VALIDADO | Banco consultado read-only, integridade `ok`; status `cancelled`, sem ações/tick novo, três tentativas e reservas mantidas | Registros antigos não guardam fase/erro específico nem resposta parcial |
+
+Relatório: [diagnóstico de timeout](project-vulpes-v1-provider-timeout-2026-12-07.md). Suíte completa **541 passed**; após adicionar o caso de cancelamento, 61 testes direcionados passaram. Godot headless, compileall, pip check e diff check passaram. Nenhuma operação real iniciada.
+### Controles de observação e repouso acelerado — 2026-12-07
+
+| Requisito | Estado | Evidência | Limitação |
+|---|---|---|---|
+| Cursor visível por padrão; RMB captura somente no cenário; Esc/soltura/troca de câmera liberam | VALIDADO EM HEADLESS | `FlyCamera3D`, `SimulationCameraController3D` e `godot/tests/test_observation_mouse_controls.gd`; esquerda não captura e GUI é excluída da câmera | Cliques, hover e rolagem no renderer real pendentes por falta de controle desktop autorizado nesta sessão |
+| Aceleração opcional de repouso até 10× e restauração da escala escolhida | VALIDADO | Runtime/API e `test_passive_rest_acceleration_is_temporary_and_finishes_at_energy_target`; uma decisão mantém repouso em intervalos persistidos ≤60 s, sem inferência/slot por subintervalo | Integração manual do botão no Godot não clicada graficamente |
+| UI de repouso: elapsed/máximo, energia/meta, progresso comprovável e velocidade efetiva | VALIDADO EM HEADLESS | Testes do painel com snapshot aninhado; progresso desconhecido em plano legado permanece sem percentual fabricado | Experiência visual no renderer real não observada |
+| Preservação e auditoria somente leitura da 8ª existência | VALIDADO | SQLite integrity `ok`, checkpoint revision 88/tick 50, plano ativo e ledger da operação 8 `cancelled`; SHA-256 atual `b80a87eb55c23b5c2e03cfd636b58ec62335c9679fbad1ce31f846d6cf404c99` | Hash é baseline observado nesta leitura, não comparação com um checkpoint contemporâneo anterior |
+| Suíte/regressões desta continuação | VALIDADO | Python completo 550 passed; Godot mouse, painel, event routing e cena headless; compileall, pip check, diff check; revisão independente aprovada com ressalvas | Sem validação física de mouse em GUI |

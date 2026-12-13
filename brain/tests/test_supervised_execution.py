@@ -538,6 +538,8 @@ async def test_supervised_events_are_not_duplicated_when_run_is_repeated(tmp_pat
         assert [event.event_type for event in events] == [
             "cycle.started",
             "spatial.observed",
+            "cognition.inference.started",
+            "cognition.inference.finished",
             "decision.accepted",
             "action.started",
             "action.completed",
@@ -546,7 +548,7 @@ async def test_supervised_events_are_not_duplicated_when_run_is_repeated(tmp_pat
             "learning.experience.recorded",
             "cycle.completed",
         ]
-        assert [event.sequence for event in events] == list(range(1, 10))
+        assert [event.sequence for event in events] == list(range(1, 12))
         assert first.cycles[0].cycle_id == second.cycles[0].cycle_id
         assert provider.calls == 1
         hub.unsubscribe(store.session_id, queue)

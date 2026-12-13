@@ -8,7 +8,7 @@ const ACTION_ANIMATIONS := {
 	"inspect": "Idle_2_HeadLow",
 	"eat": "Eating",
 	"drink": "Idle_2_HeadLow",
-	"rest": "Idle",
+	"rest": "Idle_2_HeadLow",
 }
 
 var _seen_events: Dictionary = {}
@@ -28,6 +28,8 @@ func consume_event(event: Dictionary) -> Dictionary:
 	if typeof(payload_value) != TYPE_DICTIONARY:
 		return _command("unknown", "", "unknown", "", "Idle", false, "payload ausente ou inválido")
 	var payload: Dictionary = payload_value
+	if event_type in ["activity.progress", "activity.completed", "activity.interrupted"]:
+		return consume_activity_event(event_type, payload, str(event.get("event_id", event_type)))
 	if event_type == "session.snapshot":
 		return reset_from_snapshot()
 	if event_type in ["life.state_changed", "life.recovery.updated"]:
@@ -61,6 +63,9 @@ func consume_event(event: Dictionary) -> Dictionary:
 			if status not in ["succeeded", "failed", "rejected"]:
 				return _command(action_kind, action_id, "unknown", "", "Idle", false, "status de conclusão ausente")
 			result = status
+			if action_kind == "rest" and bool(payload.get("activity_continues", false)):
+				state = "active"
+				result = "in_progress"
 		"action.rejected":
 			action_id = str(payload.get("action_id", ""))
 			action_kind = str(payload.get("kind", ""))
@@ -82,7 +87,7 @@ func consume_event(event: Dictionary) -> Dictionary:
 			"approach": reason = "trajetória visual interpola poses autoritativas; não representa o caminho lógico"
 			"eat": reason = "alimento não sincronizado visualmente; animação não confirma consumo"
 			"drink": reason = "provisório: Idle_2_HeadLow representa drink; contato anatômico não comprovado"
-			"rest": reason = "provisório: não há clipe dedicado para repouso ou sono"
+			"rest": reason = "aproximação provisória de repouso; o modelo não inclui clipe deitado"
 	if state == "started" and reason.is_empty():
 		reason = "visual only; action authority remains in the backend"
 	var key := "%s:%s:%s" % [action_id, state, str(event.get("event_id", "")) if action_id.is_empty() else result]
@@ -99,6 +104,23 @@ func get_diagnostics() -> Dictionary:
 func reset_from_snapshot() -> Dictionary:
 	_seen_events.clear()
 	return _command("", "", "unknown", "", "Idle", false, "snapshot; histórico não reproduzido")
+
+func consume_activity_snapshot(activity: Dictionary) -> Dictionary:
+	if activity.get("kind") != "rest" or activity.get("status") != "in_progress":
+		return reset_from_snapshot()
+	return _command("rest", str(activity.get("plan_id", "")), "active", "in_progress",
+		ACTION_ANIMATIONS.rest, true, "repouso contínuo autoritativo", true)
+
+func consume_activity_event(event_type: String, payload: Dictionary, event_id: String) -> Dictionary:
+	var plan_id := str(payload.get("plan_id", ""))
+	if event_type == "activity.progress":
+		return _command("rest", plan_id, "active", "in_progress", ACTION_ANIMATIONS.rest,
+			true, "repouso contínuo autoritativo")
+	var completed := event_type == "activity.completed"
+	return _command("rest", plan_id, "completed" if completed else "interrupted",
+		"completed" if completed else "interrupted", ACTION_ANIMATIONS.rest, true,
+		"período de repouso concluído" if completed else str(payload.get("reason", "repouso interrompido")),
+		false, true, completed)
 
 func consume_life_state(value: Variant, source_id: String = "snapshot") -> Dictionary:
 	if typeof(value) != TYPE_DICTIONARY:

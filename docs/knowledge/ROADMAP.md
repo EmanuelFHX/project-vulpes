@@ -1,5 +1,33 @@
 # Roadmap documentado
 
+## V1.0 — controles de observação — 2026-12-07
+
+Cursor visível por padrão e captura limitada a RMB sobre o mundo; botões, abas e scroll da UI permanecem sem captura, Esc/soltura/troca de câmera liberam. Toggle opcional acelera o repouso a 10× sem saltos: plano continua em passos <=60 s persistidos e retorna à escala do operador ao concluir. A UI explicita elapsed/máximo, energia/alvo e velocidade; planos legados sem baseline não recebem percentagem inventada. Regressões de modo/event echo foram corrigidas e cobertas; clique gráfico manual continua pendente por indisponibilidade do controle de desktop. Sem ação no banco real, zero NVIDIA. Ver [relatório](../project-vulpes-v1-observation-controls-2026-12-07.md).
+
+## V1.0 — progressão gradual do repouso — 2026-12-07
+
+Repouso estratégico V3 avança em commits autoritativos persistidos de até 60 s, coordenando relógio, fisiologia e checkpoint, sem novas inferências/slots por intervalo. Pausa, encerramento/reabertura e retomada foram demonstrados em DB descartável; equivalência fisiológica 1h vs 60×60s passou. Godot observado no repouso e na transição 18:59→19:01; taxa medida na escala 1× ~11,8 s virtuais/s contra alvo 12. 547 testes passaram. Revisão independente aprovada com ressalvas; sono continua pendente. Zero NVIDIA e banco real preservado. Relatório: [ritmo temporal natural](../project-vulpes-v1-natural-time-2026-12-07.md).
+
+## V1.0 — ritmo temporal natural — registro inicial, granularidade horária supersedida — 2026-12-07
+
+Relato histórico: operação 7 e escalas estão diagnosticadas no relatório; a validação inicial ainda tinha descanso horário e não tinha prova gráfica contínua. A continuação acima supersede essas limitações. V1.0 permanece parcial.
+
+## V1.0 — timeout do provider real — 2026-12-07
+
+Operação 6 diagnosticada sem reexecução: duas esperas alcançaram ~60 s; telemetria antiga não registrou classe/fase nem uso e a terceira tentativa foi interrompida pelo operador. Timeout configurable e autenticado no escopo, prazo externo limitado, reserva desconhecida mantida e estado da inferência exposto no Observatório. Falha do provider agora termina a operação persistente após um ciclo, sem nova reserva cognitiva automática. Suíte completa: 541 passed; testes Godot headless, compileall, pip check e diff check passaram. Revisão independente aprovou a correção com ressalva de sanitização de result_error. Ver [relatório](../project-vulpes-v1-provider-timeout-2026-12-07.md). Nenhuma chamada NVIDIA; V1.0 parcial.
+
+## V1.0 — reprodução visual da movimentação — 2026-12-07
+
+Integração gráfica offline reproduz rotas autoritativas segmento a segmento; snapshots periódicos não apagam a fila durante operação normal. Fila limitada com reconciliação explícita em sobrecarga; controles de apresentação 0,5×–2× sem alterar o relógio. Relatório registra 30 ciclos e amostras gráficas reais. Suíte: 535 passed; testes Godot relevantes, compileall, pip check e diff check passaram. Operação real 5: direção 180° rejeitada porque a única direção exploratória autorizada era 225°; encerramento por limite de tempo simulado, pois rest de 1h excedia saldo por 18 s. Limites restantes: não há clipe deitado, não se validou colisão com cada elemento decorativo nem colapso/recuperação em GUI; vídeo não produzido (ffmpeg indisponível). Banco real preservado e nenhuma inferência real nesta correção. V1.0 permanece parcial. Ver [relatório](../project-vulpes-v1-natural-movement-2026-12-07.md) e [checklist](../project-vulpes-v1-implementation-checklist.md).
+
+## V1.0 — confiabilidade estratégica (atualização 2026-12-06)
+
+A operação real 4 executou dois planos de três observações (6 ações em 4 inferências), sem descobertas porque o alvo funcional mais próximo ficava a 18,06 m (sensor 8 m). O contrato estratégico compacto e exploração em três aproximações limitadas foram validados em SQLite descartável: percepção inicialmente vazia, rumo autorizado, A*, percepção atualizada ao alcançar a fruta. Rumo explícito não autorizado é rejeitado; rumo frontal autorizado corresponde à ação frontal. Diagnósticos sanitizados e teste Godot headless também cobertos. Banco V3 original somente leitura, integrity_check `ok`; suíte completa 534 passed, 2.657 warnings; nenhuma nova chamada real. V1.0 parcial. Ver [relatório](../project-vulpes-v1-cognitive-reliability-2026-12-06.md) e [checklist](../project-vulpes-v1-implementation-checklist.md).
+
+## Confiabilidade cognitiva — 2026-12-06
+
+A terceira operação real foi diagnosticada sem reexecução: cinco JSONs completos tinham etapas planas incompatíveis com `ProposedPlanStep.action`, por ambiguidade entre prompt e parser. Normalização compatível, diagnóstico legível no Observatório e testes mock implementados. Validação final: 516 testes Python, compileall, pip check, diff check e Godot headless aprovados. Structured output para o endpoint/modelo específicos continua não confirmado e não foi habilitado. A operação encerrada exige novo escopo e autorização pessoal; nenhum tráfego NVIDIA nesta correção. Ver [relatório](../project-vulpes-v1-cognitive-reliability-2026-12-06.md) e [checklist V1.0](../project-vulpes-v1-implementation-checklist.md). V1.0 parcial.
+
 ## Evolução cognitiva — 2026-12-04
 
 Eficiência de reserva/ledger, contexto estratégico e fisiologia V3 corrigidos e testados. Suíte integral: **507 passed, 2.603 warnings**; compileall, pip check e Godot headless passaram. Plano mock de duas ações usou uma inferência e retomou sem inferência elementar. Existência real preservada; zero chamadas NVIDIA. Migração V2→V3 da origem real, smoke gráfico desta mudança e experiência real continuam pendentes. Consulte [relatório](../project-vulpes-v1-cognitive-evolution-2026-12-04.md) e [checklist](../project-vulpes-v1-implementation-checklist.md). V1.0 parcial.
@@ -94,3 +122,12 @@ Atualização 2026-12-03: segunda operação real terminou por limite de tokens 
 ## Atualização V1.0 — experiência de observação — 2026-12-03
 
 Auth local e snapshot corrigidos; 501 testes, compileall, pip check, diff check e Godot headless aprovados. Observatory renderizado e runtime offline avançou 25 ciclos. Viewport Godot e pose de recuperação sem captura confiável; corrida WebSocket ponta a ponta pendente. Migração validada em cópia, origem real preservada. Zero chamadas NVIDIA; V1.0 parcial.
+# Continuação V1.0 — observação ao vivo (2026-12-07)
+
+- [x] Contrapressão do viewer no modo ao vivo e modo acelerado opcional.
+- [x] Telemetria apenas de fila pelo WebSocket autenticado; sem autorização/ações do cliente.
+- [x] Teste gráfico descartável de 9 ciclos e reprodução/drenagem da fila.
+- [x] Suíte completa: 538 passed (2.684 warnings); revisão estática independente aprovada com ressalvas sobre telemetria de profundidade declarada pelo viewer.
+- [ ] Continuar requisitos restantes da V1.0; operação real segue dependendo de autorização pessoal específica.
+
+\n

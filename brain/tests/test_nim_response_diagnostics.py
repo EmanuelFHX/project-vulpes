@@ -66,6 +66,39 @@ async def test_direct_decision_json_and_stop_metadata():
     assert requests[0]["stream"] is False
 
 
+@pytest.mark.asyncio
+async def test_compact_strategy_contract_is_accepted_without_action_or_plan():
+    content = json.dumps({
+        "strategy": "explore", "direction_degrees": 0,
+        "declared_intention": "Quero conhecer melhor o entorno.",
+    })
+    provider, result, _ = await invoke(content)
+    decision = CognitiveDecision.model_validate_json(result.final_response)
+    assert decision.strategy == "explore"
+    assert decision.action is None
+    assert decision.plan is None
+    assert provider.last_validation_error_type is None
+
+
+@pytest.mark.asyncio
+async def test_nim_parser_preserves_flat_multi_action_plan_emitted_shape():
+    emitted = {
+        "objective": "Explorar o entorno perceptível",
+        "declared_intention": "Quero observar melhor esta região.",
+        "action": {"kind": "observe", "parameters": {"heading_degrees": -45}},
+        "operational_rationale": "A área ainda não foi observada.",
+        "plan": [
+            {"kind": "observe", "parameters": {"heading_degrees": -45}},
+            {"kind": "observe", "parameters": {"heading_degrees": -90}},
+        ],
+    }
+    provider, result, _ = await invoke(json.dumps(emitted))
+    decision = CognitiveDecision.model_validate_json(result.final_response)
+    assert [step.action.kind for step in decision.plan] == ["observe", "observe"]
+    assert [step.action.parameters["heading_degrees"] for step in decision.plan] == [-45, -90]
+    assert provider.last_validation_error_type is None
+
+
 @pytest.mark.parametrize("limit", [128, 384, 512])
 @pytest.mark.asyncio
 async def test_output_limits_are_configurable_with_mocks(limit):
@@ -182,6 +215,21 @@ async def test_timeout_is_single_attempt():
         await provider.complete("prompt")
     assert len(requests) == 1
     assert provider.last_error_type == "APITimeoutError"
+    assert provider.last_error_stage == "read"
+
+
+@pytest.mark.asyncio
+async def test_connect_timeout_is_classified_without_retry():
+    requests = []
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(request)
+        raise httpx.ConnectTimeout("offline connect timeout", request=request)
+    provider = NvidiaNimProvider(settings(), transport=httpx.MockTransport(handler))
+    with pytest.raises(ProviderRequestError):
+        await provider.complete("prompt")
+    assert len(requests) == 1
+    assert provider.last_error_type == "APITimeoutError"
+    assert provider.last_error_stage == "connect"
 
 
 @pytest.mark.asyncio

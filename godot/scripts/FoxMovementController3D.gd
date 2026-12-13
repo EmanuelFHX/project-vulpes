@@ -7,6 +7,7 @@ class_name FoxMovementController3D
 @export var animation_controller_path: NodePath
 @export_range(0.1, 4.0, 0.01) var walk_speed_mps := 0.23
 @export_range(0.1, 8.0, 0.01) var run_speed_mps := 0.71
+@export_range(0.2, 2.0, 0.1) var live_presentation_speed_mps := 0.75
 @export_range(0.1, 8.0, 0.1) var max_animation_playback_multiplier := 3.0
 @export_range(1.0, 40.0, 0.5) var visual_speed_smoothing := 18.0
 @export_range(1.0, 90.0, 1.0) var max_slope_degrees := 38.0
@@ -33,6 +34,14 @@ var _external_target := Vector3.ZERO
 var _external_yaw := 0.0
 var _external_pose_active := false
 var _external_action := ""
+var _visual_queue: Array[Dictionary] = []
+var _current_visual: Dictionary = {}
+var _visual_elapsed := 0.0
+var _presentation_speed := 1.0
+var _virtual_seconds_per_real_second := 12.0
+var _presentation_paused := false
+var _visual_state := "ociosa"
+signal visual_playback_changed(state: String, pending: int)
 
 func _ready() -> void:
 	_terrain = get_node_or_null(terrain_path) as Node3D
@@ -49,17 +58,10 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _external_authority:
-		if _external_pose_active:
-			var previous := _reference
-			_reference = _reference.lerp(_external_target, 1.0 - exp(-visual_speed_smoothing * delta))
-			_desired_yaw = _external_yaw
-			_visual_speed = previous.distance_to(_reference) / maxf(delta, 0.0001)
-			if _external_action == "approach":
-				var moving := previous.distance_squared_to(_reference) > 0.000001
-				_state = "aproximação visual interpolada" if moving else "aproximação aguardando atualização autoritativa"
-				_update_animation(&"Gallop" if _visual_speed > walk_speed_mps * 1.35 else &"Walk" if moving else &"Idle", clampf(_visual_speed / maxf(walk_speed_mps, 0.01), 0.1, max_animation_playback_multiplier) if moving else 1.0)
+		_process_authoritative_playback(delta)
 		rotation.y = lerp_angle(rotation.y, _desired_yaw, 1.0 - exp(-yaw_smoothing * delta))
 		_update_visual_position(false, delta)
+		_update_tilt(delta)
 		return
 	rotation.y = lerp_angle(rotation.y, _desired_yaw, 1.0 - exp(-yaw_smoothing * delta))
 	_update_tilt(delta)
@@ -196,6 +198,9 @@ func set_position_immediate(local_position: Vector3) -> bool:
 func set_external_authority(enabled: bool) -> void:
 	_external_authority = enabled
 	_external_pose_active = false
+	_visual_queue.clear()
+	_current_visual.clear()
+	_visual_state = "ociosa"
 	_authorized = false
 	_commanded_speed = 0.0
 	_visual_speed = 0.0
@@ -213,18 +218,213 @@ func apply_authoritative_visual_pose(local_position: Vector3, yaw: float) -> Str
 	_external_target = Vector3(local_position.x, 0.0, local_position.z)
 	_external_yaw = wrapf(yaw, -PI, PI)
 	_external_pose_active = true
-	_authorized = false
-	_commanded_speed = 0.0
-	_state = "sincronizando posição autoritativa"
+	if not _has_visual_playback():
+		_desired_yaw = _external_yaw
+		_state = "posição autoritativa atualizada"
 	var map_size := float(_terrain.get("map_size_m"))
 	var in_bounds := absf(local_position.x) <= map_size * 0.5 and absf(local_position.z) <= map_size * 0.5
 	var walkable := _walkable(_external_target)
 	_last_rejection = "" if walkable else "Divergência geográfica: pose autoritativa fora da área caminhável local."
 	return "" if walkable else _last_rejection if in_bounds else "Divergência geográfica: pose autoritativa fora dos limites do terreno."
 
+func reconcile_authoritative_visual_pose(local_position: Vector3, yaw: float) -> String:
+	_visual_queue.clear()
+	_current_visual.clear()
+	var result := apply_authoritative_visual_pose(local_position, yaw)
+	if not result.is_empty():
+		return result
+	_reference = _external_target
+	_target = _reference
+	rotation.y = _external_yaw
+	_visual_speed = 0.0
+	_visual_state = "reconciliada"
+	_state = "pose reconciliada por snapshot"
+	_update_visual_position(true)
+	_emit_visual_state()
+	return ""
+
+func enqueue_authoritative_action(action: String, animation: StringName, looping: bool,
+		status: String, path: Array[Dictionary], duration_us: int = 0) -> bool:
+	if not _external_authority or path.size() > 32:
+		_visual_state = "trajetória visual excedeu limite por ação"
+		_emit_visual_state()
+		return false
+	if _visual_queue.size() + (1 if not _current_visual.is_empty() else 0) >= 128:
+		if not _walkable(_external_target):
+			_visual_state = "fila visual cheia; pose autoritativa não caminhável"
+			_emit_visual_state()
+			return false
+		_visual_queue.clear()
+		_current_visual.clear()
+		_reference = _external_target
+		_target = _reference
+		rotation.y = _external_yaw
+		_visual_speed = 0.0
+		_visual_state = "reconciliada após limite da fila visual"
+		_state = "fila visual cheia; pose reconciliada para recuperar sincronização"
+		_update_visual_position(true)
+		_emit_visual_state()
+		return true
+	var cursor := _visual_queue_tail()
+	for segment in path:
+		if typeof(segment.get("from")) != TYPE_VECTOR3 or typeof(segment.get("to")) != TYPE_VECTOR3:
+			return false
+		var start: Vector3 = segment.from
+		var finish: Vector3 = segment.to
+		if cursor.distance_to(start) > 0.05 or not _segment_is_walkable(start, finish):
+			_visual_state = "trajetória autoritativa descontínua ou não caminhável"
+			_emit_visual_state()
+			return false
+		cursor = finish
+	_visual_queue.append({"action": action, "animation": animation, "loop": looping,
+		"status": status, "path": path.duplicate(true), "elapsed": 0.0,
+		"duration_us": maxi(0, duration_us)})
+	if not path.is_empty():
+		_external_target = path.back().to
+	_visual_state = "pendente"
+	_emit_visual_state()
+	return true
+
+func is_visual_playback_pending() -> bool:
+	return _has_visual_playback()
+
+func set_presentation_speed(multiplier: float) -> void:
+	if is_finite(multiplier) and multiplier >= 0.5 and multiplier <= 2.0:
+		_presentation_speed = multiplier
+
+func set_virtual_time_scale(virtual_seconds_per_real_second: float) -> void:
+	if is_finite(virtual_seconds_per_real_second) and virtual_seconds_per_real_second > 0.0:
+		_virtual_seconds_per_real_second = virtual_seconds_per_real_second
+
+func set_presentation_paused(paused: bool) -> void:
+	_presentation_paused = paused
+	_visual_state = "pausada" if paused and _has_visual_playback() else "pendente" if _has_visual_playback() else "ociosa"
+	_emit_visual_state()
+
+func get_visual_playback_diagnostics() -> Dictionary:
+	return {"state": _visual_state, "pending_actions": _visual_queue.size() + (1 if not _current_visual.is_empty() else 0),
+		"pending_virtual_microseconds": _pending_virtual_microseconds(),
+		"authoritative_position": Vector2(_external_target.x, _external_target.z),
+		"visual_position": Vector2(_reference.x, _reference.z), "speed_multiplier": _presentation_speed,
+		"paused": _presentation_paused}
+
+func _process_authoritative_playback(delta: float) -> void:
+	if _presentation_paused:
+		_visual_speed = 0.0
+		return
+	if _current_visual.is_empty() and not _visual_queue.is_empty():
+		_current_visual = _visual_queue.pop_front()
+		_visual_elapsed = 0.0
+		_external_action = str(_current_visual.action)
+		_state = "reprodução visual: %s" % _external_action
+		_visual_state = "reproduzindo"
+		if _external_action == "approach" and not _current_visual.path.is_empty():
+			_update_animation(&"Walk", 1.0)
+		else:
+			var clip := StringName(str(_current_visual.animation))
+			if _animation != null and _animation.has_method("play_visual_animation"):
+				_animation.call("play_visual_animation", clip, true, 1.0)
+		_emit_visual_state()
+	if _current_visual.is_empty():
+		_visual_speed = 0.0
+		return
+	if _external_action == "approach" and not _current_visual.path.is_empty():
+		_advance_visual_path(delta)
+		if not _current_visual.is_empty():
+			return
+	else:
+		_visual_elapsed += delta
+		var duration_us := int(_current_visual.get("duration_us", 0))
+		var duration := (float(duration_us) / 1000000.0 /
+			(_virtual_seconds_per_real_second * _presentation_speed)) if duration_us > 0 else (
+			4.0 if _external_action == "rest" else 1.0 if _external_action in ["observe", "wait"] else 1.5)
+		if _visual_elapsed < duration:
+			return
+	_finish_visual_action()
+
+func _advance_visual_path(delta: float) -> void:
+	var path: Array = _current_visual.path
+	if path.is_empty():
+		_finish_visual_action()
+		return
+	var segment: Dictionary = path[0]
+	var endpoint: Vector3 = segment.to
+	var remaining := Vector2(endpoint.x - _reference.x, endpoint.z - _reference.z)
+	var distance := remaining.length()
+	if distance <= 0.025:
+		_reference = endpoint
+		path.pop_front()
+		_current_visual.path = path
+		if path.is_empty():
+			_finish_visual_action()
+		return
+	var direction := remaining / distance
+	_set_external_direction(direction)
+	var factor := (_terrain.global_basis * Vector3(direction.x, 0.0, direction.y)).length()
+	var desired_speed := live_presentation_speed_mps * _presentation_speed
+	var braking_speed := sqrt(maxf(0.0, 2.0 * 0.9 * distance))
+	var target_speed := minf(desired_speed, braking_speed)
+	_visual_speed = move_toward(_visual_speed, target_speed, 0.9 * delta)
+	var step := minf(distance, _visual_speed * delta / maxf(factor, 0.0001))
+	var next := Vector3(_reference.x + direction.x * step, 0.0, _reference.z + direction.y * step)
+	if not _segment_is_walkable(_reference, next):
+		_visual_state = "trajetória interrompida: trecho deixou de ser caminhável"
+		_current_visual.clear()
+		_visual_speed = 0.0
+		_update_animation(&"Idle", 1.0)
+		_emit_visual_state()
+		return
+	_reference = next
+	_update_animation(&"Walk", clampf(_visual_speed / maxf(live_presentation_speed_mps, 0.01), 0.1, max_animation_playback_multiplier))
+
+func _finish_visual_action() -> void:
+	_current_visual.clear()
+	_visual_speed = 0.0
+	_external_action = ""
+	_update_animation(&"Idle", 1.0)
+	if _visual_queue.is_empty():
+		_desired_yaw = _external_yaw
+	_visual_state = "pendente" if not _visual_queue.is_empty() else "concluída"
+	_state = "apresentação concluída" if _visual_queue.is_empty() else "aguardando próxima ação visual"
+	_emit_visual_state()
+
+func _visual_queue_tail() -> Vector3:
+	for index in range(_visual_queue.size() - 1, -1, -1):
+		var queued_path: Array = _visual_queue[index].path
+		if not queued_path.is_empty():
+			return queued_path.back().to
+	if not _current_visual.is_empty():
+		var current_path: Array = _current_visual.path
+		if not current_path.is_empty():
+			return current_path.back().to
+	return _reference
+
+func _has_visual_playback() -> bool:
+	return not _current_visual.is_empty() or not _visual_queue.is_empty()
+
+func _pending_virtual_microseconds() -> int:
+	var total := int(_current_visual.get("duration_us", 0)) if not _current_visual.is_empty() else 0
+	for action in _visual_queue:
+		total += int(action.get("duration_us", 0))
+	return total
+
+func _set_external_direction(direction: Vector2) -> void:
+	var world_direction: Vector3 = (_terrain.global_basis * Vector3(direction.x, 0.0, direction.y)).normalized()
+	var parent_node := get_parent() as Node3D
+	var parent_direction: Vector3 = (parent_node.global_basis.inverse() * world_direction).normalized()
+	_desired_yaw = atan2(parent_direction.x, parent_direction.z)
+
+func _emit_visual_state() -> void:
+	visual_playback_changed.emit(_visual_state, _visual_queue.size() + (1 if not _current_visual.is_empty() else 0))
+
 func set_authoritative_action(action: String, animation_name: StringName, looping: bool = false) -> bool:
 	if not _external_authority:
 		return false
+	if action == "collapse":
+		_visual_queue.clear()
+		_current_visual.clear()
+		_visual_speed = 0.0
+		_visual_state = "interrompida por colapso"
 	_external_action = action
 	_state = "ação autoritativa: %s" % action
 	_visual_speed = 0.0
@@ -274,7 +474,8 @@ func get_diagnostics() -> Dictionary:
 		"velocidade_comandada": _commanded_speed if _authorized else 0.0,
 		"velocidade_visual": _visual_speed if _authorized or _external_authority else 0.0,
 		"playback_multiplier": _animation_playback_multiplier(), "posicao_local": Vector2(local.x, local.z),
-		"alvo_local": null if _external_authority else Vector2(_target.x, _target.z),
+		"alvo_local": Vector2(_external_target.x, _external_target.z) if _external_authority else Vector2(_target.x, _target.z),
+		"fila_visual": get_visual_playback_diagnostics(),
 		"altura": local.y, "inclinacao_graus": rad_to_deg(_surface_normal(_reference).angle_to(Vector3.UP)),
 		"rejeicao": _last_rejection
 	}

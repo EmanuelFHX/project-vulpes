@@ -7,7 +7,7 @@ signal diagnostics_changed(state: Dictionary)
 
 const CONTRACT_ID := "simulation_time"
 const CONTRACT_VERSION := 1
-const PRESENTATION_SECONDS := 0.6
+const DEFAULT_PRESENTATION_SECONDS := 0.6
 
 var expected_session_id := ""
 var expected_environment_id := ""
@@ -18,7 +18,9 @@ var presentation_fraction := 0.0
 var _start_fraction := 0.0
 var _target_fraction := 0.0
 var _transition_elapsed := 0.0
+var _transition_duration_seconds := DEFAULT_PRESENTATION_SECONDS
 var _transition_active := false
+var _presentation_paused := false
 var _received_at_msec := -1
 
 func configure(session_id: String, environment_id: String) -> void:
@@ -44,7 +46,8 @@ func set_unavailable(reason: String) -> void:
 	_transition_active = false
 	_emit_diagnostics()
 
-func apply_state(value: Variant, origin: String, is_snapshot := false) -> bool:
+func apply_state(value: Variant, origin: String, is_snapshot := false,
+		presentation_duration_seconds := DEFAULT_PRESENTATION_SECONDS) -> bool:
 	if typeof(value) != TYPE_DICTIONARY:
 		return _reject("payload temporal ausente ou inválido")
 	var incoming: Dictionary = value
@@ -108,10 +111,14 @@ func apply_state(value: Variant, origin: String, is_snapshot := false) -> bool:
 	authoritative = incoming.duplicate(true)
 	source = origin
 	status = "sincronizado" if origin == "evento" else "sincronizado por snapshot"
+	_transition_duration_seconds = clampf(float(presentation_duration_seconds), 0.1, 14_400.0)
 	_received_at_msec = Time.get_ticks_msec()
 	_set_target(float(fraction), is_snapshot or prior_revision < 0)
 	_emit_diagnostics()
 	return true
+
+func set_presentation_paused(paused: bool) -> void:
+	_presentation_paused = paused
 
 func _set_target(value: float, immediate: bool) -> void:
 	_target_fraction = value
@@ -127,13 +134,13 @@ func _set_target(value: float, immediate: bool) -> void:
 		presentation_fraction_changed.emit(presentation_fraction)
 
 func _process(delta: float) -> void:
-	if not _transition_active:
+	if not _transition_active or _presentation_paused:
 		return
-	_transition_elapsed = minf(PRESENTATION_SECONDS, _transition_elapsed + delta)
+	_transition_elapsed = minf(_transition_duration_seconds, _transition_elapsed + delta)
 	var difference := fposmod(_target_fraction - _start_fraction + 0.5, 1.0) - 0.5
-	var eased := smoothstep(0.0, 1.0, _transition_elapsed / PRESENTATION_SECONDS)
+	var eased := smoothstep(0.0, 1.0, _transition_elapsed / _transition_duration_seconds)
 	presentation_fraction = fposmod(_start_fraction + difference * eased, 1.0)
-	if _transition_elapsed >= PRESENTATION_SECONDS:
+	if _transition_elapsed >= _transition_duration_seconds:
 		presentation_fraction = _target_fraction
 		_transition_active = false
 	presentation_fraction_changed.emit(presentation_fraction)
@@ -157,6 +164,8 @@ func get_diagnostics() -> Dictionary:
 		"last_action_duration_microseconds": authoritative.get("last_action_duration_microseconds", null),
 		"solar_period": authoritative.get("solar_period", "indisponível"),
 		"presentation_fraction": presentation_fraction,
+		"presentation_pending": _transition_active,
+		"presentation_remaining_seconds": maxf(0.0, _transition_duration_seconds - _transition_elapsed),
 		"divergence_fraction": divergence,
 		"age_milliseconds": Time.get_ticks_msec() - _received_at_msec if _received_at_msec >= 0 else null,
 	}

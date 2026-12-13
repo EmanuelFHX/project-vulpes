@@ -24,6 +24,22 @@ class FakeEcosystem:
 		resource_events += 1
 		return true
 
+class FakeWorld:
+	extends Node
+	var reconciled := false
+	var queued_path: Array = []
+	func apply_authoritative_pose(_position: Vector3, _yaw: float) -> String: return "applied"
+	func reconcile_authoritative_pose(_position: Vector3, _yaw: float) -> String:
+		reconciled = true
+		return "reconciled"
+	func enqueue_authoritative_action(_action: String, _animation: StringName, _loop: bool,
+		_status: String, path: Array, _duration_us: int) -> bool:
+		queued_path = path
+		return true
+	func apply_action_visual_command(_command: Dictionary) -> void: pass
+	func get_fox_visual() -> Node3D: return null
+	func get_visual_playback_diagnostics() -> Dictionary: return {}
+
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -70,5 +86,22 @@ func _run() -> void:
 	assert(adapter.synchronized)
 	assert(registry.discoveries == 1)
 	assert(ecosystem.resource_events == 1, "descoberta não deve ser interpretada como consumo")
+	var legacy_world := FakeWorld.new()
+	root.add_child(legacy_world)
+	adapter.world = legacy_world
+	adapter.call("_on_event", {
+		"sequence": 4, "event_id": "legacy-approach", "event_type": "action.completed",
+		"payload": {
+			"action_id": "legacy-action", "kind": "approach", "status": "succeeded",
+			"result_perception": {
+				"environment_id": adapter.environment_id,
+				"fox_position": {"x": 2.0, "y": 1.0},
+				"fox_heading_degrees": 90.0, "visible_objects": [], "resources": [],
+			},
+		},
+	})
+	assert(adapter.synchronized, "evento legado sem rota deve manter sincronização")
+	assert(legacy_world.reconciled, "evento sem waypoints não pode deixar a pose fora da autoridade")
+	assert(legacy_world.queued_path.is_empty(), "não sintetizar rota reta para evento legado")
 	print("PASS: eventos comuns, consumo e descoberta roteados sem bloquear sync")
 	quit(0)

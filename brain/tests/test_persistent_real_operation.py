@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import builtins
 import io
 import json
@@ -84,6 +85,122 @@ async def test_operation_reserves_before_mock_transport_and_never_refunds_failed
         with pytest.raises(RealExecutionBlocked):
             await provider.complete("decision context")  # duplicate cycle identity fails closed
         assert len(requests) == 1
+    finally:
+        await runtime.close()
+
+
+@pytest.mark.asyncio
+async def test_global_deadline_during_transport_is_bounded_and_unknown_usage_is_not_refunded(tmp_path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "request-deadline.sqlite3")
+    try:
+        scope = PersistentRealOperationScope(**{
+            **scope_for(runtime).__dict__, "request_timeout_seconds": 5,
+            "max_real_seconds": 1,
+        })
+        await runtime.memory.prepare_persistent_real_operation(scope.as_record())
+        await runtime.memory.authorize_persistent_real_operation(scope.operation_id, scope.digest(), "operator")
+        await runtime.memory.start_persistent_real_operation(scope.operation_id)
+
+        settings = Settings(
+            _env_file=None, nvidia_api_key="mock-key", nvidia_model=NIM_MODEL,
+            nvidia_base_url=NIM_ENDPOINT, nvidia_max_tokens=32, nvidia_timeout_seconds=5,
+        )
+        provider = PersistentRealNimProvider(
+            NvidiaNimProvider(settings, transport=httpx.MockTransport(
+                lambda request: httpx.Response(200, request=request, json={})
+            )),
+            runtime.memory, scope.operation_id, max_tokens=scope.max_tokens,
+            max_output_tokens=settings.nvidia_max_tokens,
+        )
+        async def stalled_request(prompt: str):
+            await asyncio.sleep(2)
+        provider._provider.complete = stalled_request
+        provider.bind_cycle("deadline-cycle")
+        started = time.monotonic()
+        from app.providers.nvidia_nim import ProviderRequestError
+        with pytest.raises(ProviderRequestError):
+            await provider.complete("small prompt")
+        assert time.monotonic() - started < 1.8
+        assert provider.last_error_type == "RequestDeadlineExceeded"
+        assert provider.last_error_stage == "overall_request"
+        operation = await runtime.memory.persistent_real_operation(scope.operation_id)
+        assert operation["calls_reserved"] == 1
+        assert operation["tokens_reported"] == 0
+        assert operation["tokens_reserved"] > 0
+        attempt = (await runtime.memory._fetchall(
+            "SELECT outcome,reported_tokens FROM persistent_real_attempts WHERE operation_id=?",
+            (scope.operation_id,),
+        ))[0]
+        assert attempt["outcome"] == "failed" and attempt["reported_tokens"] is None
+    finally:
+        await runtime.close()
+
+
+@pytest.mark.asyncio
+async def test_persistent_provider_error_stops_before_another_cognitive_cycle(tmp_path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "no-provider-retry.sqlite3")
+    try:
+        initial = await runtime.run(cycles=1, timeout_seconds=10)
+        cycle = await runtime.memory.cognitive_cycle(initial["last_cycle_completed"]["cycle_id"])
+        scope = scope_for(runtime)
+        await runtime.memory.prepare_persistent_real_operation(scope.as_record())
+        await runtime.memory.authorize_persistent_real_operation(scope.operation_id, scope.digest(), "operator")
+        await runtime.memory.start_persistent_real_operation(scope.operation_id)
+        failed = cycle.model_copy(update={
+            "cycle_id": uuid4(), "status": "provider_error", "result_status": None,
+            "result_error_code": "provider_timeout", "action_kind": None,
+        })
+        runtime.orchestrator.run_manual = AsyncMock(return_value=failed)
+
+        result = await runtime.run(cycles=5, timeout_seconds=10, real_operation_id=scope.operation_id)
+
+        assert result["stop_reason"] == "provider_timeout"
+        assert runtime.orchestrator.run_manual.await_count == 1
+        stored = await runtime.memory.persistent_real_operation(scope.operation_id)
+        assert stored["calls_reserved"] == 0
+    finally:
+        await runtime.close()
+
+
+@pytest.mark.asyncio
+async def test_operator_cancellation_during_request_keeps_unknown_usage_reserved(tmp_path):
+    runtime = await PersistentWorld3DRuntime.create(tmp_path / "cancel-provider-request.sqlite3")
+    try:
+        scope = scope_for(runtime)
+        await runtime.memory.prepare_persistent_real_operation(scope.as_record())
+        await runtime.memory.authorize_persistent_real_operation(scope.operation_id, scope.digest(), "operator")
+        await runtime.memory.start_persistent_real_operation(scope.operation_id)
+        settings = Settings(
+            _env_file=None, nvidia_api_key="mock-key", nvidia_model=NIM_MODEL,
+            nvidia_base_url=NIM_ENDPOINT, nvidia_max_tokens=32,
+        )
+        provider = PersistentRealNimProvider(
+            NvidiaNimProvider(settings, transport=httpx.MockTransport(
+                lambda request: httpx.Response(200, request=request, json={})
+            )),
+            runtime.memory, scope.operation_id, max_tokens=scope.max_tokens,
+            max_output_tokens=settings.nvidia_max_tokens,
+        )
+
+        async def stalled_request(prompt: str):
+            await asyncio.sleep(10)
+
+        provider._provider.complete = stalled_request
+        provider.bind_cycle("operator-cancel-cycle")
+        pending = asyncio.create_task(provider.complete("small prompt"))
+        await asyncio.sleep(0.02)
+        pending.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await pending
+
+        stored = await runtime.memory.persistent_real_operation(scope.operation_id)
+        attempt = (await runtime.memory._fetchall(
+            "SELECT outcome,reported_tokens FROM persistent_real_attempts WHERE operation_id=?",
+            (scope.operation_id,),
+        ))[0]
+        assert stored["calls_reserved"] == 1 and stored["tokens_reserved"] > 0
+        assert stored["tokens_reported"] == 0
+        assert attempt["outcome"] == "failed" and attempt["reported_tokens"] is None
     finally:
         await runtime.close()
 
@@ -386,6 +503,7 @@ def test_real_operation_api_requires_tty_scope_and_uses_only_mock_transport(tmp_
                   "max_simulation_seconds": 3600, "max_actions": 1}
         prepared = client.post(f"/v1/existences/{session}/real-operations", json=limits)
         assert prepared.status_code == 200, prepared.text
+        assert prepared.json()["scope"]["request_timeout_seconds"] == 60.0
         op_id = prepared.json()["operation_id"]
         phrase = prepared.json()["confirmation_phrase"]
         monkeypatch.setattr(builtins, "input", lambda _prompt: phrase)

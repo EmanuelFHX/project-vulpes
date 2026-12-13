@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import asyncio
 import threading
+import time
 from collections import defaultdict
 from datetime import UTC, datetime
-from typing import Any, Literal
+from typing import Any, Callable, Literal
 from uuid import NAMESPACE_URL, uuid4, uuid5
 
 from pydantic import Field
@@ -34,6 +35,9 @@ class LiveEventHub:
         self._sequences: dict[str, int] = defaultdict(int)
         self._subscribers: dict[str, set[asyncio.Queue[LiveEvent | None]]] = defaultdict(set)
         self._subscriber_loops: dict[asyncio.Queue[LiveEvent | None], asyncio.AbstractEventLoop] = {}
+        self._subscriber_sessions: dict[asyncio.Queue[LiveEvent | None], str] = {}
+        self._playback_depths: dict[asyncio.Queue[LiveEvent | None], tuple[int, int, float]] = {}
+        self._playback_reservations: dict[str, int] = defaultdict(int)
         self._lock = threading.RLock()
 
     def last_sequence(self, session_id: str) -> int:
@@ -100,9 +104,72 @@ class LiveEventHub:
             loop = None
         with self._lock:
             self._subscribers[session_id].add(queue)
+            self._subscriber_sessions[queue] = session_id
             if loop is not None:
                 self._subscriber_loops[queue] = loop
         return queue
+
+    def report_playback_depth(
+        self, session_id: str, queue: asyncio.Queue[LiveEvent | None], pending: int,
+        pending_virtual_us: int = 0,
+    ) -> bool:
+        if (type(pending) is not int or not 0 <= pending <= 128
+                or type(pending_virtual_us) is not int or not 0 <= pending_virtual_us <= 604_800_000_000
+                or (pending == 0 and pending_virtual_us != 0)):
+            return False
+        with self._lock:
+            if self._subscriber_sessions.get(queue) != session_id:
+                return False
+            self._playback_depths[queue] = (pending, pending_virtual_us, time.monotonic())
+            self._playback_reservations[session_id] = 0
+            return True
+
+    async def wait_for_playback_capacity(
+        self, session_id: str, stop_event: asyncio.Event, deadline: float,
+        waiting_changed: Callable[[bool], None] | None = None,
+    ) -> bool:
+        """Wait for the viewer to finish every timed action; reports have no action authority."""
+        waiting = False
+        while not stop_event.is_set():
+            now = time.monotonic()
+            with self._lock:
+                active = [
+                    depth for queue, (depth, _, reported_at) in tuple(self._playback_depths.items())
+                    if self._subscriber_sessions.get(queue) == session_id and now - reported_at <= 3.0
+                ]
+                pending_virtual_us = [duration for queue, (_, duration, reported_at)
+                                      in tuple(self._playback_depths.items())
+                                      if self._subscriber_sessions.get(queue) == session_id
+                                      and now - reported_at <= 3.0]
+                for queue, (_, _, reported_at) in tuple(self._playback_depths.items()):
+                    if now - reported_at > 3.0:
+                        self._playback_depths.pop(queue, None)
+                if not active:
+                    self._playback_reservations.pop(session_id, None)
+                effective_depth = max(active, default=0) + self._playback_reservations[session_id]
+                if active and effective_depth == 0 and max(pending_virtual_us, default=0) == 0:
+                    self._playback_reservations[session_id] += 1
+                    ready = True
+                else:
+                    ready = not active
+            if ready:
+                if waiting and waiting_changed is not None:
+                    waiting_changed(False)
+                return True
+            if now >= deadline:
+                if waiting and waiting_changed is not None:
+                    waiting_changed(False)
+                return False
+            if not waiting and waiting_changed is not None:
+                waiting_changed(True)
+            waiting = True
+            try:
+                await asyncio.wait_for(stop_event.wait(), timeout=min(0.2, deadline - now))
+            except TimeoutError:
+                pass
+        if waiting and waiting_changed is not None:
+            waiting_changed(False)
+        return False
 
     def subscriber_count(self, session_id: str) -> int:
         with self._lock:
@@ -115,6 +182,9 @@ class LiveEventHub:
                 return
             subscribers.discard(queue)
             self._subscriber_loops.pop(queue, None)
+            self._subscriber_sessions.pop(queue, None)
+            self._playback_depths.pop(queue, None)
             if not subscribers:
                 self._subscribers.pop(session_id, None)
+                self._playback_reservations.pop(session_id, None)
 

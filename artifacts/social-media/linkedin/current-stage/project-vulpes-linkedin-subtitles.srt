@@ -1,0 +1,39 @@
+1
+00:00:00,000 --> 00:00:04,000
+Execução cognitiva real supervisionada com NVIDIA NIM.
+
+2
+00:00:04,000 --> 00:00:15,000
+A IA selecionou explorar à frente. O backend validou e executou três aproximações.
+
+3
+00:00:15,000 --> 00:00:21,000
+Um arbusto entrou na percepção. Uma resposta incompatível foi rejeitada; nenhuma investigação ocorreu.
+
+4
+00:00:21,000 --> 00:00:29,000
+Uma nova decisão escolheu continuar a exploração. As seis aproximações somaram 18 metros.
+
+5
+00:00:29,000 --> 00:00:34,000
+Com energia reduzida, a IA selecionou descanso.
+
+6
+00:00:34,000 --> 00:00:43,000
+Repouso progressivo. Relógio e fisiologia vêm do backend; a HUD indica avanço passivo 10x.
+
+7
+00:00:43,000 --> 00:00:52,000
+Trecho posterior do mesmo repouso. A edição omite o intervalo entre as amostras.
+
+8
+00:00:52,000 --> 00:01:01,000
+O limite de 30 minutos virtuais encerrou a operação antes da meta de energia 80.
+
+9
+00:01:01,000 --> 00:01:07,000
+O teto autorizado foi atingido. Energia final 66,493; meta 80 não alcançada.
+
+10
+00:01:07,000 --> 00:01:11,000
+Uma arquitetura cognitiva. Um corpo virtual. Um mundo para explorar.

@@ -2,6 +2,7 @@
 
 import asyncio
 import hmac
+import json
 from ipaddress import ip_address
 from pathlib import Path
 from uuid import UUID
@@ -393,7 +394,25 @@ async def live_session_websocket(websocket: WebSocket, session_id: str) -> None:
                 incoming = await websocket.receive()
                 if incoming["type"] == "websocket.disconnect":
                     break
-                # The protocol is intentionally one-way; even ping/action commands are rejected.
+                try:
+                    message = json.loads(incoming.get("text") or "")
+                except (TypeError, json.JSONDecodeError):
+                    message = None
+                if (isinstance(message, dict)
+                        and set(message) in (
+                            {"type", "pending_actions"},
+                            {"type", "pending_actions", "pending_virtual_microseconds"},
+                        )
+                        and message.get("type") == "viewer.playback"
+                        and type(message.get("pending_actions")) is int
+                        and type(message.get("pending_virtual_microseconds", 0)) is int
+                        and 0 <= message.get("pending_virtual_microseconds", 0) <= 604_800_000_000
+                        and hub.report_playback_depth(
+                            session_id, queue, message["pending_actions"],
+                            message.get("pending_virtual_microseconds", 0),
+                        )):
+                    continue
+                # Playback telemetry is the only accepted client message; it cannot control the simulation.
                 await websocket.close(code=1003, reason="Observation socket is read-only")
                 break
         finally:

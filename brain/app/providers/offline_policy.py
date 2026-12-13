@@ -185,6 +185,11 @@ class OfflinePolicyProvider:
             objective = (f"Atender à necessidade de {labels.get(goal['kind'], 'exploração')}"
                          if goal is not None and goal.get("critical") is True
                          else "Explorar a região perceptível")
+        if action.get("kind") == "rest" and biology.get("life_contract_version") == 1:
+            return ModelFinalResponse(final_response=json.dumps({
+                "strategy": "rest", "objective": objective,
+                "operational_rationale": "Política offline selecionou repouso disponível para a fisiologia contínua V3.",
+            }, ensure_ascii=False, separators=(",", ":")))
         return ModelFinalResponse(final_response=json.dumps({
             "objective": objective,
             "action": {"kind": action["kind"], "parameters": parameters},
